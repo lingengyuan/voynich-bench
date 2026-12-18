@@ -1,0 +1,89 @@
+cff-version: 1.2.0
+title: "voynich-bench: Alphabet-Agnostic Forensic Benchmark for Voynich Manuscript Hypotheses"
+message: "If you use voynich-bench in your research or writing, cite it using the metadata below."
+type: software
+authors:
+  - family-names: Lin
+    given-names: Hugh
+    alias: lingengyuan
+repository-code: "https://github.com/lingengyuan/voynich-bench"
+url: "https://lingengyuan.github.io/voynich-bench/"
+abstract: >-
+  Reproducible, alphabet-agnostic forensic benchmark evaluating Voynich
+  Manuscript decipherment, linguistic, and hoax hypotheses across 14
+  empirically calibrated statistical constraints, 5 blind held-out
+  out-of-benchmark signatures, and Currier A/B plus Davis (2020) Scribes 1-5
+  stratification.
+keywords:
+  - voynich-manuscript
+  - computational-linguistics
+  - cryptanalysis
+  - information-theory
+  - benchmark
+license: MIT
+version: "0.4.0"
+date-released: "2026-12-18"
+references:
+  - type: article
+    authors:
+      - family-names: Greshko
+        given-names: Michael A.
+    title: "The Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext"
+    journal: Cryptologia
+    volume: 50
+    issue: 6
+    start: 573
+    end: 609
+    year: 2026
+    doi: "10.1080/01611194.2025.2566408"
+  - type: article
+    authors:
+      - family-names: Bowern
+        given-names: Claire L.
+      - family-names: Lindemann
+        given-names: Luke
+    title: "The Linguistics of the Voynich Manuscript"
+    journal: Annual Review of Linguistics
+    volume: 7
+    start: 285
+    end: 308
+    year: 2021
+    doi: "10.1146/annurev-linguistics-011619-030613"
+  - type: article
+    authors:
+      - family-names: Davis
+        given-names: Lisa Fagin
+    title: "How Many Glyphs and How Many Scribes? Digital Paleography and the Voynich Manuscript"
+    journal: "Manuscript Studies: A Journal of the Schoenberg Institute for Manuscript Studies"
+    volume: 5
+    issue: 1
+    start: 164
+    end: 180
+    year: 2020
+    doi: "10.1353/mns.2020.0011"
+  - type: article
+    authors:
+      - family-names: Timm
+        given-names: Torsten
+      - family-names: Schinner
+        given-names: Andreas
+    title: "A possible generating algorithm of the Voynich manuscript"
+    journal: Cryptologia
+    volume: 44
+    issue: 1
+    start: 1
+    end: 19
+    year: 2020
+    doi: "10.1080/01611194.2019.1596999"
+  - type: article
+    authors:
+      - family-names: Montemurro
+        given-names: Marcelo A.
+      - family-names: Zanette
+        given-names: Damián H.
+    title: "Keywords and Co-Occurrence Patterns in the Voynich Manuscript: An Information-Theoretic Analysis"
+    journal: PLoS ONE
+    volume: 8
+    issue: 6
+    year: 2013
+    doi: "10.1371/journal.pone.0066344"
