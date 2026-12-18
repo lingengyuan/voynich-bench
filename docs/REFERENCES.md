@@ -1,20 +1,20 @@
 # References and Methodology Mapping
 
-This document provides verified bibliographic citations, core empirical findings, and accurate mappings between foundational Voynich studies and what `voynich-bench` v0.2 implements.
+This document provides verified bibliographic citations, core empirical findings, and accurate mappings between foundational Voynich studies and what `voynich-bench` v0.3 implements.
 
 ## Benchmark traceability matrix
 
-| Reference | Primary domain | Core verified finding | Implemented in `voynich-bench` v0.2 | Planned / out of scope in v0.2 |
+| Reference | Primary domain | Core verified finding | Implemented in `voynich-bench` v0.3 | Planned / out of scope in v0.3 |
 | :--- | :--- | :--- | :--- | :--- |
-| Currier (1976) | Dialect stratification and positional anomalies | Two statistically distinct "languages" (Currier A/B), strong line-boundary constraints, and consecutive word repeats | `line_end_enrichment`, `pos_rigidity`, `adj_exact_rep_pct`; `stratification.py` computes Currier A/B metrics, JSD, Jaccard, and unsupervised SVD accuracy | Line-initial bias metric |
-| Bennett (1976) | Information theory ($h_2$) | Second-order conditional character entropy ($h_2$) of Voynichese is far lower than European natural languages | `h1_char`, `h2_cond`, `h3_cond` | Alternative non-EVA transliteration runs |
-| Landini (2001) | Spectral analysis and Zipf's law | Voynichese obeys Zipf's law and exhibits language-like long-range structure distinct from random text | `zipf_alpha`, `word_len_mean`, `word_len_cv` | Spectral / power-spectrum correlation metrics |
+| Currier (1976) | Dialect stratification and positional anomalies | Two statistically distinct "languages" (Currier A/B), strong line-boundary constraints, and consecutive word repeats | `line_start_enrichment`, `line_end_enrichment`, `pos_rigidity`, `adj_exact_rep_pct`, `excess_boundary_mi`; `stratification.py` computes Currier A/B metrics, JSD, Jaccard, and unsupervised SVD accuracy | Paragraph-initial gallows separate from general line starts |
+| Bennett (1976) | Information theory ($h_2$) | Second-order conditional character entropy ($h_2$) of Voynichese is far lower than European natural languages | `h1_char`, `h2_cond`, `h3_cond` + EVA single-glyph collapse sensitivity (`calibration.py`) | Non-EVA historical transliterations (e.g., Currier, Frogguy) |
+| Landini (2001) | Spectral analysis and Zipf's law | Voynichese obeys Zipf's law and exhibits language-like long-range structure distinct from random text | `zipf_alpha`, `zipf_len_freq_corr`, `word_len_mean`, `word_len_cv`, `word_len_skew` | Power-spectrum / Fourier correlation metrics |
 | Rugg (2004) | Cardan grille hoax | A 16th-century-plausible Cardan grille over syllable tables rapidly produces Voynich-like morphology and low $h_2$ | `cardan_grille_single` and `cardan_grille_multisection` contenders | Historical physical grille layout variants |
-| Montemurro & Zanette (2013) | Macro-scale information theory | Informative keywords cluster within thematic manuscript sections relative to shuffled baselines | `excess_page_mi` (50 equal chunks over first 20k tokens minus 5-shuffle null) | Keyword co-occurrence network extraction |
-| Timm & Schinner (2020) | Self-citation hoax | Tool-free copy-and-modify generation reproduces Zipf's laws, binomial-like word lengths, and local self-similarity | `self_citation_hoax` contender; `adj_quasi_rep_pct` | Full edit-distance decay curve across longer lags |
-| Davis (2020) | Digital paleography | Identified five scribal hands (Scribes 1–5) across 18 quires aligning with Currier A/B distributions | `stratification.py` and `voynich-bench stratify` compute full metrics across Scribes 1–5 (`$H`) and thematic sections (`$I`) | Quire-level (`$Q`) longitudinal drift curves |
-| Bowern & Lindemann (2021) | Cross-linguistic typology | Voynichese $h_2$ falls below ~250 natural languages across writing systems and persists across transliterations | 6 matched natural-language controls (Latin, Italian, English Herbal, diacritic-preserved Finnish, syllable- and word-segmented Mandarin Pinyin) | Broad 250-language calibration; transcription-sensitivity ablations |
-| Greshko (2025/2026) | Verbose homophonic substitution cipher | Hand-executable card-driven Naibbe cipher encrypts Latin and Italian into Voynich-like $h_2$ and word grammar | Official 6-table, 78-card Naibbe cipher (`gen_naibbe_cipher` + `naibbe_tables.csv`) benchmarked on both Latin and Italian | Space-removal respacing sweep and decryption speed benchmarks |
+| Montemurro & Zanette (2013) | Macro-scale information theory | Informative keywords cluster within thematic manuscript sections relative to shuffled baselines | `excess_page_mi` + 50-shuffle permutation significance test (`z=86.9, p=0.0196`) | Keyword co-occurrence network extraction |
+| Timm & Schinner (2020) | Self-citation hoax | Tool-free copy-and-modify generation reproduces Zipf's laws, binomial-like word lengths, and local self-similarity | `self_citation_hoax` contender; `adj_quasi_rep_pct`, `zipf_len_freq_corr`, `word_len_skew` | Multi-lag edit-distance decay curve |
+| Davis (2020) | Digital paleography | Identified five scribal hands (Scribes 1–5) across 18 quires aligning with Currier A/B distributions | `stratification.py` (Scribes 1–5) + `calibration.py` (20-quire leave-one-out jackknife) | Quire-by-quire longitudinal drift curves |
+| Bowern & Lindemann (2021) | Cross-linguistic typology | Voynichese $h_2$ falls below ~250 natural languages across writing systems and persists across transliterations | 6 matched natural-language controls + EVA-to-single-glyph sensitivity (`voynich-bench calibrate`) | Broad 250-language calibration |
+| Greshko (2025/2026) | Verbose homophonic substitution cipher | Hand-executable card-driven Naibbe cipher encrypts Latin and Italian into Voynich-like $h_2$ and word grammar | Official 6-table, 78-card Naibbe cipher on Latin and Italian + 6-variant section-deck/line-end stress test (`naibbe_stress_test.json`) | Space-removal respacing sweep and decryption benchmarks |
 
 ---
 

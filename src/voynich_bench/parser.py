@@ -19,6 +19,35 @@ _WORD_SPLIT_RE = re.compile(r"[.,\s]+")
 _NON_EVA_RE = re.compile(r"[^a-z]")
 _UNICODE_WORD_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
 
+_EVA_COMPOUND_GLYPHS: tuple[tuple[str, str], ...] = (
+    ("cth", "C"),
+    ("cph", "P"),
+    ("ckh", "K"),
+    ("cfh", "F"),
+    ("iii", "I"),
+    ("ii", "J"),
+    ("ee", "E"),
+    ("ch", "H"),
+    ("sh", "S"),
+)
+
+
+def collapse_eva_digraphs(words: list[str] | tuple[str, ...]) -> list[str]:
+    """Collapse multi-letter EVA compound glyphs (ch, sh, ee, cth, etc.) to single symbols."""
+    collapsed: list[str] = []
+    for w in words:
+        s = w
+        for src, dst in _EVA_COMPOUND_GLYPHS:
+            s = s.replace(src, dst)
+        if s:
+            collapsed.append(s)
+    return collapsed
+
+
+def collapse_eva_lines(lines: list[list[str]]) -> list[list[str]]:
+    """Apply EVA compound-glyph collapse while preserving line boundaries."""
+    return [collapse_eva_digraphs(ln) for ln in lines if ln]
+
 
 def _clean_ivtff_line(text: str) -> list[str]:
     text = _INLINE_COMMENT_RE.sub("", text)

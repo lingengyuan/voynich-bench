@@ -4,12 +4,10 @@ from __future__ import annotations
 
 import math
 from collections import Counter, defaultdict
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 import numpy as np
 
-# Transparent scientific tolerance bands for the 10 core structural tests.
-# Two-sided tests use ("abs", tol); one-sided lower-bound tests use ("min", threshold, scale).
 CORE_TOLERANCES: dict[str, tuple[Any, ...]] = {
     "h2_cond": ("abs", 0.25),
     "h3_cond": ("abs", 0.25),
@@ -23,6 +21,14 @@ CORE_TOLERANCES: dict[str, tuple[Any, ...]] = {
     "excess_page_mi": ("abs", 0.12),
 }
 
+V2_TOLERANCES: dict[str, tuple[Any, ...]] = {
+    **CORE_TOLERANCES,
+    "zipf_len_freq_corr": ("abs", 0.15),
+    "word_len_skew": ("abs", 0.25),
+    "excess_boundary_mi": ("abs", 0.05),
+    "line_start_enrichment": ("min", 3.0, 1.0),
+}
+
 
 def _entropy_from_counts(counts: Counter[Any], total: int) -> float:
     if total <= 0:
@@ -32,7 +38,6 @@ def _entropy_from_counts(counts: Counter[Any], total: int) -> float:
 
 
 def _char_entropies(words: Sequence[str]) -> tuple[float, float, float]:
-    """Compute H1, H2 = H(X_t|X_{t-1}), and H3 = H(X_t|X_{t-1},X_{t-2}) with spaces."""
     seq = " ".join(words)
     n = len(seq)
     if n == 0:
@@ -65,7 +70,6 @@ def _char_entropies(words: Sequence[str]) -> tuple[float, float, float]:
 
 
 def _zipf_alpha(words: Sequence[str]) -> float:
-    """Fit Zipf power-law slope on log10(rank) vs log10(freq) over ranks 10..min(1000, V)."""
     counts = np.array(sorted(Counter(words).values(), reverse=True), dtype=float)
     v = len(counts)
     if v < 2:
@@ -77,8 +81,37 @@ def _zipf_alpha(words: Sequence[str]) -> float:
     return float(slope)
 
 
+def _rankdata(arr: np.ndarray) -> np.ndarray:
+    order = np.argsort(arr)
+    ranks = np.empty(len(arr), dtype=float)
+    i = 0
+    n = len(arr)
+    while i < n:
+        j = i
+        while j + 1 < n and arr[order[j + 1]] == arr[order[i]]:
+            j += 1
+        avg_r = 0.5 * (i + j) + 1.0
+        ranks[order[i : j + 1]] = avg_r
+        i = j + 1
+    return ranks
+
+
+def _zipf_len_freq_corr(words: Sequence[str]) -> float:
+    counts = Counter(words)
+    items = [(len(w), cnt) for w, cnt in counts.items() if cnt >= 2]
+    if len(items) < 5:
+        return 0.0
+    lens = np.array([x[0] for x in items], dtype=float)
+    freqs = np.array([x[1] for x in items], dtype=float)
+    if float(np.std(lens)) == 0.0 or float(np.std(freqs)) == 0.0:
+        return 0.0
+    rl = _rankdata(lens)
+    rf = _rankdata(freqs)
+    corr = float(np.corrcoef(rl, rf)[0, 1])
+    return 0.0 if math.isnan(corr) else corr
+
+
 def _heaps_beta(words: Sequence[str], n_checkpoints: int = 20) -> float:
-    """Fit Heaps' law exponent beta across 20 checkpoints from 5% to 100% of corpus."""
     n = len(words)
     if n < 2:
         return 0.0
@@ -101,7 +134,6 @@ def _heaps_beta(words: Sequence[str], n_checkpoints: int = 20) -> float:
 
 
 def _pos_rigidity(words: Sequence[str]) -> float:
-    """Character positional rigidity: 1 - weighted mean H_pos / log2(3)."""
     pos_c: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
     for w in words:
         if not w:
@@ -128,7 +160,6 @@ def _pos_rigidity(words: Sequence[str]) -> float:
 
 
 def _edit_dist_is_1(w1: str, w2: str) -> bool:
-    """Fast O(L) exact check for Levenshtein edit distance == 1."""
     if w1 == w2:
         return False
     l1, l2 = len(w1), len(w2)
@@ -158,18 +189,18 @@ def _edit_dist_is_1(w1: str, w2: str) -> bool:
     return True
 
 
-def _line_end_enrichment(
+def _line_boundary_enrichment(
     words: Sequence[str],
-    lines: Sequence[Sequence[str]] | None = None,
-    min_end_count: int = 50,
+    lines: Sequence[Sequence[str]] | None,
+    position: str,
+    min_count: int = 50,
 ) -> float:
-    """Max relative enrichment P(end=c|line-end) / P(end=c|line-interior) for count >= 50."""
     if lines is None:
         lines = [words[i : i + 8] for i in range(0, len(words), 8)]
 
-    end_counts: Counter[str] = Counter()
+    bound_counts: Counter[str] = Counter()
     in_counts: Counter[str] = Counter()
-    end_tot = 0
+    bound_tot = 0
     in_tot = 0
 
     for ln in lines:
@@ -179,35 +210,54 @@ def _line_end_enrichment(
         for i, w in enumerate(ln):
             if not w:
                 continue
-            ch = w[-1]
-            if i == last_idx:
-                end_counts[ch] += 1
-                end_tot += 1
+            if position == "end":
+                ch = w[-1]
+                is_bound = i == last_idx
+            else:
+                ch = w[0]
+                is_bound = i == 0
+            if is_bound:
+                bound_counts[ch] += 1
+                bound_tot += 1
             else:
                 in_counts[ch] += 1
                 in_tot += 1
 
-    if end_tot == 0 or in_tot == 0:
+    if bound_tot == 0 or in_tot == 0:
         return 1.0
 
     max_ratio = 0.0
     found = False
-    for ch, cnt in end_counts.items():
-        if cnt < min_end_count:
+    for ch, cnt in bound_counts.items():
+        if cnt < min_count:
             continue
         found = True
-        p_end = cnt / end_tot
-        # Smooth zero interior counts to avoid division by zero while reflecting extreme enrichment
+        p_bound = cnt / bound_tot
         p_in = in_counts[ch] / in_tot if in_counts[ch] > 0 else 0.5 / in_tot
-        ratio = p_end / p_in
+        ratio = p_bound / p_in
         if ratio > max_ratio:
             max_ratio = ratio
 
     return float(max_ratio) if found else 1.0
 
 
+def _line_end_enrichment(
+    words: Sequence[str],
+    lines: Sequence[Sequence[str]] | None = None,
+    min_end_count: int = 50,
+) -> float:
+    return _line_boundary_enrichment(words, lines, position="end", min_count=min_end_count)
+
+
+def _line_start_enrichment(
+    words: Sequence[str],
+    lines: Sequence[Sequence[str]] | None = None,
+    min_start_count: int = 50,
+) -> float:
+    return _line_boundary_enrichment(words, lines, position="start", min_count=min_start_count)
+
+
 def _page_mi(words: Sequence[str], k_pages: int) -> float:
-    """Compute mutual information I(word; page) across k_pages equal-length chunks."""
     sz = len(words) // k_pages
     if sz == 0:
         return 0.0
@@ -233,7 +283,6 @@ def _excess_page_mi(
     n_shuffles: int = 5,
     seed: int = 42,
 ) -> float:
-    """Montemurro-Zanette Cross-Page Topicality Excess MI averaged over 5 shuffles."""
     sub = list(words[:max_words])
     if len(sub) < k_pages:
         return 0.0
@@ -247,24 +296,62 @@ def _excess_page_mi(
     return float(mi_real - float(np.mean(null_vals)))
 
 
+def _boundary_char_mi(words: Sequence[str]) -> float:
+    if len(words) < 2:
+        return 0.0
+    pairs = Counter((a[-1], b[0]) for a, b in zip(words[:-1], words[1:]) if a and b)
+    total = sum(pairs.values())
+    if total == 0:
+        return 0.0
+    end_c: Counter[str] = Counter()
+    start_c: Counter[str] = Counter()
+    for (e, s), cnt in pairs.items():
+        end_c[e] += cnt
+        start_c[s] += cnt
+    mi = 0.0
+    for (e, s), cnt in pairs.items():
+        p_es = cnt / total
+        mi += p_es * math.log2(p_es / ((end_c[e] / total) * (start_c[s] / total)))
+    return float(mi)
+
+
+def _excess_boundary_mi(
+    words: Sequence[str],
+    n_shuffles: int = 5,
+    seed: int = 42,
+) -> float:
+    if len(words) < 4:
+        return 0.0
+    real = _boundary_char_mi(words)
+    rng = np.random.default_rng(seed)
+    shuf = list(words)
+    null_vals: list[float] = []
+    for _ in range(n_shuffles):
+        rng.shuffle(shuf)
+        null_vals.append(_boundary_char_mi(shuf))
+    return float(real - float(np.mean(null_vals)))
+
+
 def compute_all_metrics(
     words: Sequence[str],
     lines: Sequence[Sequence[str]] | None = None,
     seed: int = 42,
 ) -> dict[str, float]:
-    """Compute all 12 alphabet-agnostic forensic metrics on a tokenized corpus."""
+    """Compute all 16 alphabet-agnostic forensic metrics on a tokenized corpus."""
     word_list = [w for w in words if w]
     if not word_list:
         raise ValueError("Cannot compute metrics on an empty corpus.")
 
     h1, h2, h3 = _char_entropies(word_list)
     zipf = _zipf_alpha(word_list)
+    zipf_len_corr = _zipf_len_freq_corr(word_list)
     heaps = _heaps_beta(word_list, n_checkpoints=20)
 
     lens = np.array([len(w) for w in word_list], dtype=float)
     len_mean = float(np.mean(lens))
     len_std = float(np.std(lens))
     len_cv = float(len_std / len_mean) if len_mean > 0 else 0.0
+    len_skew = float(np.mean(((lens - len_mean) / len_std) ** 3)) if len_std > 0 else 0.0
 
     rigidity = _pos_rigidity(word_list)
 
@@ -275,34 +362,42 @@ def compute_all_metrics(
     adj_quasi_pct = float(quasi_cnt / n_pairs * 100.0)
 
     line_enr = _line_end_enrichment(word_list, lines=lines, min_end_count=50)
+    line_start_enr = _line_start_enrichment(word_list, lines=lines, min_start_count=50)
     ex_mi = _excess_page_mi(word_list, max_words=20000, k_pages=50, n_shuffles=5, seed=seed)
+    ex_bound_mi = _excess_boundary_mi(word_list, n_shuffles=5, seed=seed)
 
     return {
         "h1_char": h1,
         "h2_cond": h2,
         "h3_cond": h3,
         "zipf_alpha": zipf,
+        "zipf_len_freq_corr": zipf_len_corr,
         "heaps_beta": heaps,
         "word_len_mean": len_mean,
         "word_len_cv": len_cv,
+        "word_len_skew": len_skew,
         "pos_rigidity": rigidity,
         "adj_exact_rep_pct": adj_exact_pct,
         "adj_quasi_rep_pct": adj_quasi_pct,
         "line_end_enrichment": line_enr,
+        "line_start_enrichment": line_start_enr,
         "excess_page_mi": ex_mi,
+        "excess_boundary_mi": ex_bound_mi,
     }
 
 
 def score_against_voynich(
     candidate_metrics: dict[str, float],
     voynich_metrics: dict[str, float],
+    tolerances: Mapping[str, tuple[Any, ...]] | None = None,
 ) -> dict[str, Any]:
-    """Score a candidate corpus against the Voynich reference across 10 core structural tests."""
+    """Score a candidate corpus against Voynich across the selected constraint suite."""
+    active_tolerances = CORE_TOLERANCES if tolerances is None else tolerances
     tests: dict[str, dict[str, Any]] = {}
     sq_dists: list[float] = []
     passed_count = 0
 
-    for key, spec in CORE_TOLERANCES.items():
+    for key, spec in active_tolerances.items():
         cand_val = float(candidate_metrics[key])
         voy_val = float(voynich_metrics[key])
         diff = cand_val - voy_val
@@ -334,7 +429,7 @@ def score_against_voynich(
             "norm_distance": float(norm_dist),
         }
 
-    total_tests = len(CORE_TOLERANCES)
+    total_tests = len(active_tolerances)
     survival_score = float(100.0 * passed_count / total_tests)
     z_distance = float(math.sqrt(sum(sq_dists) / total_tests))
 

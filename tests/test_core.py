@@ -14,9 +14,13 @@ import numpy as np
 from voynich_bench import (
     ALL_GENERATORS,
     CORE_TOLERANCES,
+    V2_TOLERANCES,
     __version__,
+    collapse_eva_digraphs,
     compute_all_metrics,
     compute_stratification,
+    compute_transcription_sensitivity,
+    compute_voynich_calibration,
     gen_cardan_grille_multisection,
     gen_cardan_grille_single,
     gen_monoalphabetic_cipher,
@@ -30,6 +34,7 @@ from voynich_bench import (
 )
 from voynich_bench.cli import main as cli_main
 from voynich_bench.generators import TARGET_WORDS
+from voynich_bench.optimizer import MedievalParams, ParameterizedMedievalGenerator
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CORPORA_DIR = REPO_ROOT / "data" / "corpora"
@@ -41,14 +46,18 @@ EXPECTED_METRICS = {
     "h2_cond",
     "h3_cond",
     "zipf_alpha",
+    "zipf_len_freq_corr",
     "heaps_beta",
     "word_len_mean",
     "word_len_cv",
+    "word_len_skew",
     "pos_rigidity",
     "adj_exact_rep_pct",
     "adj_quasi_rep_pct",
     "line_end_enrichment",
+    "line_start_enrichment",
     "excess_page_mi",
+    "excess_boundary_mi",
 }
 
 
@@ -104,7 +113,7 @@ class TestParsers(unittest.TestCase):
 
 
 class TestMetricsAndScoring(unittest.TestCase):
-    def test_all_12_metrics_analytical_properties(self) -> None:
+    def test_all_16_metrics_analytical_properties(self) -> None:
         rng = np.random.default_rng(7)
         locked = [
             f"{rng.choice(['a', 'b'])}{rng.choice(['c', 'd'])}{rng.choice(['e', 'f'])}"
@@ -146,20 +155,44 @@ class TestMetricsAndScoring(unittest.TestCase):
         self.assertGreater(m_top["excess_page_mi"], 1.0)
         self.assertLess(abs(m_rnd["excess_page_mi"]), 0.05)
 
+    def test_collapse_eva_digraphs(self) -> None:
+        collapsed = collapse_eva_digraphs(["cthres", "sholdy", "qokeedy", "daiiin"])
+        self.assertEqual(collapsed, ["Cres", "Soldy", "qokEdy", "daIn"])
+
+    def test_v2_score_against_voynich(self) -> None:
+        voy = {k: 0.5 for k in EXPECTED_METRICS}
+        voy["line_end_enrichment"] = 19.0
+        voy["line_start_enrichment"] = 14.0
+        perfect = score_against_voynich(voy, voy, tolerances=V2_TOLERANCES)
+        self.assertEqual(perfect["passed_count"], 14)
+        self.assertEqual(perfect["total_tests"], len(V2_TOLERANCES))
+        self.assertAlmostEqual(perfect["z_distance"], 0.0)
+
+        cand = dict(voy)
+        cand["excess_boundary_mi"] = 0.0
+        cand["line_start_enrichment"] = 1.1
+        sc = score_against_voynich(cand, voy, tolerances=V2_TOLERANCES)
+        self.assertEqual(sc["passed_count"], 12)
+        self.assertFalse(sc["tests"]["excess_boundary_mi"]["passed"])
+        self.assertFalse(sc["tests"]["line_start_enrichment"]["passed"])
     def test_score_against_voynich(self) -> None:
         voy = {
             "h1_char": 3.85,
             "h2_cond": 2.15,
             "h3_cond": 1.65,
             "zipf_alpha": -0.95,
+            "zipf_len_freq_corr": -0.25,
             "heaps_beta": 0.72,
             "word_len_mean": 5.10,
             "word_len_cv": 0.37,
+            "word_len_skew": 0.03,
             "pos_rigidity": 0.42,
             "adj_exact_rep_pct": 0.65,
             "adj_quasi_rep_pct": 3.40,
             "line_end_enrichment": 14.8,
+            "line_start_enrichment": 14.0,
             "excess_page_mi": 0.45,
+            "excess_boundary_mi": 0.15,
         }
         perfect = score_against_voynich(voy, voy)
         self.assertEqual(perfect["passed_count"], 10)
@@ -209,6 +242,29 @@ class TestGenerators(unittest.TestCase):
         m = compute_all_metrics(w_naibbe, seed=42)
         self.assertLess(m["h2_cond"], 2.4)
         self.assertGreater(m["pos_rigidity"], 0.50)
+
+        w_2sec, _ = gen_naibbe_cipher(self.latin_words, seed=42, section_decks=2)
+        m_2sec = compute_all_metrics(w_2sec, seed=42)
+        self.assertGreater(m_2sec["excess_page_mi"], m["excess_page_mi"] + 0.02)
+
+    def test_repeat_suppression_reduces_exact_repeats(self) -> None:
+        base_params = MedievalParams(
+            n_sections=2,
+            zipf_s=2.3,
+            slot_rigidity_p=0.91,
+            copy_prob=0.10,
+            mutate_prob=0.55,
+            exact_rep_prob=0.0,
+            line_end_m_prob=0.10,
+            novel_word_rate=0.15,
+            repeat_suppression_p=0.0,
+        )
+        sup_params = MedievalParams(**{**base_params.__dict__, "repeat_suppression_p": 0.95})
+        w_base, l_base = ParameterizedMedievalGenerator(base_params).generate(n_words=10000, seed=42)
+        w_sup, l_sup = ParameterizedMedievalGenerator(sup_params).generate(n_words=10000, seed=42)
+        m_base = compute_all_metrics(w_base, lines=l_base, seed=42)
+        m_sup = compute_all_metrics(w_sup, lines=l_sup, seed=42)
+        self.assertGreater(m_base["adj_exact_rep_pct"], m_sup["adj_exact_rep_pct"] * 3.0)
 
     def test_monoalphabetic_preserves_h2_exactly(self) -> None:
         w_mono, _ = gen_monoalphabetic_cipher(self.latin_words, seed=42)
@@ -277,8 +333,27 @@ class TestRealCorporaAndCLI(unittest.TestCase):
         self.assertIn("currier_divergence", payload)
         self.assertIn("scribes", payload)
 
+    @unittest.skipUnless(REAL_VOYNICH.exists(), "Real ZL3b-n.txt not present")
+    def test_calibration_and_eva_sensitivity(self) -> None:
+        parsed = parse_voynich_ivtff(REAL_VOYNICH)
+        calib = compute_voynich_calibration(parsed, n_bootstrap=5, n_permutations=10, seed=42)
+        self.assertGreaterEqual(calib["config"]["n_quires"], 18)
+        self.assertLess(calib["permutation_tests"]["excess_page_mi"]["p_value"], 0.15)
+        self.assertLess(calib["permutation_tests"]["excess_boundary_mi"]["p_value"], 0.15)
+        self.assertGreater(calib["permutation_tests"]["excess_boundary_mi"]["z_score"], 50.0)
+
+        latin_m = compute_all_metrics(parse_plain_text(REAL_LATIN, max_words=5000)["words"], seed=42)
+        sens = compute_transcription_sensitivity(
+            parsed,
+            eva_contenders={},
+            natural_baselines={"latin": latin_m},
+            seed=42,
+        )
+        self.assertLess(sens["voynich_single_glyph"]["h2_cond"], 2.5)
+        self.assertGreater(sens["natural_vs_collapsed"]["latin"]["h2_gap_vs_collapsed"], 0.8)
+
     def test_cli_eval_json(self) -> None:
-        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(__version__, "0.3.0")
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "tiny.txt"
             p.write_text(" ".join(["daiin", "chol", "shol", "qokain", "chedy"] * 60), encoding="utf-8")

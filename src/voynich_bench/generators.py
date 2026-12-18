@@ -188,10 +188,20 @@ def _normalize_naibbe_stream(words: Sequence[str]) -> str:
     return letters.replace("w", "uu").replace("j", "i").replace("k", "c")
 
 
-def _new_shuffled_deck(rng: np.random.Generator, use_78_card_deck: bool) -> list[str]:
-    weights = _NAIBBE_CARD_WEIGHTS[use_78_card_deck]
+_NAIBBE_TABLE_ORDER = ("alpha", "beta1", "beta2", "beta3", "gamma1", "gamma2")
+
+
+def _new_shuffled_deck(
+    rng: np.random.Generator,
+    use_78_card_deck: bool,
+    table_shift: int = 0,
+) -> list[str]:
+    base_weights = _NAIBBE_CARD_WEIGHTS[use_78_card_deck]
+    ordered_counts = [base_weights[t] for t in _NAIBBE_TABLE_ORDER]
+    shift = table_shift % len(_NAIBBE_TABLE_ORDER)
     deck: list[str] = []
-    for table, count in weights.items():
+    for i, count in enumerate(ordered_counts):
+        table = _NAIBBE_TABLE_ORDER[(i + shift) % len(_NAIBBE_TABLE_ORDER)]
         deck.extend([table] * count)
     order = rng.permutation(len(deck))
     return [deck[int(i)] for i in order]
@@ -203,6 +213,8 @@ def gen_naibbe_cipher(
     use_78_card_deck: bool = True,
     unambiguous: bool = True,
     n_words: int = TARGET_WORDS,
+    section_decks: int = 1,
+    line_end_m_prob: float = 0.0,
 ) -> tuple[list[str], list[list[str]]]:
     """Greshko (2025/2026) 6-table card-driven Naibbe homophonic substitution cipher."""
     rng = np.random.default_rng(seed)
@@ -228,47 +240,54 @@ def gen_naibbe_cipher(
             ngrams.append(stream[idx : idx + 2])
             idx += 2
 
-    deck = _new_shuffled_deck(rng, use_78_card_deck)
+    n_sec = max(1, int(section_decks))
+    sec_block_len = max(1, min(n_words, 20000) // n_sec)
+    current_sec = 0
+    deck = _new_shuffled_deck(rng, use_78_card_deck, table_shift=0)
     deck_idx = 0
 
-    def draw_table() -> str:
-        nonlocal deck, deck_idx
-        if deck_idx >= len(deck):
-            deck = _new_shuffled_deck(rng, use_78_card_deck)
+    def draw_table(sec: int) -> str:
+        nonlocal deck, deck_idx, current_sec
+        if sec != current_sec or deck_idx >= len(deck):
+            current_sec = sec
+            deck = _new_shuffled_deck(rng, use_78_card_deck, table_shift=sec)
             deck_idx = 0
         t = deck[deck_idx]
         deck_idx += 1
         return t
 
     words: list[str] = []
-    for tok in ngrams:
+    for pos, tok in enumerate(ngrams):
+        sec = (pos // sec_block_len) % n_sec if n_sec > 1 else 0
         if len(tok) == 1:
-            t = draw_table()
-            words.append(glyph_map[f"unigram_{t}_{tok}"])
-            continue
+            t = draw_table(sec)
+            w = glyph_map[f"unigram_{t}_{tok}"]
+        else:
+            a, b = tok[0], tok[1]
+            if not unambiguous:
+                t1, t2 = draw_table(sec), draw_table(sec)
+                w = glyph_map[f"prefix_{t1}_{a}"] + glyph_map[f"suffix_{t2}_{b}"]
+            else:
+                chosen = ""
+                for _ in range(_NAIBBE_MAX_RETRIES):
+                    t1, t2 = draw_table(sec), draw_table(sec)
+                    p_code = f"prefix_{t1}_{a}"
+                    s_code = f"suffix_{t2}_{b}"
+                    combined = glyph_map[p_code] + glyph_map[s_code]
+                    if combined in unigram_glyphs:
+                        continue
+                    pairs = bigram_catalog.get(combined, ())
+                    if any(pair != (p_code, s_code) for pair in pairs):
+                        continue
+                    chosen = combined
+                    break
+                if not chosen:
+                    chosen = glyph_map[f"prefix_{draw_table(sec)}_{a}"] + glyph_map[f"suffix_{draw_table(sec)}_{b}"]
+                w = chosen
 
-        a, b = tok[0], tok[1]
-        if not unambiguous:
-            t1, t2 = draw_table(), draw_table()
-            words.append(glyph_map[f"prefix_{t1}_{a}"] + glyph_map[f"suffix_{t2}_{b}"])
-            continue
-
-        chosen = ""
-        for _ in range(_NAIBBE_MAX_RETRIES):
-            t1, t2 = draw_table(), draw_table()
-            p_code = f"prefix_{t1}_{a}"
-            s_code = f"suffix_{t2}_{b}"
-            combined = glyph_map[p_code] + glyph_map[s_code]
-            if combined in unigram_glyphs:
-                continue
-            pairs = bigram_catalog.get(combined, ())
-            if any(pair != (p_code, s_code) for pair in pairs):
-                continue
-            chosen = combined
-            break
-        if not chosen:
-            chosen = glyph_map[f"prefix_{draw_table()}_{a}"] + glyph_map[f"suffix_{draw_table()}_{b}"]
-        words.append(chosen)
+        if line_end_m_prob > 0.0 and ((pos + 1) % DEFAULT_WORDS_PER_LINE == 0) and rng.random() < line_end_m_prob:
+            w = (w[:-1] + "m") if len(w) >= 2 else (w + "m")
+        words.append(w)
 
     return words, _chunk_lines(words)
 

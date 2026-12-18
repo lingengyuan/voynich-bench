@@ -1,5 +1,9 @@
 """voynich-bench: Alphabet-agnostic forensic benchmark for the Voynich Manuscript."""
 
+from voynich_bench.calibration import (
+    compute_transcription_sensitivity,
+    compute_voynich_calibration,
+)
 from voynich_bench.generators import (
     ALL_GENERATORS,
     gen_cardan_grille_multisection,
@@ -12,22 +16,33 @@ from voynich_bench.generators import (
 )
 from voynich_bench.metrics import (
     CORE_TOLERANCES,
+    V2_TOLERANCES,
     compute_all_metrics,
     score_against_voynich,
 )
-from voynich_bench.parser import parse_plain_text, parse_voynich_ivtff
+from voynich_bench.parser import (
+    collapse_eva_digraphs,
+    collapse_eva_lines,
+    parse_plain_text,
+    parse_voynich_ivtff,
+)
 from voynich_bench.stratification import compute_stratification
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "__version__",
     "parse_voynich_ivtff",
     "parse_plain_text",
+    "collapse_eva_digraphs",
+    "collapse_eva_lines",
     "compute_all_metrics",
     "score_against_voynich",
     "compute_stratification",
+    "compute_voynich_calibration",
+    "compute_transcription_sensitivity",
     "CORE_TOLERANCES",
+    "V2_TOLERANCES",
     "gen_monoalphabetic_cipher",
     "gen_vigenere_cipher",
     "gen_naibbe_cipher",
