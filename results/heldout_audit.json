@@ -1,0 +1,234 @@
+{
+  "seed": 42,
+  "chained_grille_multiseed": {
+    "n_seeds": 10,
+    "total_tests": 14,
+    "perfect_14_count": 7,
+    "passed_mean": 13.7,
+    "passed_std": 0.483,
+    "passed_min": 13,
+    "passed_max": 14,
+    "z_mean": 0.4792,
+    "z_std": 0.0183,
+    "runs": [
+      {
+        "seed": 0,
+        "passed_count": 14,
+        "z_distance": 0.4586,
+        "failed_tests": []
+      },
+      {
+        "seed": 1,
+        "passed_count": 14,
+        "z_distance": 0.4833,
+        "failed_tests": []
+      },
+      {
+        "seed": 2,
+        "passed_count": 13,
+        "z_distance": 0.4973,
+        "failed_tests": [
+          "line_end_enrichment"
+        ]
+      },
+      {
+        "seed": 3,
+        "passed_count": 14,
+        "z_distance": 0.4596,
+        "failed_tests": []
+      },
+      {
+        "seed": 4,
+        "passed_count": 14,
+        "z_distance": 0.4534,
+        "failed_tests": []
+      },
+      {
+        "seed": 5,
+        "passed_count": 13,
+        "z_distance": 0.4794,
+        "failed_tests": [
+          "h2_cond"
+        ]
+      },
+      {
+        "seed": 6,
+        "passed_count": 14,
+        "z_distance": 0.4981,
+        "failed_tests": []
+      },
+      {
+        "seed": 7,
+        "passed_count": 14,
+        "z_distance": 0.4981,
+        "failed_tests": []
+      },
+      {
+        "seed": 8,
+        "passed_count": 14,
+        "z_distance": 0.4973,
+        "failed_tests": []
+      },
+      {
+        "seed": 9,
+        "passed_count": 13,
+        "z_distance": 0.4665,
+        "failed_tests": [
+          "h2_cond"
+        ]
+      }
+    ]
+  },
+  "systems": {
+    "voynich_ZL3b-n": {
+      "label": "Voynich MS (Real)",
+      "v2_passed": 14,
+      "v2_total": 14,
+      "v2_z_distance": 0.0,
+      "heldout": {
+        "within_line_bmi": 0.1944515947942041,
+        "cross_line_bmi": 0.05543348800374304,
+        "bmi_line_reset_ratio": 3.507836179839056,
+        "excess_word_bigram_mi": 0.18077132231746518,
+        "word_len_lag1_autocorr": 0.16000572088792722,
+        "line_init_final_len_ratio": 1.1404864091559368,
+        "hapax_legomena_pct": 69.33349669198726
+      }
+    },
+    "chained_markov_grille": {
+      "label": "Chained Markov-Slot Grille",
+      "v2_passed": 14,
+      "v2_total": 14,
+      "v2_z_distance": 0.4738952852668012,
+      "heldout": {
+        "within_line_bmi": 0.1949628924258177,
+        "cross_line_bmi": 0.03297512231002839,
+        "bmi_line_reset_ratio": 5.912423632361347,
+        "excess_word_bigram_mi": 0.19086826341614405,
+        "word_len_lag1_autocorr": 0.013251292899725244,
+        "line_init_final_len_ratio": 0.9609415867480384,
+        "hapax_legomena_pct": 62.563237774030355
+      }
+    },
+    "morph_shorthand_finnish": {
+      "label": "Morph Shorthand (Finnish)",
+      "v2_passed": 8,
+      "v2_total": 14,
+      "v2_z_distance": 1.0555960835591802,
+      "heldout": {
+        "within_line_bmi": 0.22325684006079924,
+        "cross_line_bmi": 0.019878042637683033,
+        "bmi_line_reset_ratio": 11.231329167066413,
+        "excess_word_bigram_mi": 0.37808470241300185,
+        "word_len_lag1_autocorr": 0.0782866568385122,
+        "line_init_final_len_ratio": 0.9969025162704903,
+        "hapax_legomena_pct": 56.63286338527496
+      }
+    },
+    "morph_shorthand_latin": {
+      "label": "Morph Shorthand (Latin)",
+      "v2_passed": 7,
+      "v2_total": 14,
+      "v2_z_distance": 1.29043301132278,
+      "heldout": {
+        "within_line_bmi": 0.22451141416994325,
+        "cross_line_bmi": 0.01574385041663875,
+        "bmi_line_reset_ratio": 14.260260878283644,
+        "excess_word_bigram_mi": 0.09856023713519235,
+        "word_len_lag1_autocorr": 0.0001748237877107579,
+        "line_init_final_len_ratio": 0.9981228114508502,
+        "hapax_legomena_pct": 61.96356900277864
+      }
+    },
+    "naibbe_cipher_italian": {
+      "label": "Naibbe Cipher (Italian)",
+      "v2_passed": 7,
+      "v2_total": 14,
+      "v2_z_distance": 1.5126977767618697,
+      "heldout": {
+        "within_line_bmi": 0.006291384723713059,
+        "cross_line_bmi": 0.025478513298617042,
+        "bmi_line_reset_ratio": 0.24692903584977038,
+        "excess_word_bigram_mi": 0.09813037763901722,
+        "word_len_lag1_autocorr": -0.036988011534032625,
+        "line_init_final_len_ratio": 0.9923142613151154,
+        "hapax_legomena_pct": 32.55610098176718
+      }
+    },
+    "latin": {
+      "label": "Latin (Caesar+Virgil)",
+      "v2_passed": 3,
+      "v2_total": 14,
+      "v2_z_distance": 2.2705594044001085,
+      "heldout": {
+        "within_line_bmi": 0.04657028793751341,
+        "cross_line_bmi": 0.09020635564548697,
+        "bmi_line_reset_ratio": 0.5162639328933285,
+        "excess_word_bigram_mi": 0.19765348117612191,
+        "word_len_lag1_autocorr": 0.0074374883512060485,
+        "line_init_final_len_ratio": 0.9879306304194986,
+        "hapax_legomena_pct": 61.875983111184695
+      }
+    },
+    "italian": {
+      "label": "Italian (Divina Commedia)",
+      "v2_passed": 3,
+      "v2_total": 14,
+      "v2_z_distance": 2.099668626750267,
+      "heldout": {
+        "within_line_bmi": 0.09347412291148638,
+        "cross_line_bmi": 0.13793390663680188,
+        "bmi_line_reset_ratio": 0.6776732798384086,
+        "excess_word_bigram_mi": 0.3770695872972949,
+        "word_len_lag1_autocorr": -0.14697942318422266,
+        "line_init_final_len_ratio": 0.9908262012641943,
+        "hapax_legomena_pct": 61.907313152960086
+      }
+    },
+    "finnish": {
+      "label": "Finnish (Kalevala)",
+      "v2_passed": 4,
+      "v2_total": 14,
+      "v2_z_distance": 2.1896339336760366,
+      "heldout": {
+        "within_line_bmi": 0.043396403252940696,
+        "cross_line_bmi": 0.06528971034381656,
+        "bmi_line_reset_ratio": 0.6646744643897884,
+        "excess_word_bigram_mi": 0.6185490557372564,
+        "word_len_lag1_autocorr": 0.059817849104784215,
+        "line_init_final_len_ratio": 0.9998622304883931,
+        "hapax_legomena_pct": 63.79907621247113
+      }
+    },
+    "english_herbal": {
+      "label": "English (Culpeper Herbal)",
+      "v2_passed": 2,
+      "v2_total": 14,
+      "v2_z_distance": 2.2193171094351967,
+      "heldout": {
+        "within_line_bmi": 0.10902350919125176,
+        "cross_line_bmi": 0.15363684010483916,
+        "bmi_line_reset_ratio": 0.7096182733051264,
+        "excess_word_bigram_mi": 0.9344636732980365,
+        "word_len_lag1_autocorr": -0.12636412468629096,
+        "line_init_final_len_ratio": 1.01581091220924,
+        "hapax_legomena_pct": 43.73536299765808
+      }
+    },
+    "mandarin_pinyin_words": {
+      "label": "Mandarin Pinyin (Words)",
+      "v2_passed": 4,
+      "v2_total": 14,
+      "v2_z_distance": 1.7993045178498612,
+      "heldout": {
+        "within_line_bmi": 0.013910921781044232,
+        "cross_line_bmi": 0.0367830646509385,
+        "bmi_line_reset_ratio": 0.3781882209395867,
+        "excess_word_bigram_mi": 0.34194749694343596,
+        "word_len_lag1_autocorr": 0.03726326533538594,
+        "line_init_final_len_ratio": 1.0052149332293594,
+        "hapax_legomena_pct": 67.77476989713048
+      }
+    }
+  }
+}

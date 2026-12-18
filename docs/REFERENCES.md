@@ -1,12 +1,12 @@
 # References and Methodology Mapping
 
-This document provides verified bibliographic citations, core empirical findings, and accurate mappings between foundational Voynich studies and what `voynich-bench` v0.3 implements.
+This document provides verified bibliographic citations, core empirical findings, and accurate mappings between foundational Voynich studies and what `voynich-bench` v0.4 implements.
 
 ## Benchmark traceability matrix
 
-| Reference | Primary domain | Core verified finding | Implemented in `voynich-bench` v0.3 | Planned / out of scope in v0.3 |
+| Reference | Primary domain | Core verified finding | Implemented in `voynich-bench` v0.4 | Planned / out of scope in v0.4 |
 | :--- | :--- | :--- | :--- | :--- |
-| Currier (1976) | Dialect stratification and positional anomalies | Two statistically distinct "languages" (Currier A/B), strong line-boundary constraints, and consecutive word repeats | `line_start_enrichment`, `line_end_enrichment`, `pos_rigidity`, `adj_exact_rep_pct`, `excess_boundary_mi`; `stratification.py` computes Currier A/B metrics, JSD, Jaccard, and unsupervised SVD accuracy | Paragraph-initial gallows separate from general line starts |
+| Currier (1976) | Dialect stratification and positional anomalies | Two statistically distinct "languages" (Currier A/B), strong line-boundary constraints, line-length decay, and consecutive word repeats | `line_start_enrichment`, `line_end_enrichment`, `pos_rigidity`, `adj_exact_rep_pct`, `excess_boundary_mi`; `stratification.py` (Currier A/B JSD, Jaccard, 97.3% SVD); blind held-out `line_init_final_len_ratio` and `bmi_line_reset_ratio` (`voynich-bench audit`) | Paragraph-initial gallows separate from general line starts |
 | Bennett (1976) | Information theory ($h_2$) | Second-order conditional character entropy ($h_2$) of Voynichese is far lower than European natural languages | `h1_char`, `h2_cond`, `h3_cond` + EVA single-glyph collapse sensitivity (`calibration.py`) | Non-EVA historical transliterations (e.g., Currier, Frogguy) |
 | Landini (2001) | Spectral analysis and Zipf's law | Voynichese obeys Zipf's law and exhibits language-like long-range structure distinct from random text | `zipf_alpha`, `zipf_len_freq_corr`, `word_len_mean`, `word_len_cv`, `word_len_skew` | Power-spectrum / Fourier correlation metrics |
 | Rugg (2004) | Cardan grille hoax | A 16th-century-plausible Cardan grille over syllable tables rapidly produces Voynich-like morphology and low $h_2$ | `cardan_grille_single` and `cardan_grille_multisection` contenders | Historical physical grille layout variants |

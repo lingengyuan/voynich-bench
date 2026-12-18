@@ -18,12 +18,16 @@ from voynich_bench import (
     __version__,
     collapse_eva_digraphs,
     compute_all_metrics,
+    compute_heldout_audit,
     compute_stratification,
     compute_transcription_sensitivity,
     compute_voynich_calibration,
     gen_cardan_grille_multisection,
     gen_cardan_grille_single,
+    gen_chained_markov_grille,
     gen_monoalphabetic_cipher,
+    gen_morph_shorthand_cipher,
+    gen_morph_shorthand_finnish,
     gen_naibbe_cipher,
     gen_self_citation_hoax,
     gen_vigenere_cipher,
@@ -220,8 +224,8 @@ class TestGenerators(unittest.TestCase):
             stems = ["gallia", "est", "omnis", "divisa", "in", "partes", "tres", "quarum", "unam", "incolunt"]
             cls.latin_words = [stems[i % len(stems)] for i in range(5000)]
 
-    def test_all_eight_generators_deterministic_and_sized(self) -> None:
-        self.assertEqual(len(ALL_GENERATORS), 8)
+    def test_all_eleven_generators_deterministic_and_sized(self) -> None:
+        self.assertEqual(len(ALL_GENERATORS), 11)
         for name, (mode, fn) in ALL_GENERATORS.items():
             with self.subTest(generator=name):
                 if mode != "standalone":
@@ -246,6 +250,19 @@ class TestGenerators(unittest.TestCase):
         w_2sec, _ = gen_naibbe_cipher(self.latin_words, seed=42, section_decks=2)
         m_2sec = compute_all_metrics(w_2sec, seed=42)
         self.assertGreater(m_2sec["excess_page_mi"], m["excess_page_mi"] + 0.02)
+
+    def test_chained_markov_grille_and_morph_shorthand_behaviors(self) -> None:
+        w_chain, l_chain = gen_chained_markov_grille(n_words=TARGET_WORDS, seed=42)
+        m_chain = compute_all_metrics(w_chain, lines=l_chain, seed=42)
+        self.assertGreater(m_chain["excess_boundary_mi"], 0.10)
+        self.assertGreater(m_chain["line_start_enrichment"], 3.0)
+        self.assertGreater(m_chain["line_end_enrichment"], 3.0)
+        self.assertLess(abs(m_chain["word_len_skew"]), 0.25)
+
+        w_morph, l_morph = gen_morph_shorthand_cipher(self.latin_words, seed=42, language="latin")
+        m_morph = compute_all_metrics(w_morph, lines=l_morph, seed=42)
+        self.assertGreater(m_morph["excess_boundary_mi"], 0.10)
+        self.assertGreater(m_morph["pos_rigidity"], 0.50)
 
     def test_repeat_suppression_reduces_exact_repeats(self) -> None:
         base_params = MedievalParams(
@@ -352,8 +369,24 @@ class TestRealCorporaAndCLI(unittest.TestCase):
         self.assertLess(sens["voynich_single_glyph"]["h2_cond"], 2.5)
         self.assertGreater(sens["natural_vs_collapsed"]["latin"]["h2_gap_vs_collapsed"], 0.8)
 
+    @unittest.skipUnless(REAL_VOYNICH.exists(), "Real ZL3b-n.txt not present")
+    def test_heldout_audit_unmasks_14_of_14_hoax(self) -> None:
+        parsed = parse_voynich_ivtff(REAL_VOYNICH)
+        vm = compute_all_metrics(parsed["words"], lines=parsed["lines"], seed=42)
+        w_chain, l_chain = gen_chained_markov_grille(n_words=TARGET_WORDS, seed=42)
+        m_chain = compute_all_metrics(w_chain, lines=l_chain, seed=42)
+        sc = score_against_voynich(m_chain, vm, tolerances=V2_TOLERANCES)
+        self.assertEqual(sc["passed_count"], 14)
+
+        h_voy = compute_heldout_audit(parsed["words"], parsed["lines"], seed=42)
+        h_hoax = compute_heldout_audit(w_chain, l_chain, seed=42)
+        self.assertGreater(h_voy["word_len_lag1_autocorr"], 0.12)
+        self.assertLess(h_hoax["word_len_lag1_autocorr"], 0.06)
+        self.assertGreater(h_voy["line_init_final_len_ratio"], 1.10)
+        self.assertLess(h_hoax["line_init_final_len_ratio"], 1.02)
+
     def test_cli_eval_json(self) -> None:
-        self.assertEqual(__version__, "0.3.0")
+        self.assertEqual(__version__, "0.4.0")
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "tiny.txt"
             p.write_text(" ".join(["daiin", "chol", "shol", "qokain", "chedy"] * 60), encoding="utf-8")

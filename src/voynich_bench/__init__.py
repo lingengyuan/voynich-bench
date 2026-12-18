@@ -8,11 +8,18 @@ from voynich_bench.generators import (
     ALL_GENERATORS,
     gen_cardan_grille_multisection,
     gen_cardan_grille_single,
+    gen_chained_markov_grille,
     gen_monoalphabetic_cipher,
+    gen_morph_shorthand_cipher,
+    gen_morph_shorthand_finnish,
     gen_naibbe_cipher,
     gen_self_citation_hoax,
     gen_vigenere_cipher,
     gen_word_nomenclature,
+)
+from voynich_bench.heldout import (
+    compute_heldout_audit,
+    evaluate_chained_grille_multiseed,
 )
 from voynich_bench.metrics import (
     CORE_TOLERANCES,
@@ -28,7 +35,7 @@ from voynich_bench.parser import (
 )
 from voynich_bench.stratification import compute_stratification
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "__version__",
@@ -41,14 +48,19 @@ __all__ = [
     "compute_stratification",
     "compute_voynich_calibration",
     "compute_transcription_sensitivity",
+    "compute_heldout_audit",
+    "evaluate_chained_grille_multiseed",
     "CORE_TOLERANCES",
     "V2_TOLERANCES",
     "gen_monoalphabetic_cipher",
     "gen_vigenere_cipher",
     "gen_naibbe_cipher",
     "gen_word_nomenclature",
+    "gen_morph_shorthand_cipher",
+    "gen_morph_shorthand_finnish",
     "gen_cardan_grille_single",
     "gen_cardan_grille_multisection",
     "gen_self_citation_hoax",
+    "gen_chained_markov_grille",
     "ALL_GENERATORS",
 ]

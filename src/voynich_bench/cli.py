@@ -14,7 +14,18 @@ from voynich_bench.calibration import (
     compute_transcription_sensitivity,
     compute_voynich_calibration,
 )
-from voynich_bench.generators import ALL_GENERATORS, TARGET_WORDS, gen_naibbe_cipher
+from voynich_bench.generators import (
+    ALL_GENERATORS,
+    TARGET_WORDS,
+    gen_chained_markov_grille,
+    gen_morph_shorthand_cipher,
+    gen_morph_shorthand_finnish,
+    gen_naibbe_cipher,
+)
+from voynich_bench.heldout import (
+    compute_heldout_audit,
+    evaluate_chained_grille_multiseed,
+)
 from voynich_bench.metrics import (
     CORE_TOLERANCES,
     V2_TOLERANCES,
@@ -329,6 +340,91 @@ def cmd_calibrate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit(args: argparse.Namespace) -> int:
+    voy_path = Path(args.voynich) if args.voynich else _find_default_voynich()
+    if voy_path is None or not voy_path.exists():
+        print("Error: Voynich IVTFF file not found.", file=sys.stderr)
+        return 1
+
+    corpora_dir = Path(args.corpora_dir) if args.corpora_dir else voy_path.parent
+    if not (corpora_dir / "latin.txt").exists():
+        fallback_dir = Path(__file__).resolve().parents[2] / "data/corpora"
+        if (fallback_dir / "latin.txt").exists():
+            corpora_dir = fallback_dir
+    required = ("latin.txt", "italian.txt", "finnish.txt", "english_herbal.txt", "mandarin_pinyin_words.txt")
+    missing = [fn for fn in required if not (corpora_dir / fn).exists()]
+    if missing:
+        print(f"Error: missing control corpora in {corpora_dir}: {', '.join(missing)}", file=sys.stderr)
+        return 1
+    voy = parse_voynich_ivtff(voy_path)
+    vm = compute_all_metrics(voy["words"], lines=voy["lines"], seed=args.seed)
+
+    lat = parse_plain_text(corpora_dir / "latin.txt", max_words=TARGET_WORDS)
+    ita = parse_plain_text(corpora_dir / "italian.txt", max_words=TARGET_WORDS)
+    fin = parse_plain_text(corpora_dir / "finnish.txt", max_words=TARGET_WORDS)
+    eng = parse_plain_text(corpora_dir / "english_herbal.txt", max_words=TARGET_WORDS)
+    zhw = parse_plain_text(corpora_dir / "mandarin_pinyin_words.txt", max_words=TARGET_WORDS)
+
+    hoax_w, hoax_l = gen_chained_markov_grille(n_words=TARGET_WORDS, seed=args.seed)
+    ciph_fin_w, ciph_fin_l = gen_morph_shorthand_finnish(fin["words"], seed=args.seed)
+    ciph_lat_w, ciph_lat_l = gen_morph_shorthand_cipher(lat["words"], seed=args.seed)
+    nb_ita_w, nb_ita_l = gen_naibbe_cipher(ita["words"], seed=args.seed)
+
+    cases = [
+        ("voynich_ZL3b-n", "Voynich MS (Real)", voy["words"], voy["lines"]),
+        ("chained_markov_grille", "Chained Markov-Slot Grille", hoax_w, hoax_l),
+        ("morph_shorthand_finnish", "Morph Shorthand (Finnish)", ciph_fin_w, ciph_fin_l),
+        ("morph_shorthand_latin", "Morph Shorthand (Latin)", ciph_lat_w, ciph_lat_l),
+        ("naibbe_cipher_italian", "Naibbe Cipher (Italian)", nb_ita_w, nb_ita_l),
+        ("latin", "Latin (Caesar+Virgil)", lat["words"], lat["lines"]),
+        ("italian", "Italian (Divina Commedia)", ita["words"], ita["lines"]),
+        ("finnish", "Finnish (Kalevala)", fin["words"], fin["lines"]),
+        ("english_herbal", "English (Culpeper Herbal)", eng["words"], eng["lines"]),
+        ("mandarin_pinyin_words", "Mandarin Pinyin (Words)", zhw["words"], zhw["lines"]),
+    ]
+
+    systems: dict[str, Any] = {}
+    print(f"{'System':<28} | {'v2':>5} | {'InBMI':>6} | {'CrBMI':>6} | {'Reset':>6} | {'WBigMI':>6} | {'LenAC1':>7} | {'LnI/F':>6} | {'Hapax%':>6}")
+    print("-" * 100)
+    for key, label, ws, ls in cases:
+        m = compute_all_metrics(ws, lines=ls, seed=args.seed)
+        sc = score_against_voynich(m, vm, tolerances=V2_TOLERANCES)
+        h = compute_heldout_audit(ws, ls, seed=args.seed)
+        v2_str = "  REF" if key == "voynich_ZL3b-n" else f"{sc['passed_count']:>2}/14"
+        systems[key] = {
+            "label": label,
+            "v2_passed": sc["passed_count"],
+            "v2_total": sc["total_tests"],
+            "v2_z_distance": sc["z_distance"],
+            "heldout": h,
+        }
+        print(
+            f"{label:<28} | {v2_str:>5} | {h['within_line_bmi']:6.4f} | {h['cross_line_bmi']:6.4f} | "
+            f"{h['bmi_line_reset_ratio']:5.2f}x | {h['excess_word_bigram_mi']:6.3f} | "
+            f"{h['word_len_lag1_autocorr']:+7.4f} | {h['line_init_final_len_ratio']:6.3f} | "
+            f"{h['hapax_legomena_pct']:5.1f}%"
+        )
+
+    chained_ms = evaluate_chained_grille_multiseed(vm, seeds=tuple(range(args.seeds)), n_words=TARGET_WORDS)
+    print(
+        f"\nChained Markov-Slot Grille ({chained_ms['n_seeds']}-seed check): "
+        f"{chained_ms['passed_mean']:.2f}±{chained_ms['passed_std']:.2f}/14 "
+        f"(perfect 14/14 on {chained_ms['perfect_14_count']}/{chained_ms['n_seeds']} seeds, mean z={chained_ms['z_mean']:.3f})"
+    )
+
+    payload = {
+        "seed": args.seed,
+        "chained_grille_multiseed": chained_ms,
+        "systems": systems,
+    }
+    if args.output:
+        out_path = Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        print(f"Saved held-out audit results to {out_path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="voynich-bench",
@@ -373,6 +469,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_cal.add_argument("--permutations", type=int, default=50, help="Number of permutation null shuffles.")
     p_cal.add_argument("--seed", type=int, default=42)
     p_cal.set_defaults(func=cmd_calibrate)
+
+    p_aud = sub.add_parser("audit", help="Run blind held-out out-of-benchmark forensic audit and 10-seed check.")
+    p_aud.add_argument("--voynich", default=None, help="Path to Voynich IVTFF file.")
+    p_aud.add_argument("--corpora-dir", default=None, help="Directory containing control corpora (defaults to Voynich parent or data/corpora).")
+    p_aud.add_argument("--output", default="results/heldout_audit.json", help="JSON output path.")
+    p_aud.add_argument("--seeds", type=int, default=10, help="Number of seeds for Chained Grille stability check.")
+    p_aud.add_argument("--seed", type=int, default=42)
+    p_aud.set_defaults(func=cmd_audit)
 
     return parser
 

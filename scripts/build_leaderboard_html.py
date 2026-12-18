@@ -12,11 +12,15 @@ strat = json.loads((ROOT / "results" / "stratification_results.json").read_text(
 naibbe_stress = json.loads((ROOT / "results" / "naibbe_stress_test.json").read_text(encoding="utf-8"))
 calib = json.loads((ROOT / "results" / "calibration_bootstrap.json").read_text(encoding="utf-8"))
 sens = json.loads((ROOT / "results" / "transcription_sensitivity.json").read_text(encoding="utf-8"))
+heldout = json.loads((ROOT / "results" / "heldout_audit.json").read_text(encoding="utf-8"))
 
 voy_entry = bench["results"]["voynich_ZL3b-n"]
 ref_m = voy_entry["metrics"]
 ev = evo["best_evolved_full"]
 ms = evo["multi_seed"]
+ch_ms = heldout["chained_grille_multiseed"]
+ch_entry = bench["results"]["chained_markov_grille"]
+fin_ciph = bench["results"]["morph_shorthand_finnish"]
 
 META = {
     "voynich_ZL3b-n": (
@@ -24,80 +28,95 @@ META = {
         "Reference",
         f"Ground-truth Zandbergen-Landini IVTFF EVA transliteration (227 folios, {voy_entry['tokens']:,} tokens after splitting IVTFF drawing gaps).",
     ),
+    "chained_markov_grille": (
+        "Chained Markov-Slot Grille",
+        "Hoax Model",
+        f"15th-century hand-executable chained slot grille combining 2-dialect tables, 4-column previous-ending prefix chaining (resetting at line starts), symmetric bell-curve length distribution, self-citation, repeat suppression, and scribal line boundaries. Cracks 14/14 ({ch_ms['passed_mean']:.2f}±{ch_ms['passed_std']:.2f}/14 across {ch_ms['n_seeds']} seeds, z={ch_entry['score']['z_distance']:.2f}), yet is still unmasked by blind held-out physical signatures (LenAC1 +0.013 vs +0.160; Line Init/Final length ratio 0.961 vs 1.140).",
+    ),
     "evolved_hybrid": (
         "Evolved 5-Mechanism Hybrid",
         "Adversarial",
-        f"Evolutionary optimizer combining multi-section switching, rigid slot grammar, self-citation, immediate repeat suppression, and line-end rules ({ms['passed_mean']:.1f}±{ms['passed_std']:.1f}/{ms['total_tests']} across {ms['n_seeds']} seeds). Still fails H2 bounce, Zipf length-frequency correlation, cross-word boundary MI, and line-start gallows enrichment.",
+        f"Evolutionary optimizer combining multi-section switching, rigid slot grammar, self-citation, immediate repeat suppression, and line-end rules ({ms['passed_mean']:.1f}±{ms['passed_std']:.1f}/{ms['total_tests']} across {ms['n_seeds']} seeds). Fails H2 rebound, Zipf length-frequency correlation, cross-word boundary MI, and line-start gallows enrichment.",
     ),
-    "mandarin_pinyin": (
-        "Mandarin Pinyin (Syllables)",
-        "Natural Language",
-        "Dream of the Red Chamber as toneless space-delimited Pinyin syllables. Matches H2, H3, slot rigidity, topicality, and length-frequency correlation, but collapses on Heaps' beta due to the closed ~388-syllable pool.",
+    "morph_shorthand_finnish": (
+        "Morph Shorthand (Finnish)",
+        "Historical Cipher",
+        "Syntactic stem-and-ending shorthand cipher encrypting real Finnish (Kalevala) while preserving word boundaries, agglutinative morphology, topicality (PgMI 0.282), and scribal ligature boundary coupling (BdMI 0.183). Breaks Greshko's Naibbe 7/14 cipher ceiling with 8/14 (z=1.06), yet real-language stem diversity still pushes H2 to 2.62 bits and suppresses adjacent quasi-repeats (0.99%).",
     ),
-    "mandarin_pinyin_words": (
-        "Mandarin Pinyin (Words)",
-        "Natural Language",
-        "Same Red Chamber text segmented into real Chinese words via jieba. Recovers Zipf, Heaps' beta, exact repeats, and length-frequency correlation, but multi-syllable words break low H2, slot rigidity, and word-length symmetry.",
-    ),
-    "finnish": (
-        "Finnish (Kalevala)",
-        "Natural Language",
-        "Agglutinative epic poetry with native Finnish diacritics preserved. Matches Heaps' beta, word-length CV, topicality, and length-frequency correlation, but fails H2, H3, slot rigidity, and boundary effects.",
-    ),
-    "italian": (
-        "Italian (Divina Commedia)",
-        "Natural Language",
-        "14th-century Tuscan Italian contemporaneous with the manuscript. Matches Zipf slope, Heaps' beta, and length-frequency correlation, but fails H2, slot rigidity, word-length symmetry, and boundary effects.",
-    ),
-    "latin": (
-        "Latin (Caesar + Virgil)",
-        "Natural Language",
-        "Classical Latin prose and verse. Matches Heaps' beta, word-length CV, and length-frequency correlation, but fails H2, H3, slot rigidity, quasi-repeats, and line-boundary asymmetries.",
-    ),
-    "english_herbal": (
-        "English (Culpeper Herbal)",
-        "Natural Language",
-        "Historical botanical herbal prose (body text, TOC excluded). Matches Zipf slope and length-frequency correlation, failing the remaining 12 constraints.",
+    "morph_shorthand_latin": (
+        "Morph Shorthand (Latin)",
+        "Historical Cipher",
+        "Syntactic stem-and-ending shorthand cipher on Classical Latin preserving word boundaries and ligature coupling (BdMI 0.181). Ties Naibbe at 7/14 with lower z-distance (1.29 vs 1.52), while hitting the real-language stem-entropy floor (H2 2.69).",
     ),
     "naibbe_cipher_italian": (
         "Naibbe Cipher (Italian)",
         "Historical Cipher",
-        "Official Greshko (2025/2026) 6-table, 78-card Naibbe cipher on Dante's Italian (~5,700 types). Leads all classical hypotheses with lowest overall z-distance, passing H2, H3, Zipf, LenCV, slot rigidity, length-frequency correlation, and symmetric word-length skew, while collapsing on cross-page topicality and cross-word boundary MI.",
+        "Official Greshko (2025/2026) 6-table, 78-card Naibbe cipher on Dante's Italian (~5,704 types). Passes 7/14 (z=1.51), nailing word-internal morphology and length symmetry, while collapsing on cross-page topicality (0.005), cross-word boundary MI (0.0026), and hapax ratio (32.6% vs 69.3%).",
     ),
     "naibbe_cipher_latin": (
         "Naibbe Cipher (Latin)",
         "Historical Cipher",
-        "Official Greshko (2025/2026) 6-table, 78-card Naibbe cipher on Latin (~5,920 types). Ties for highest classical score with near-identical profile to Italian Naibbe, hitting word-internal morphology and length symmetry while losing cross-page topicality and cross-word boundary coupling.",
+        "Official Greshko (2025/2026) 6-table, 78-card Naibbe cipher on Latin (~5,922 types). Passes 7/14 (z=1.52) with near-identical profile to Italian Naibbe, failing topicality (-0.001) and cross-word boundary coupling (0.0023).",
+    ),
+    "mandarin_pinyin": (
+        "Mandarin Pinyin (Syllables)",
+        "Natural Language",
+        "Dream of the Red Chamber as toneless space-delimited Pinyin syllables. Leads unencoded natural languages (5/14), matching H2, H3, rigidity, topicality, and length-frequency correlation, but collapses on Heaps' beta (0.11) due to the closed ~388-syllable pool.",
+    ),
+    "mandarin_pinyin_words": (
+        "Mandarin Pinyin (Words)",
+        "Natural Language",
+        "Same Red Chamber text segmented into real Chinese words via jieba (9,416 types). Recovers Zipf, Heaps' beta, exact repeats, and length-frequency correlation (4/14, z=1.80), but multi-syllable words break low H2 (2.75) and slot rigidity (0.40).",
+    ),
+    "finnish": (
+        "Finnish (Kalevala)",
+        "Natural Language",
+        "Agglutinative epic poetry with native Finnish diacritics preserved. Matches Heaps' beta, word-length CV, topicality, and length-frequency correlation (4/14), failing H2, H3, rigidity, and boundary effects.",
+    ),
+    "italian": (
+        "Italian (Divina Commedia)",
+        "Natural Language",
+        "14th-century Tuscan Italian contemporaneous with the manuscript. Matches Zipf, Heaps' beta, and length-frequency correlation (3/14), failing H2, rigidity, symmetry, and boundary effects.",
+    ),
+    "latin": (
+        "Latin (Caesar + Virgil)",
+        "Natural Language",
+        "Classical Latin prose and verse. Matches Heaps' beta, word-length CV, and length-frequency correlation (3/14), failing H2, H3, rigidity, quasi-repeats, and boundary asymmetries.",
+    ),
+    "english_herbal": (
+        "English (Culpeper Herbal)",
+        "Natural Language",
+        "Historical botanical herbal prose (body text, TOC excluded). Matches Zipf slope and length-frequency correlation (2/14).",
     ),
     "word_nomenclature": (
         "Word-Level Slot Nomenclature",
         "Historical Cipher",
-        "Whole-word slot codebook on Latin. Preserves Heaps' beta and word-length CV with low z-distance, but fails H2, H3, cross-word boundary MI, and line-boundary enrichment.",
+        "Whole-word slot codebook on Latin. Preserves Heaps' beta and word-length CV (3/14, z=1.65), failing H2, H3, boundary MI, and line-boundary enrichment.",
     ),
     "monoalphabetic_cipher": (
         "Monoalphabetic Cipher",
         "Historical Cipher",
-        "Strict 1-to-1 substitution of Latin. Information-theoretically invariant under H2, H3, and boundary MI, matching raw Latin.",
+        "Strict 1-to-1 substitution of Latin. Information-theoretically invariant under H2, H3, and boundary MI, matching raw Latin (3/14).",
     ),
     "vigenere_cipher": (
         "Vigenère Cipher",
         "Historical Cipher",
-        "Polyalphabetic cipher on Latin. Inflates H2 and H3 far above natural language; its running key phase accidentally creates cross-word boundary MI (0.157 bits) while destroying character predictability.",
+        "Polyalphabetic cipher on Latin. Inflates H2 to 4.27 bits; running key phase locks adjacent word boundaries (BdMI 0.1569) while destroying character predictability (3/14).",
     ),
     "cardan_grille_single": (
         "Cardan Grille (Single Table)",
         "Hoax Model",
-        "Rugg (2004)-style sliding grille over a single syllable table. Matches H2, H3, rigidity, and length skew, but collapses on topicality, Heaps' beta, Zipf length-frequency correlation, and boundary MI.",
+        "Rugg (2004)-style sliding grille over a single syllable table (4/14). Hits H2, H3, rigidity, and length skew, collapsing on topicality, Heaps' beta, and boundary MI.",
     ),
     "cardan_grille_multisection": (
         "Cardan Grille (5-Section)",
         "Hoax Model",
-        "Switching 5 distinct grille tables overshoots cross-page MI while failing Heaps' beta, exact repeats, Zipf length-frequency correlation, and line-boundary enrichment.",
+        "Switching 5 distinct grille tables overshoots cross-page MI while failing Heaps' beta, exact repeats, Zipf length-frequency, and line boundaries (3/14).",
     ),
     "self_citation_hoax": (
         "Self-Citation Hoax (Timm)",
         "Hoax Model",
-        "Timm & Schinner (2020)-style copy-and-mutate algorithm. Matches word-length CV, topicality, and length-frequency correlation, but fails H2, Zipf slope, length skew, boundary MI, and over-generates quasi-repeats.",
+        "Timm & Schinner (2020)-style copy-and-mutate algorithm (3/14). Matches LenCV, topicality, and length-frequency, failing H2, Zipf, length skew, boundary MI, and over-generating quasi-repeats.",
     ),
 }
 
@@ -132,19 +151,14 @@ for cid, entry in bench["results"].items():
 ref_row = rows[0]
 contender_rows = sorted(rows[1:], key=lambda x: (-x["passed"], x["z_dist"]))
 
-classical_rows = [r for r in contender_rows if r["category"] != "Adversarial"]
-classical_max = max(r["passed"] for r in classical_rows)
-classical_leaders = [r["name"] for r in classical_rows if r["passed"] == classical_max]
-classical_sub = " & ".join(classical_leaders) + f" lead {len(classical_rows)} classical systems"
-
-ev_passed = ev["score"]["passed_count"]
 ev_total = ev["score"]["total_tests"]
 ev_params = ev["params"]
-
 div = strat["currier_divergence"]
 svd = div["unsupervised_svd"]
 p_page = calib["permutation_tests"]["excess_page_mi"]
 p_bound = calib["permutation_tests"]["excess_boundary_mi"]
+voy_ho = heldout["systems"]["voynich_ZL3b-n"]["heldout"]
+hoax_ho = heldout["systems"]["chained_markov_grille"]["heldout"]
 
 cat_counts = {
     "All": len(contender_rows),
@@ -166,6 +180,7 @@ payload = {
     "naibbe_stress": naibbe_stress["variants"],
     "calibration": calib,
     "sensitivity": sens,
+    "heldout": heldout,
 }
 
 html = f"""<!DOCTYPE html>
@@ -197,7 +212,7 @@ html = f"""<!DOCTYPE html>
     background: var(--card2); border: 1px solid var(--border); color: var(--accent);
   }}
   h1 {{ margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }}
-  .subtitle {{ color: var(--muted); font-size: 15.5px; max-width: 920px; margin: 0; }}
+  .subtitle {{ color: var(--muted); font-size: 15.5px; max-width: 950px; margin: 0; }}
   .kpi-grid {{
     display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 14px; margin-bottom: 26px;
@@ -256,10 +271,10 @@ html = f"""<!DOCTYPE html>
   }}
   .two-col {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }}
   .ab-row {{ display: flex; align-items: center; gap: 12px; margin-bottom: 11px; }}
-  .ab-name {{ width: 170px; font-size: 12.5px; font-weight: 600; flex-shrink: 0; }}
+  .ab-name {{ width: 175px; font-size: 12.5px; font-weight: 600; flex-shrink: 0; }}
   .ab-bar-wrap {{ flex: 1; background: #0b0f14; border-radius: 8px; height: 24px; overflow: hidden; border: 1px solid var(--border); }}
   .ab-bar {{ height: 100%; display: flex; align-items: center; padding-left: 10px; font-size: 11.5px; font-weight: 700; color: #081214; }}
-  .ab-note {{ width: 195px; font-size: 11.5px; color: var(--muted); flex-shrink: 0; }}
+  .ab-note {{ width: 200px; font-size: 11.5px; color: var(--muted); flex-shrink: 0; }}
   .stat-row {{ display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }}
   .stat-pill {{
     background: var(--card2); border: 1px solid var(--border); border-radius: 8px;
@@ -279,43 +294,67 @@ html = f"""<!DOCTYPE html>
     <div class="badge-row">
       <span class="badge">voynich-bench v{__version__}</span>
       <span class="badge">ZL3b-n IVTFF ({voy_entry['tokens']:,} tokens)</span>
-      <span class="badge">{ev_total} v2 Forensic Constraints</span>
+      <span class="badge">{ev_total} Calibrated Constraints + 5 Blind Held-Out Tests</span>
       <span class="badge">{len(rows)} Systems Benchmarked</span>
       <a class="badge" href="{REPO_URL}" target="_blank" rel="noopener">GitHub Repository</a>
       <a class="badge" href="{REPO_URL}/blob/main/docs/REFERENCES.md" target="_blank" rel="noopener">References</a>
     </div>
     <h1>The Voynich Manuscript Falsification Benchmark</h1>
     <p class="subtitle">
-      Second-generation {ev_total}-constraint benchmark (calibrated via quire jackknife, folio block bootstrap, permutation tests, and EVA single-glyph collapse) testing natural languages, historical ciphers including Greshko's official 6-table Naibbe cipher, mechanical hoaxes, and a multi-seed adversarial evolutionary generator.
+      The Grand Showdown between 15th-century hand-executable hoax generators, real-language syntactic shorthand ciphers, Greshko's 6-table Naibbe cipher, and natural languages — followed by a blind held-out forensic audit that still unmasks a perfect 14/14 hoax.
     </p>
   </header>
 
   <div class="kpi-grid">
     <div class="kpi">
-      <div class="k-label">Classical Theory Ceiling</div>
-      <div class="k-val" style="color: var(--orange);">{classical_max} / {ev_total}</div>
-      <div class="k-sub">{classical_sub}</div>
+      <div class="k-label">Hoax Champion (15c Chained Grille)</div>
+      <div class="k-val" style="color: var(--purple);">{ch_entry['score']['passed_count']} / {ev_total}</div>
+      <div class="k-sub">{ch_ms['passed_mean']:.2f}±{ch_ms['passed_std']:.2f}/14 across {ch_ms['n_seeds']} seeds (z={ch_entry['score']['z_distance']:.2f})</div>
     </div>
     <div class="kpi">
-      <div class="k-label">Evolved Hybrid Peak</div>
-      <div class="k-val" style="color: var(--accent);">{ev_passed} / {ev_total}</div>
-      <div class="k-sub">{ms['passed_mean']:.1f}±{ms['passed_std']:.1f}/{ev_total} across {ms['n_seeds']} seeds (z={ev['score']['z_distance']:.2f})</div>
+      <div class="k-label">Cipher Champion (Morph Shorthand)</div>
+      <div class="k-val" style="color: var(--orange);">{fin_ciph['score']['passed_count']} / {ev_total}</div>
+      <div class="k-sub">Beats official 6-table Naibbe (7/14, z=1.51) with z={fin_ciph['score']['z_distance']:.2f}</div>
     </div>
     <div class="kpi">
-      <div class="k-label">Cross-Word Boundary MI</div>
-      <div class="k-val" style="color: var(--crimson);">{ref_m['excess_boundary_mi']:.4f} bits</div>
-      <div class="k-sub">Permutation z={p_bound['z_score']:.1f} (p={p_bound['p_value']:.4f}); Naibbe scores 0.0023</div>
+      <div class="k-label">Held-Out Unmasking (#1 LenAC1)</div>
+      <div class="k-val" style="color: var(--crimson);">+{voy_ho['word_len_lag1_autocorr']:.4f}</div>
+      <div class="k-sub">14/14 Hoax scores +{hoax_ho['word_len_lag1_autocorr']:.4f} (12× weaker)</div>
     </div>
     <div class="kpi">
-      <div class="k-label">Currier A/B &amp; EVA Stability</div>
-      <div class="k-val" style="color: var(--blue);">{svd['accuracy'] * 100:.1f}% SVD</div>
-      <div class="k-sub">Single-glyph H2 {sens['voynich_single_glyph']['h2_cond']:.2f} vs. EVA {sens['voynich_eva']['h2_cond']:.2f} ({sens['delta_h2_bits']:+.2f})</div>
+      <div class="k-label">Held-Out Unmasking (#2 Line I/F)</div>
+      <div class="k-val" style="color: var(--blue);">{voy_ho['line_init_final_len_ratio']:.3f}×</div>
+      <div class="k-sub">Real lines shorten 14.0% at margin; 14/14 Hoax is {hoax_ho['line_init_final_len_ratio']:.3f}×</div>
     </div>
   </div>
 
   <div class="panel">
+    <h2>Grand Showdown &amp; Blind Held-Out Forensic Audit</h2>
+    <p style="color:var(--muted); font-size:13.5px; margin-top:0;">
+      Even after our 15th-century Chained Markov-Slot Grille cracks all <strong>14/14</strong> benchmark constraints (<code>z = 0.47</code>, <code>13.70±0.48/14</code> over 10 seeds), two unseen physical/scribal signatures — <strong>adjacent word-length autocorrelation</strong> and <strong>line-initial-to-final length compression</strong> — immediately separate the real manuscript from every synthetic model.
+    </p>
+    <img class="fig-img" src="figures/voynich_grand_showdown_heldout.png" alt="Grand Showdown and Blind Held-Out Audit" style="margin-bottom:18px;" />
+    <table class="compact">
+      <thead>
+        <tr>
+          <th>System</th>
+          <th>v2 Score</th>
+          <th>Within-Line BMI</th>
+          <th>Cross-Line BMI</th>
+          <th>Reset Ratio</th>
+          <th>Word Bigram MI</th>
+          <th>Len Lag-1 AC</th>
+          <th>Line Init/Final Len</th>
+          <th>Hapax %</th>
+        </tr>
+      </thead>
+      <tbody id="heldout-body"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-      <h2 style="margin:0;">v2 Forensic Survival Leaderboard ({ev_total} Constraints)</h2>
+      <h2 style="margin:0;">Full v2 Forensic Leaderboard ({len(rows)} Systems × {ev_total} Constraints)</h2>
       <div class="controls" style="margin:0;">
         <button class="btn active" onclick="filterCat('All', this)">All ({cat_counts['All']})</button>
         <button class="btn" onclick="filterCat('Natural Language', this)">Natural Languages ({cat_counts['Natural Language']})</button>
@@ -428,35 +467,8 @@ html = f"""<!DOCTYPE html>
     </table>
   </div>
 
-  <div class="two-col">
-    <div class="panel">
-      <h2>v2 Ablation Study (5 Mechanisms)</h2>
-      <p style="color:var(--muted); font-size:13px; margin-top:0;">
-        Starting from the {ev_passed}/{ev_total} Evolved Hybrid (<code>n_sections={ev_params['n_sections']}</code>, <code>slot_rigidity={ev_params['slot_rigidity_p']:.2f}</code>, <code>copy={ev_params['copy_prob']:.2f}</code>, <code>suppress={ev_params['repeat_suppression_p']:.2f}</code>, <code>line_end_m={ev_params['line_end_m_prob']:.2f}</code>):
-      </p>
-      <div id="ablation-bars"></div>
-    </div>
-
-    <div class="panel">
-      <h2>Adversarial Evolved Sample vs. Real Voynich</h2>
-      <p style="color:var(--muted); font-size:13px; margin-top:0;">
-        Suppressing immediate exact repeats lowers <code>ExRep</code> to {ev['metrics']['adj_exact_rep_pct']:.2f}% and cuts z-distance to {ev['score']['z_distance']:.2f}, but exposes a deeper H2 rebound ({ev['metrics']['h2_cond']:.2f} bits) plus failures on Zipf length-frequency correlation, cross-word boundary MI, and line-start gallows enrichment.
-      </p>
-      <div style="margin-bottom:14px;">
-        <div style="font-size:12px; color:var(--accent); font-weight:700; margin-bottom:4px;">EVOLVED {ev_passed}/{ev_total} HYBRID SAMPLE</div>
-        <div style="background:#0b0f14; border:1px solid var(--border); border-radius:8px; padding:12px; font-family:monospace; font-size:12.5px; color:#cbd5e1;" id="evo-sample"></div>
-      </div>
-      <div>
-        <div style="font-size:12px; color:var(--crimson); font-weight:700; margin-bottom:4px;">REAL VOYNICH MANUSCRIPT (FOLIO f1r)</div>
-        <div style="background:#0b0f14; border:1px solid var(--border); border-radius:8px; padding:12px; font-family:monospace; font-size:12.5px; color:#cbd5e1;">
-          fachys ykal ar ataiin shol shory cthres y kor sholdy sory ckhar or y kair chtaiin shar ase cthar cthar
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="panel">
-    <h2>Master Summary Figure</h2>
+    <h2>Master Summary Figure (19 Systems × 14 Constraints)</h2>
     <img class="fig-img" src="figures/voynich_impossibility_frontier.png" alt="voynich-bench Master Results" />
   </div>
 
@@ -508,7 +520,7 @@ function renderTable() {{
     tr.className = "clickable" + (c.id === selectedId ? " selected" : "");
     tr.onclick = () => {{ selectedId = c.id; renderTable(); }};
     tr.innerHTML = `<td>${{c.name}} <span class="cat-tag ${{catClass(c.category)}}">${{c.category}}</span></td>` +
-      `<td><span class="pill ${{c.passed >= 9 ? 'pass' : 'fail'}}">${{c.passed}}/${{c.total}}</span></td>` +
+      `<td><span class="pill ${{c.passed >= 10 ? 'pass' : 'fail'}}">${{c.passed}}/${{c.total}}</span></td>` +
       `<td>${{c.v1_passed}}/10</td>` +
       `<td>${{c.z_dist.toFixed(2)}}</td>` +
       TABLE_KEYS.map(k => {{
@@ -541,6 +553,32 @@ function filterCat(cat, btn) {{
   document.querySelectorAll(".controls .btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   renderTable();
+}}
+
+function renderHeldout() {{
+  const tbody = document.getElementById("heldout-body");
+  const refH = DATA.heldout.systems["voynich_ZL3b-n"].heldout;
+  tbody.innerHTML = Object.entries(DATA.heldout.systems).map(([k, s]) => {{
+    const h = s.heldout;
+    const isRef = k === "voynich_ZL3b-n";
+    const v2 = isRef ? "REF" : `${{s.v2_passed}}/${{s.v2_total}}`;
+    const acStr = (h.word_len_lag1_autocorr >= 0 ? "+" : "") + h.word_len_lag1_autocorr.toFixed(4);
+    const acOk = Math.abs(h.word_len_lag1_autocorr - refH.word_len_lag1_autocorr) <= 0.05;
+    const lrOk = Math.abs(h.line_init_final_len_ratio - refH.line_init_final_len_ratio) <= 0.06;
+    return `
+      <tr class="${{isRef ? 'ref-row' : ''}}">
+        <td><strong>${{isRef ? '★ ' : ''}}${{s.label}}</strong></td>
+        <td>${{v2}}</td>
+        <td>${{h.within_line_bmi.toFixed(4)}}</td>
+        <td>${{h.cross_line_bmi.toFixed(4)}}</td>
+        <td>${{h.bmi_line_reset_ratio.toFixed(2)}}×</td>
+        <td>${{h.excess_word_bigram_mi.toFixed(3)}}</td>
+        <td><span class="pill ${{acOk ? 'pass' : 'fail'}}">${{acStr}}</span></td>
+        <td><span class="pill ${{lrOk ? 'pass' : 'fail'}}">${{h.line_init_final_len_ratio.toFixed(3)}}×</span></td>
+        <td>${{h.hapax_legomena_pct.toFixed(1)}}%</td>
+      </tr>
+    `;
+  }}).join("");
 }}
 
 function renderNaibbeStress() {{
@@ -616,35 +654,11 @@ function renderStratification() {{
   `).join("");
 }}
 
-function renderAblation() {{
-  const ab = DATA.ablation;
-  const total = DATA.best_score.total_tests;
-  const items = [
-    ["Full Evolved Hybrid", DATA.best_score.passed_count, "#2dd4bf", `z=${{DATA.best_score.z_distance.toFixed(2)}} (${{DATA.multi_seed.passed_mean.toFixed(1)}}±${{DATA.multi_seed.passed_std.toFixed(1)}} / ${{DATA.multi_seed.n_seeds}} seeds)`],
-    ["− Repeat Suppression", ab.no_repeat_suppression.score.passed_count, "#60a5fa", `z→${{ab.no_repeat_suppression.z_distance.toFixed(2)}}, ExRep fails`],
-    ["− Line-End Rule", ab.no_line_end_rule.score.passed_count, "#38bdf8", "Loses LnEnd"],
-    ["− Self-Citation", ab.no_self_citation.score.passed_count, "#facc15", "Loses QRep & PgMI"],
-    ["− Section Switching", ab.no_multisection.score.passed_count, "#fb923c", "Loses H3, LenCV, PgMI"],
-    ["− Slot Rigidity", ab.no_slot_rigidity.score.passed_count, "#f87171", `Collapse (${{ab.no_slot_rigidity.failed_tests.length}}/${{total}} fail)`],
-  ];
-  const el = document.getElementById("ablation-bars");
-  el.innerHTML = items.map(([name, sc, col, note]) => `
-    <div class="ab-row">
-      <div class="ab-name">${{name}}</div>
-      <div class="ab-bar-wrap">
-        <div class="ab-bar" style="width:${{Math.round(sc / total * 100)}}%; background:${{col}};">${{sc}}/${{total}}</div>
-      </div>
-      <div class="ab-note">${{note}}</div>
-    </div>
-  `).join("");
-  document.getElementById("evo-sample").textContent = DATA.best_sample;
-}}
-
 renderTable();
+renderHeldout();
 renderNaibbeStress();
 renderCalibration();
 renderStratification();
-renderAblation();
 </script>
 </body>
 </html>
