@@ -1,0 +1,128 @@
+[
+  {
+    "filename": "voynich_ZL3b-n.txt",
+    "language": "Voynichese (EVA ZL3b-n transcription)",
+    "source_title": "Voynich Manuscript ZL3b-n IVTFF Transliteration (René Zandbergen)",
+    "source_url": "https://www.voynich.nu/data/ZL3b-n.txt",
+    "token_count": 38982,
+    "unique_types": 8162,
+    "top_10_words": [
+      "daiin",
+      "ol",
+      "aiin",
+      "chedy",
+      "shedy",
+      "ar",
+      "chol",
+      "or",
+      "s",
+      "chey"
+    ],
+    "raw_tokens": 38982
+  },
+  {
+    "filename": "latin.txt",
+    "language": "Latin",
+    "source_title": "Julius Caesar, De Bello Gallico (I-IV) + Virgil, Aeneidos",
+    "source_url": "https://www.gutenberg.org/ebooks/218 ; https://www.gutenberg.org/ebooks/227",
+    "token_count": 38982,
+    "unique_types": 12079,
+    "top_10_words": [
+      "et",
+      "in",
+      "ad",
+      "cum",
+      "quod",
+      "non",
+      "atque",
+      "se",
+      "ex",
+      "qui"
+    ],
+    "raw_tokens": 42000
+  },
+  {
+    "filename": "english_herbal.txt",
+    "language": "English",
+    "source_title": "Nicholas Culpeper, The Complete Herbal",
+    "source_url": "https://www.gutenberg.org/ebooks/49513",
+    "token_count": 38982,
+    "unique_types": 3633,
+    "top_10_words": [
+      "the",
+      "and",
+      "of",
+      "in",
+      "it",
+      "a",
+      "to",
+      "is",
+      "or",
+      "are"
+    ],
+    "raw_tokens": 40000
+  },
+  {
+    "filename": "italian.txt",
+    "language": "Italian",
+    "source_title": "Dante Alighieri, La Divina Commedia",
+    "source_url": "https://www.gutenberg.org/ebooks/1012",
+    "token_count": 38982,
+    "unique_types": 7466,
+    "top_10_words": [
+      "e",
+      "che",
+      "la",
+      "a",
+      "di",
+      "si",
+      "non",
+      "per",
+      "l",
+      "io"
+    ],
+    "raw_tokens": 40000
+  },
+  {
+    "filename": "mandarin_pinyin.txt",
+    "language": "Mandarin Chinese (Pinyin)",
+    "source_title": "Cao Xueqin, 紅樓夢 (Dream of the Red Chamber)",
+    "source_url": "https://www.gutenberg.org/ebooks/24264",
+    "token_count": 38982,
+    "unique_types": 388,
+    "top_10_words": [
+      "shi",
+      "yi",
+      "zhi",
+      "de",
+      "le",
+      "you",
+      "yu",
+      "bu",
+      "ren",
+      "zi"
+    ],
+    "raw_tokens": 40000
+  },
+  {
+    "filename": "finnish.txt",
+    "language": "Finnish",
+    "source_title": "Elias Lönnrot, Kalevala",
+    "source_url": "https://www.gutenberg.org/ebooks/7000",
+    "token_count": 38982,
+    "unique_types": 13746,
+    "top_10_words": [
+      "on",
+      "ei",
+      "siita",
+      "itse",
+      "kun",
+      "vainamoinen",
+      "vanha",
+      "en",
+      "jo",
+      "tuon"
+    ],
+    "raw_tokens": 40000
+  }
+]
