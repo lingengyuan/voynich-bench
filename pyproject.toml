@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "voynich-bench"
-version = "0.1.0"
+version = "0.2.0"
 description = "Alphabet-agnostic forensic benchmark suite for evaluating Voynich Manuscript decipherment and hoax hypotheses."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -19,3 +19,6 @@ voynich-bench = "voynich_bench.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+voynich_bench = ["data/*.csv"]

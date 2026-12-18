@@ -2,10 +2,13 @@
 import json
 from pathlib import Path
 
+from voynich_bench import __version__
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = "https://github.com/lingengyuan/voynich-bench"
 bench = json.loads((ROOT / "results" / "benchmark_results.json").read_text(encoding="utf-8"))
 evo = json.loads((ROOT / "results" / "adversarial_evolution.json").read_text(encoding="utf-8"))
+strat = json.loads((ROOT / "results" / "stratification_results.json").read_text(encoding="utf-8"))
 
 voy_entry = bench["results"]["voynich_ZL3b-n"]
 ref_m = voy_entry["metrics"]
@@ -23,14 +26,19 @@ META = {
         "Evolutionary optimizer combining multi-section switching, rigid slot grammar, Timm-style self-citation, and an explicit line-end glyph rule.",
     ),
     "mandarin_pinyin": (
-        "Mandarin Pinyin (Red Chamber)",
+        "Mandarin Pinyin (Syllables)",
         "Natural Language",
-        "Dream of the Red Chamber converted to toneless space-delimited Pinyin syllables. Matches H2, H3, slot rigidity, and topicality, but collapses on Heaps' beta due to the closed ~388-syllable inventory.",
+        "Dream of the Red Chamber as toneless space-delimited Pinyin syllables. Matches H2, H3, slot rigidity, and topicality, but collapses on Heaps' beta (0.11) due to the closed ~388-syllable pool.",
+    ),
+    "mandarin_pinyin_words": (
+        "Mandarin Pinyin (Words)",
+        "Natural Language",
+        "Same Red Chamber text segmented into real Chinese words via jieba. Recovers Zipf (-1.01), Heaps' beta (0.70), and ExRep (0.34%) with the lowest natural-language z-distance (1.49), but multi-syllable words break low H2 (2.75) and slot rigidity (0.40).",
     ),
     "finnish": (
         "Finnish (Kalevala)",
         "Natural Language",
-        "ASCII-folded agglutinative epic poetry. Matches Heaps' beta, word-length CV, and high cross-page MI, but fails H2, H3, and slot rigidity.",
+        "Agglutinative epic poetry with native Finnish diacritics (ä/ö) preserved. Matches Heaps' beta, word-length CV, and high cross-page MI, but fails H2, H3, and slot rigidity.",
     ),
     "italian": (
         "Italian (Divina Commedia)",
@@ -45,17 +53,22 @@ META = {
     "english_herbal": (
         "English (Culpeper Herbal)",
         "Natural Language",
-        "Historical botanical herbal text. Matches Zipf slope, but fails the remaining 9 structural constraints.",
+        "Historical botanical herbal prose (body text, TOC excluded). Matches Zipf slope, but fails the remaining 9 structural constraints.",
     ),
-    "naibbe_slot_cipher": (
-        "Naibbe-style Slot Cipher",
+    "naibbe_cipher_italian": (
+        "Naibbe Cipher (Italian)",
         "Historical Cipher",
-        "Simplified 2-homophone bigram/unigram slot cipher on Latin (inspired by Greshko 2025/2026). Reproduces low H2, H3, slot rigidity, and quasi-repeats, but destroys cross-page topicality and Heaps' beta.",
+        "Official Greshko (2025/2026) 6-table, 78-card Naibbe cipher encrypting Dante's Italian (~5,700 unique types). Breaks the 4/10 ceiling with 5/10 passes and lowest overall z-distance (1.37), hitting H2, H3, Zipf, LenCV, and exact slot rigidity (0.58), yet cross-page topicality collapses to 0.005 bits.",
+    ),
+    "naibbe_cipher_latin": (
+        "Naibbe Cipher (Latin)",
+        "Historical Cipher",
+        "Official Greshko (2025/2026) 6-table, 78-card Naibbe cipher encrypting Latin (~5,920 unique types). Ties for highest classical score (5/10, z=1.38), matching H2, H3, Zipf, LenCV, and slot rigidity (0.58), while cross-page topicality drops to -0.001 bits.",
     ),
     "word_nomenclature": (
         "Word-Level Slot Nomenclature",
         "Historical Cipher",
-        "Whole-word slot codebook on Latin. Achieves the lowest z-distance among classical models while preserving Heaps' beta, but fails H2, H3, and line-end enrichment.",
+        "Whole-word slot codebook on Latin. Preserves Heaps' beta and achieves low z-distance (1.41), but fails H2, H3, and line-end enrichment.",
     ),
     "monoalphabetic_cipher": (
         "Monoalphabetic Cipher",
@@ -115,7 +128,7 @@ contender_rows = sorted(rows[1:], key=lambda x: (-x["passed"], x["z_dist"]))
 
 classical_rows = [r for r in contender_rows if r["category"] != "Adversarial"]
 classical_max = max(r["passed"] for r in classical_rows)
-classical_leaders = [r["name"].split(" (")[0] for r in classical_rows if r["passed"] == classical_max]
+classical_leaders = [r["name"] for r in classical_rows if r["passed"] == classical_max]
 classical_sub = " & ".join(classical_leaders) + f" lead {len(classical_rows)} classical systems"
 
 ev_passed = ev["score"]["passed_count"]
@@ -126,6 +139,9 @@ ev_params = ev["params"]
 latin_h2 = bench["results"]["latin"]["metrics"]["h2_cond"]
 italian_h2 = bench["results"]["italian"]["metrics"]["h2_cond"]
 english_h2 = bench["results"]["english_herbal"]["metrics"]["h2_cond"]
+
+div = strat["currier_divergence"]
+svd = div["unsupervised_svd"]
 
 cat_counts = {
     "All": len(contender_rows),
@@ -143,6 +159,7 @@ payload = {
     "best_score": ev["score"],
     "best_sample": ev["sample_text"],
     "trajectory": evo["trajectory"],
+    "stratification": strat,
 }
 
 html = f"""<!DOCTYPE html>
@@ -174,7 +191,7 @@ html = f"""<!DOCTYPE html>
     background: var(--card2); border: 1px solid var(--border); color: var(--accent);
   }}
   h1 {{ margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }}
-  .subtitle {{ color: var(--muted); font-size: 15.5px; max-width: 860px; margin: 0; }}
+  .subtitle {{ color: var(--muted); font-size: 15.5px; max-width: 880px; margin: 0; }}
   .kpi-grid {{
     display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 14px; margin-bottom: 26px;
@@ -199,6 +216,7 @@ html = f"""<!DOCTYPE html>
   }}
   h2 {{ margin: 0 0 12px; font-size: 18px; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 13px; min-width: 920px; }}
+  table.compact {{ min-width: 680px; }}
   th, td {{ padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--border); }}
   th {{ color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }}
   td:first-child, th:first-child {{ text-align: left; padding-left: 10px; }}
@@ -236,6 +254,12 @@ html = f"""<!DOCTYPE html>
   .ab-bar-wrap {{ flex: 1; background: #0b0f14; border-radius: 8px; height: 26px; overflow: hidden; border: 1px solid var(--border); }}
   .ab-bar {{ height: 100%; display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 700; color: #081214; }}
   .ab-note {{ width: 205px; font-size: 12px; color: var(--muted); flex-shrink: 0; }}
+  .stat-row {{ display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }}
+  .stat-pill {{
+    background: var(--card2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; font-size: 12.5px; color: var(--text);
+  }}
+  .stat-pill strong {{ color: var(--accent); }}
   .fig-img {{ width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; }}
   code {{
     background: #0b0f14; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; color: var(--accent);
@@ -247,7 +271,7 @@ html = f"""<!DOCTYPE html>
 <div class="wrap">
   <header>
     <div class="badge-row">
-      <span class="badge">voynich-bench v0.1.0</span>
+      <span class="badge">voynich-bench v{__version__}</span>
       <span class="badge">ZL3b-n IVTFF ({voy_entry['tokens']:,} tokens)</span>
       <span class="badge">{ev_total} Core Forensic Constraints</span>
       <span class="badge">{len(rows)} Systems Benchmarked</span>
@@ -256,7 +280,7 @@ html = f"""<!DOCTYPE html>
     </div>
     <h1>The Voynich Manuscript Falsification Benchmark</h1>
     <p class="subtitle">
-      Natural languages, historical ciphers, mechanical hoaxes, and an adversarial evolutionary generator scored against the exact same {ev_total} statistical constraints. Click any row to inspect its forensic breakdown.
+      Natural languages, historical ciphers (including the official 6-table Naibbe cipher on Latin and Italian), mechanical hoaxes, and an adversarial evolutionary generator scored against the exact same {ev_total} statistical constraints. Click any row to inspect its forensic breakdown.
     </p>
   </header>
 
@@ -277,9 +301,9 @@ html = f"""<!DOCTYPE html>
       <div class="k-sub">vs. Latin {latin_h2:.2f} / Italian {italian_h2:.2f} / English {english_h2:.2f}</div>
     </div>
     <div class="kpi">
-      <div class="k-label">Max Line-End Enrichment</div>
-      <div class="k-val" style="color: var(--blue);">{ref_m['line_end_enrichment']:.2f}×</div>
-      <div class="k-sub">EVA 'g' peaks at {ref_m['line_end_enrichment']:.2f}× ('m' at 14.27×); controls score 1.0–1.3×</div>
+      <div class="k-label">Currier A/B Separation</div>
+      <div class="k-val" style="color: var(--blue);">{svd['accuracy'] * 100:.1f}%</div>
+      <div class="k-sub">Unsupervised SVD ({svd['correct']}/{svd['n_folios']} folios) · JSD {div['jensen_shannon_bits']:.3f} bits</div>
     </div>
   </div>
 
@@ -318,6 +342,35 @@ html = f"""<!DOCTYPE html>
     <div class="autopsy-box" id="autopsy"></div>
   </div>
 
+  <div class="panel">
+    <h2>Manuscript Stratification: Currier A/B and Davis (2020) Scribes 1–5</h2>
+    <div class="stat-row">
+      <span class="stat-pill">Currier A/B JSD: <strong>{div['jensen_shannon_bits']:.3f} bits</strong></span>
+      <span class="stat-pill">Vocabulary Jaccard: <strong>{div['vocab_jaccard'] * 100:.1f}%</strong> ({div['shared_types']:,} shared types)</span>
+      <span class="stat-pill">Unsupervised SVD PC1: <strong>{svd['correct']}/{svd['n_folios']} ({svd['accuracy'] * 100:.1f}%)</strong></span>
+      <span class="stat-pill">Line-End Peak: <strong>EVA 'g' {ref_m['line_end_enrichment']:.2f}×</strong> ('m' 14.27×)</span>
+    </div>
+    <table class="compact">
+      <thead>
+        <tr>
+          <th>Stratum</th>
+          <th>Folios</th>
+          <th>Tokens</th>
+          <th>Types</th>
+          <th>Currier Mix</th>
+          <th>H2</th>
+          <th>H3</th>
+          <th>Zipf</th>
+          <th>Rigid</th>
+          <th>ExRep%</th>
+          <th>LineEnr</th>
+          <th>PageMI</th>
+        </tr>
+      </thead>
+      <tbody id="strat-body"></tbody>
+    </table>
+  </div>
+
   <div class="two-col">
     <div class="panel">
       <h2>Ablation Study: Minimum Necessary Complexity</h2>
@@ -351,7 +404,7 @@ html = f"""<!DOCTYPE html>
   </div>
 
   <footer>
-    Built with <a href="{REPO_URL}" target="_blank" rel="noopener"><code>voynich-bench</code></a> · Code under MIT License · ZL3b-n transliteration courtesy of <a href="https://www.voynich.nu/" target="_blank" rel="noopener">voynich.nu</a>
+    Built with <a href="{REPO_URL}" target="_blank" rel="noopener"><code>voynich-bench</code></a> v{__version__} · Code under MIT License · ZL3b-n courtesy of <a href="https://www.voynich.nu/" target="_blank" rel="noopener">voynich.nu</a> · Naibbe tables adapted from Greshko (2025, MIT)
   </footer>
 </div>
 
@@ -434,6 +487,42 @@ function filterCat(cat, btn) {{
   renderTable();
 }}
 
+function renderStratification() {{
+  const tbody = document.getElementById("strat-body");
+  const s = DATA.stratification;
+  const rows = [];
+  for (const d of ["A", "B"]) {{
+    if (s.currier_dialects[d]) {{
+      const e = s.currier_dialects[d];
+      rows.push({{ label: `Currier ${{d}}`, folios: e.folio_count, tokens: e.tokens, types: e.types, mix: `100% ${{d}}`, m: e.metrics }});
+    }}
+  }}
+  for (const i of ["1", "2", "3", "4", "5"]) {{
+    const key = "scribe_" + i;
+    if (s.scribes[key]) {{
+      const e = s.scribes[key];
+      const mix = Object.entries(e.currier_folios).map(([k, v]) => `${{k}}:${{v}}`).join(", ");
+      rows.push({{ label: `Scribe ${{i}} (Davis 2020)`, folios: e.folio_count, tokens: e.tokens, types: e.types, mix, m: e.metrics }});
+    }}
+  }}
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td><strong>${{r.label}}</strong></td>
+      <td>${{r.folios}}</td>
+      <td>${{r.tokens.toLocaleString()}}</td>
+      <td>${{r.types.toLocaleString()}}</td>
+      <td>${{r.mix}}</td>
+      <td>${{r.m.h2_cond.toFixed(2)}}</td>
+      <td>${{r.m.h3_cond.toFixed(2)}}</td>
+      <td>${{r.m.zipf_alpha.toFixed(2)}}</td>
+      <td>${{r.m.pos_rigidity.toFixed(2)}}</td>
+      <td>${{r.m.adj_exact_rep_pct.toFixed(2)}}</td>
+      <td>${{r.m.line_end_enrichment.toFixed(2)}}×</td>
+      <td>${{r.m.excess_page_mi.toFixed(3)}}</td>
+    </tr>
+  `).join("");
+}}
+
 function renderAblation() {{
   const ab = DATA.ablation;
   const evFailed = KEYS.filter(k => !(DATA.best_score.tests[k] && DATA.best_score.tests[k].passed));
@@ -458,6 +547,7 @@ function renderAblation() {{
 }}
 
 renderTable();
+renderStratification();
 renderAblation();
 </script>
 </body>

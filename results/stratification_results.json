@@ -1,0 +1,405 @@
+{
+  "currier_dialects": {
+    "A": {
+      "folio_count": 114,
+      "tokens": 11607,
+      "types": 3418,
+      "sections": {
+        "H": 95,
+        "P": 16,
+        "S": 2,
+        "T": 1
+      },
+      "metrics": {
+        "h1_char": 3.8347908551075407,
+        "h2_cond": 2.1680997961805875,
+        "h3_cond": 1.9028677478728744,
+        "zipf_alpha": -0.9990508678793287,
+        "heaps_beta": 0.735756056681796,
+        "word_len_mean": 4.804083742569139,
+        "word_len_cv": 0.37481972312624623,
+        "pos_rigidity": 0.5630841352532271,
+        "adj_exact_rep_pct": 0.8530070653110461,
+        "adj_quasi_rep_pct": 3.7652938135447185,
+        "line_end_enrichment": 20.809445100354193,
+        "excess_page_mi": 0.1666078713787531
+      }
+    },
+    "B": {
+      "folio_count": 83,
+      "tokens": 24060,
+      "types": 5068,
+      "sections": {
+        "H": 32,
+        "S": 23,
+        "B": 19,
+        "T": 5,
+        "C": 4
+      },
+      "metrics": {
+        "h1_char": 3.8725386660058696,
+        "h2_cond": 2.0178064985317614,
+        "h3_cond": 1.7549866319500094,
+        "zipf_alpha": -1.1238263811308051,
+        "heaps_beta": 0.7103352126975976,
+        "word_len_mean": 5.074605153782211,
+        "word_len_cv": 0.35306709414454485,
+        "pos_rigidity": 0.6067923403901798,
+        "adj_exact_rep_pct": 0.8437590922315974,
+        "adj_quasi_rep_pct": 3.354254125275365,
+        "line_end_enrichment": 30.1662028572314,
+        "excess_page_mi": 0.22620618593711228
+      }
+    }
+  },
+  "currier_divergence": {
+    "jensen_shannon_bits": 0.467547819336724,
+    "vocab_jaccard": 0.1561307901907357,
+    "shared_types": 1146,
+    "unsupervised_svd": {
+      "n_folios": 186,
+      "correct": 181,
+      "accuracy": 0.9731182795698925,
+      "min_tokens": 60
+    }
+  },
+  "scribes": {
+    "scribe_1": {
+      "hand_id": "1",
+      "folio_count": 113,
+      "tokens": 11036,
+      "types": 3226,
+      "currier_folios": {
+        "A": 112,
+        "?": 1
+      },
+      "sections": {
+        "H": 95,
+        "P": 16,
+        "T": 1,
+        "C": 1
+      },
+      "metrics": {
+        "h1_char": 3.830278019186254,
+        "h2_cond": 2.1646523527644534,
+        "h3_cond": 1.8972794474824193,
+        "zipf_alpha": -1.00412234807193,
+        "heaps_beta": 0.7285291324541886,
+        "word_len_mean": 4.757158390721276,
+        "word_len_cv": 0.3849161143115333,
+        "pos_rigidity": 0.5618920532185894,
+        "adj_exact_rep_pct": 0.8790212958767557,
+        "adj_quasi_rep_pct": 4.6035342093339375,
+        "line_end_enrichment": 20.11539718862373,
+        "excess_page_mi": 0.16057612565311707
+      }
+    },
+    "scribe_2": {
+      "hand_id": "2",
+      "folio_count": 46,
+      "tokens": 11171,
+      "types": 2555,
+      "currier_folios": {
+        "B": 46
+      },
+      "sections": {
+        "H": 20,
+        "B": 19,
+        "T": 4,
+        "C": 3
+      },
+      "metrics": {
+        "h1_char": 3.858215281133384,
+        "h2_cond": 1.9556796563667085,
+        "h3_cond": 1.6777294202934865,
+        "zipf_alpha": -1.1940089337584525,
+        "heaps_beta": 0.6505452009613891,
+        "word_len_mean": 4.934115119505863,
+        "word_len_cv": 0.35422912253242944,
+        "pos_rigidity": 0.6130521596339635,
+        "adj_exact_rep_pct": 0.9400179051029544,
+        "adj_quasi_rep_pct": 3.393017009847807,
+        "line_end_enrichment": 26.2117925584669,
+        "excess_page_mi": 0.21663157070667305
+      }
+    },
+    "scribe_3": {
+      "hand_id": "3",
+      "folio_count": 33,
+      "tokens": 11766,
+      "types": 3340,
+      "currier_folios": {
+        "B": 28,
+        "?": 3,
+        "A": 2
+      },
+      "sections": {
+        "S": 24,
+        "H": 8,
+        "T": 1
+      },
+      "metrics": {
+        "h1_char": 3.8788611933049313,
+        "h2_cond": 2.0274680190598406,
+        "h3_cond": 1.7572212085642622,
+        "zipf_alpha": -1.023874010686708,
+        "heaps_beta": 0.7141365150178836,
+        "word_len_mean": 5.198028216896142,
+        "word_len_cv": 0.3462885793678749,
+        "pos_rigidity": 0.6095926059152008,
+        "adj_exact_rep_pct": 0.7139821504462389,
+        "adj_quasi_rep_pct": 3.0259243518912027,
+        "line_end_enrichment": 31.27544191919192,
+        "excess_page_mi": 0.1592594348902696
+      }
+    },
+    "scribe_4": {
+      "hand_id": "4",
+      "folio_count": 27,
+      "tokens": 3622,
+      "types": 1785,
+      "currier_folios": {
+        "?": 26,
+        "B": 1
+      },
+      "sections": {
+        "Z": 12,
+        "A": 8,
+        "C": 7
+      },
+      "metrics": {
+        "h1_char": 3.7985424838528266,
+        "h2_cond": 2.2696514698976316,
+        "h3_cond": 1.9863362856913414,
+        "zipf_alpha": -0.8181317475047519,
+        "heaps_beta": 0.8122634962564502,
+        "word_len_mean": 5.061292103810049,
+        "word_len_cv": 0.3908558456778822,
+        "pos_rigidity": 0.5315424330412383,
+        "adj_exact_rep_pct": 0.5523336095001381,
+        "adj_quasi_rep_pct": 3.396851698425849,
+        "line_end_enrichment": 6.183209702107618,
+        "excess_page_mi": 0.07824699919339695
+      }
+    },
+    "scribe_5": {
+      "hand_id": "5",
+      "folio_count": 7,
+      "tokens": 926,
+      "types": 559,
+      "currier_folios": {
+        "B": 7
+      },
+      "sections": {
+        "H": 6,
+        "T": 1
+      },
+      "metrics": {
+        "h1_char": 3.8138939838288044,
+        "h2_cond": 2.146207594044176,
+        "h3_cond": 1.747423928430642,
+        "zipf_alpha": -0.5277456858957622,
+        "heaps_beta": 0.8705804602181754,
+        "word_len_mean": 5.0853131749460045,
+        "word_len_cv": 0.367960109529245,
+        "pos_rigidity": 0.5689927101920931,
+        "adj_exact_rep_pct": 0.7567567567567568,
+        "adj_quasi_rep_pct": 5.081081081081082,
+        "line_end_enrichment": 0.6502943759555021,
+        "excess_page_mi": 0.07350048864846226
+      }
+    }
+  },
+  "sections": {
+    "H": {
+      "label": "Herbal",
+      "folio_count": 129,
+      "tokens": 11575,
+      "types": 3359,
+      "currier_folios": {
+        "A": 95,
+        "B": 32,
+        "?": 2
+      },
+      "metrics": {
+        "h1_char": 3.8463119548685243,
+        "h2_cond": 2.1724610092042798,
+        "h3_cond": 1.8999848570086133,
+        "zipf_alpha": -1.0084222624070012,
+        "heaps_beta": 0.7486240264437367,
+        "word_len_mean": 4.767602591792657,
+        "word_len_cv": 0.37598384763952103,
+        "pos_rigidity": 0.5592599234980037,
+        "adj_exact_rep_pct": 0.8467254190426818,
+        "adj_quasi_rep_pct": 3.844824606877484,
+        "line_end_enrichment": 28.898255813953487,
+        "excess_page_mi": 0.17037781408414698
+      }
+    },
+    "B": {
+      "label": "Biological",
+      "folio_count": 19,
+      "tokens": 6386,
+      "types": 1460,
+      "currier_folios": {
+        "B": 19
+      },
+      "metrics": {
+        "h1_char": 3.817255561078612,
+        "h2_cond": 1.8133968535167941,
+        "h3_cond": 1.5345789519962674,
+        "zipf_alpha": -1.1313573062972593,
+        "heaps_beta": 0.7148600344541234,
+        "word_len_mean": 4.99968681490761,
+        "word_len_cv": 0.3436358079421581,
+        "pos_rigidity": 0.6436976291603428,
+        "adj_exact_rep_pct": 1.096319498825372,
+        "adj_quasi_rep_pct": 3.445575567736883,
+        "line_end_enrichment": 372.18350754936125,
+        "excess_page_mi": 0.14125368133570904
+      }
+    },
+    "S": {
+      "label": "Stars / Recipes",
+      "folio_count": 25,
+      "tokens": 11642,
+      "types": 3310,
+      "currier_folios": {
+        "B": 23,
+        "A": 2
+      },
+      "metrics": {
+        "h1_char": 3.875679281602464,
+        "h2_cond": 2.0245783149551846,
+        "h3_cond": 1.753467339817532,
+        "zipf_alpha": -1.023642613124119,
+        "heaps_beta": 0.7191075590108733,
+        "word_len_mean": 5.210616732520186,
+        "word_len_cv": 0.34638822341878994,
+        "pos_rigidity": 0.6094132795753552,
+        "adj_exact_rep_pct": 0.7215874924834637,
+        "adj_quasi_rep_pct": 3.08392749763766,
+        "line_end_enrichment": 31.221149245291226,
+        "excess_page_mi": 0.1617331685409793
+      }
+    },
+    "P": {
+      "label": "Pharmaceutical",
+      "folio_count": 16,
+      "tokens": 2589,
+      "types": 1149,
+      "currier_folios": {
+        "A": 16
+      },
+      "metrics": {
+        "h1_char": 3.8017873092883683,
+        "h2_cond": 2.143008243709281,
+        "h3_cond": 1.8120429714644226,
+        "zipf_alpha": -0.7170678987709359,
+        "heaps_beta": 0.8021775636534849,
+        "word_len_mean": 5.028968713789108,
+        "word_len_cv": 0.35797890350436495,
+        "pos_rigidity": 0.5723998941662556,
+        "adj_exact_rep_pct": 0.7341576506955177,
+        "adj_quasi_rep_pct": 2.936630602782071,
+        "line_end_enrichment": 8.947766207591537,
+        "excess_page_mi": 0.06501993829557629
+      }
+    },
+    "Z": {
+      "label": "Zodiac",
+      "folio_count": 12,
+      "tokens": 1314,
+      "types": 773,
+      "currier_folios": {
+        "?": 12
+      },
+      "metrics": {
+        "h1_char": 3.7641659405354595,
+        "h2_cond": 2.1223869253800585,
+        "h3_cond": 1.8012869568239411,
+        "zipf_alpha": -0.5122146723375802,
+        "heaps_beta": 0.8402483041922402,
+        "word_len_mean": 5.299086757990867,
+        "word_len_cv": 0.36372747367482405,
+        "pos_rigidity": 0.5669787923735207,
+        "adj_exact_rep_pct": 0.30464584920030463,
+        "adj_quasi_rep_pct": 3.808073115003808,
+        "line_end_enrichment": 1.2760831958804362,
+        "excess_page_mi": -0.0006035644005981666
+      }
+    },
+    "A": {
+      "label": "Astronomical",
+      "folio_count": 8,
+      "tokens": 882,
+      "types": 615,
+      "currier_folios": {
+        "?": 8
+      },
+      "metrics": {
+        "h1_char": 3.7850958476866126,
+        "h2_cond": 2.292656174701526,
+        "h3_cond": 1.9255088879090811,
+        "zipf_alpha": -0.3910920388281722,
+        "heaps_beta": 0.9503508570327819,
+        "word_len_mean": 5.205215419501134,
+        "word_len_cv": 0.38334989643457373,
+        "pos_rigidity": 0.5286172842990124,
+        "adj_exact_rep_pct": 0.340522133938706,
+        "adj_quasi_rep_pct": 1.8161180476730987,
+        "line_end_enrichment": 1.0924618320610688,
+        "excess_page_mi": 0.02564849226488697
+      }
+    },
+    "C": {
+      "label": "Cosmological",
+      "folio_count": 11,
+      "tokens": 2236,
+      "types": 1109,
+      "currier_folios": {
+        "?": 7,
+        "B": 4
+      },
+      "metrics": {
+        "h1_char": 3.8494551994985504,
+        "h2_cond": 2.281190395551043,
+        "h3_cond": 1.9617386929221254,
+        "zipf_alpha": -0.6508441457936955,
+        "heaps_beta": 0.9879138454534623,
+        "word_len_mean": 4.683363148479428,
+        "word_len_cv": 0.4397883605541714,
+        "pos_rigidity": 0.5264970672000285,
+        "adj_exact_rep_pct": 0.8501118568232663,
+        "adj_quasi_rep_pct": 7.472035794183446,
+        "line_end_enrichment": 8.498396864980407,
+        "excess_page_mi": 0.14045737672684533
+      }
+    },
+    "T": {
+      "label": "Text-only",
+      "folio_count": 7,
+      "tokens": 2358,
+      "types": 986,
+      "currier_folios": {
+        "B": 5,
+        "A": 1,
+        "?": 1
+      },
+      "metrics": {
+        "h1_char": 3.894966032829473,
+        "h2_cond": 2.090857767709076,
+        "h3_cond": 1.7659513780855525,
+        "zipf_alpha": -0.7282931704996307,
+        "heaps_beta": 0.7359634288183137,
+        "word_len_mean": 4.853265479219678,
+        "word_len_cv": 0.3737690699923678,
+        "pos_rigidity": 0.5816857107188103,
+        "adj_exact_rep_pct": 0.8061094611794655,
+        "adj_quasi_rep_pct": 4.072974119643614,
+        "line_end_enrichment": 0.8666047029632026,
+        "excess_page_mi": 0.11191497984935417
+      }
+    }
+  }
+}

@@ -12,6 +12,7 @@ from voynich_bench import __version__
 from voynich_bench.generators import ALL_GENERATORS, TARGET_WORDS
 from voynich_bench.metrics import compute_all_metrics, score_against_voynich
 from voynich_bench.parser import parse_plain_text, parse_voynich_ivtff
+from voynich_bench.stratification import compute_stratification
 
 
 def _find_default_voynich() -> Path | None:
@@ -131,8 +132,8 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
 
     corpora_metrics: dict[str, dict[str, Any]] = {}
+    source_corpora: dict[str, list[str]] = {}
     voynich_name: str | None = None
-    latin_words: list[str] | None = None
 
     for path in txt_files:
         name = path.stem
@@ -148,26 +149,26 @@ def cmd_run(args: argparse.Namespace) -> int:
         }
         if is_ivtff and voynich_name is None:
             voynich_name = name
-        if "latin" in name.lower() and latin_words is None:
-            latin_words = parsed["words"]
+        elif not is_ivtff:
+            source_corpora[name.lower()] = parsed["words"]
 
     if voynich_name is None:
         print("Error: no Voynich IVTFF file found in corpora directory.", file=sys.stderr)
         return 1
 
-    if latin_words is None:
-        for path in txt_files:
-            if path.stem != voynich_name:
-                latin_words = parse_plain_text(path, max_words=TARGET_WORDS)["words"]
-                break
+    fallback_words = next(iter(source_corpora.values()), None)
 
     for gen_name, (mode, fn) in ALL_GENERATORS.items():
-        if mode == "latin":
-            if not latin_words:
-                continue
-            words, lines = fn(latin_words, seed=args.seed)
-        else:
+        if mode == "standalone":
             words, lines = fn(n_words=TARGET_WORDS, seed=args.seed)
+        else:
+            src_words = source_corpora.get(mode) or next(
+                (w for k, w in source_corpora.items() if mode in k),
+                fallback_words,
+            )
+            if not src_words:
+                continue
+            words, lines = fn(src_words, seed=args.seed)
         m = compute_all_metrics(words, lines=lines, seed=args.seed)
         corpora_metrics[gen_name] = {
             "category": "generator",
@@ -203,6 +204,48 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_stratify(args: argparse.Namespace) -> int:
+    voy_path = Path(args.voynich) if args.voynich else _find_default_voynich()
+    if voy_path is None or not voy_path.exists():
+        print("Error: Voynich IVTFF file not found.", file=sys.stderr)
+        return 1
+
+    parsed = parse_voynich_ivtff(voy_path)
+    strat = compute_stratification(parsed, seed=args.seed)
+
+    if args.output:
+        out_path = Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(strat, indent=2) + "\n", encoding="utf-8")
+
+    if args.json:
+        print(json.dumps(strat, indent=2))
+        return 0
+
+    div = strat["currier_divergence"]
+    svd = div["unsupervised_svd"]
+    print(
+        f"Currier A/B Divergence: JSD={div['jensen_shannon_bits']:.3f} bits | "
+        f"Jaccard={div['vocab_jaccard']:.3f} ({div['shared_types']} shared types) | "
+        f"Unsupervised SVD={svd['correct']}/{svd['n_folios']} ({svd['accuracy'] * 100:.1f}%)"
+    )
+    print("\n=== Currier Dialects ===")
+    rows: list[tuple[str, dict[str, float], dict[str, Any] | None, bool]] = []
+    for k, entry in strat["currier_dialects"].items():
+        rows.append((f"Currier {k} ({entry['folio_count']}f, {entry['tokens']}w)", entry["metrics"], None, False))
+    print(_format_metrics_table(rows))
+
+    print("\n=== Davis (2020) Scribes 1-5 ===")
+    s_rows: list[tuple[str, dict[str, float], dict[str, Any] | None, bool]] = []
+    for k, entry in strat["scribes"].items():
+        s_rows.append((f"Scribe {entry['hand_id']} ({entry['folio_count']}f, {entry['tokens']}w)", entry["metrics"], None, False))
+    print(_format_metrics_table(s_rows))
+
+    if args.output:
+        print(f"\nSaved stratification results to {args.output}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="voynich-bench",
@@ -225,11 +268,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--json", action="store_true", help="Print JSON output.")
     p_eval.set_defaults(func=cmd_eval)
 
-    p_run = sub.add_parser("run", help="Run full benchmark over data/corpora/ and all 7 generators.")
+    p_run = sub.add_parser("run", help="Run full benchmark over data/corpora/ and all generators.")
     p_run.add_argument("--corpora-dir", default="data/corpora", help="Directory containing corpus .txt files.")
     p_run.add_argument("--output", default="results/benchmark_results.json", help="Output JSON path.")
     p_run.add_argument("--seed", type=int, default=42)
     p_run.set_defaults(func=cmd_run)
+
+    p_strat = sub.add_parser("stratify", help="Run Currier A/B and Davis (2020) Scribes 1-5 stratification.")
+    p_strat.add_argument("--voynich", default=None, help="Path to Voynich IVTFF file.")
+    p_strat.add_argument("--output", default=None, help="Optional JSON output path.")
+    p_strat.add_argument("--seed", type=int, default=42)
+    p_strat.add_argument("--json", action="store_true", help="Print JSON output.")
+    p_strat.set_defaults(func=cmd_stratify)
 
     return parser
 

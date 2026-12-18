@@ -47,7 +47,7 @@
     "source_title": "Nicholas Culpeper, The Complete Herbal",
     "source_url": "https://www.gutenberg.org/ebooks/49513",
     "token_count": 38982,
-    "unique_types": 3633,
+    "unique_types": 3416,
     "top_10_words": [
       "the",
       "and",
@@ -85,7 +85,7 @@
   },
   {
     "filename": "mandarin_pinyin.txt",
-    "language": "Mandarin Chinese (Pinyin)",
+    "language": "Mandarin Chinese (Syllable Pinyin)",
     "source_title": "Cao Xueqin, 紅樓夢 (Dream of the Red Chamber)",
     "source_url": "https://www.gutenberg.org/ebooks/24264",
     "token_count": 38982,
@@ -110,19 +110,40 @@
     "source_title": "Elias Lönnrot, Kalevala",
     "source_url": "https://www.gutenberg.org/ebooks/7000",
     "token_count": 38982,
-    "unique_types": 13746,
+    "unique_types": 13856,
     "top_10_words": [
       "on",
       "ei",
-      "siita",
+      "siitä",
       "itse",
       "kun",
-      "vainamoinen",
+      "väinämöinen",
       "vanha",
-      "en",
       "jo",
-      "tuon"
+      "tuon",
+      "sanoi"
     ],
     "raw_tokens": 40000
+  },
+  {
+    "filename": "mandarin_pinyin_words.txt",
+    "language": "Mandarin Chinese (Word-Segmented Pinyin)",
+    "source_title": "Cao Xueqin, 紅樓夢 (Dream of the Red Chamber, jieba word-segmented Pinyin)",
+    "source_url": "https://www.gutenberg.org/ebooks/24264",
+    "raw_tokens": 40000,
+    "token_count": 38982,
+    "unique_types": 9235,
+    "top_10_words": [
+      "le",
+      "de",
+      "you",
+      "shi",
+      "dao",
+      "shuo",
+      "ta",
+      "wo",
+      "ni",
+      "ye"
+    ]
   }
 ]

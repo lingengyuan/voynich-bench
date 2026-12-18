@@ -1,8 +1,20 @@
-"""Deterministic, seeded Voynich Manuscript cipher and hoax contenders."""
+"""Deterministic, seeded Voynich Manuscript cipher and hoax contenders.
+
+The 6-table Naibbe cipher implementation (`gen_naibbe_cipher`) adapts the
+substitution tables and deck-driven encryption rules from Michael A. Greshko
+(2025), "The Naibbe cipher: a substitution cipher that encrypts Latin and
+Italian as Voynich Manuscript-like ciphertext," Cryptologia,
+https://doi.org/10.1080/01611194.2025.2566408 (MIT License, Copyright (c) 2025
+Michael A. Greshko).
+"""
 
 from __future__ import annotations
 
-from collections import Counter
+import csv
+import functools
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
 from typing import Callable, Sequence
 
 import numpy as np
@@ -10,8 +22,23 @@ import numpy as np
 TARGET_WORDS = 38982
 DEFAULT_WORDS_PER_LINE = 8
 
-_EVA_ALPHABET = list("oeyhacdklrstnqipfgmb")
 _BIJECTIVE_ALPHABET = list("abcdefghijklmnopqrstuvwxyz")
+
+_NAIBBE_CARD_WEIGHTS: dict[bool, dict[str, int]] = {
+    False: {"alpha": 20, "beta1": 8, "beta2": 8, "beta3": 8, "gamma1": 4, "gamma2": 4},
+    True: {"alpha": 28, "beta1": 14, "beta2": 11, "beta3": 11, "gamma1": 7, "gamma2": 7},
+}
+_NAIBBE_RESPACING = 17
+_NAIBBE_MAX_RETRIES = 10000
+_NAIBBE_DIACRITIC_MAP = {
+    "æ": "ae",
+    "œ": "oe",
+    "ð": "d",
+    "þ": "th",
+    "ł": "l",
+    "ß": "ss",
+    "ø": "o",
+}
 
 _SLOT_PREFIXES = ["", "q", "qo", "o", "ch", "sh", "d", "s", "cth", "ok", "ot", "y"]
 _SLOT_CORES = ["a", "e", "ee", "o", "eo", "k", "t", "ch", "sh", "ai", "aii", "ol", "or", "al"]
@@ -132,40 +159,117 @@ def gen_vigenere_cipher(
     return words, _chunk_lines(words)
 
 
-def gen_naibbe_slot_cipher(
-    latin_words: Sequence[str],
+@functools.lru_cache(maxsize=1)
+def _load_naibbe_tables() -> tuple[dict[str, str], set[str], dict[str, set[tuple[str, str]]]]:
+    csv_path = Path(__file__).resolve().parent / "data" / "naibbe_tables.csv"
+    glyph_map: dict[str, str] = {}
+    with open(csv_path, "r", encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh):
+            glyph_map[row["code"].strip()] = row["glyphs"].strip()
+
+    unigram_glyphs = {g for code, g in glyph_map.items() if code.startswith("unigram_")}
+
+    prefix_items = [(code, g) for code, g in glyph_map.items() if code.startswith("prefix_")]
+    suffix_items = [(code, g) for code, g in glyph_map.items() if code.startswith("suffix_")]
+    bigram_catalog: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    for p_code, p_glyph in prefix_items:
+        for s_code, s_glyph in suffix_items:
+            bigram_catalog[p_glyph + s_glyph].add((p_code, s_code))
+
+    return glyph_map, unigram_glyphs, dict(bigram_catalog)
+
+
+def _normalize_naibbe_stream(words: Sequence[str]) -> str:
+    raw = "".join(words).lower()
+    normalized = unicodedata.normalize("NFD", raw)
+    no_marks = "".join(c for c in normalized if unicodedata.category(c) != "Mn")
+    mapped = "".join(_NAIBBE_DIACRITIC_MAP.get(c, c) for c in no_marks)
+    letters = "".join(c for c in mapped if "a" <= c <= "z")
+    return letters.replace("w", "uu").replace("j", "i").replace("k", "c")
+
+
+def _new_shuffled_deck(rng: np.random.Generator, use_78_card_deck: bool) -> list[str]:
+    weights = _NAIBBE_CARD_WEIGHTS[use_78_card_deck]
+    deck: list[str] = []
+    for table, count in weights.items():
+        deck.extend([table] * count)
+    order = rng.permutation(len(deck))
+    return [deck[int(i)] for i in order]
+
+
+def gen_naibbe_cipher(
+    source_words: Sequence[str],
     seed: int = 42,
+    use_78_card_deck: bool = True,
+    unambiguous: bool = True,
+    n_words: int = TARGET_WORDS,
 ) -> tuple[list[str], list[list[str]]]:
-    """Greshko (2025)-inspired bigram/unigram homophonic slot-table cipher on Latin."""
+    """Greshko (2025/2026) 6-table card-driven Naibbe homophonic substitution cipher."""
     rng = np.random.default_rng(seed)
-    src = _prepare_source_words(latin_words, TARGET_WORDS)
-    stream = "".join(src)
+    glyph_map, unigram_glyphs, bigram_catalog = _load_naibbe_tables()
 
-    chunks: list[str] = []
-    i = 0
+    base_stream = _normalize_naibbe_stream(source_words)
+    if not base_stream:
+        raise ValueError("source_words yielded no encipherable Latin/Italian letters.")
+
+    min_chars_needed = max(len(base_stream), n_words * 2 + 16)
+    repeats = (min_chars_needed // len(base_stream)) + 1
+    stream = (base_stream * repeats)[:min_chars_needed]
+
+    ngrams: list[str] = []
+    idx = 0
+    unigram_prob = _NAIBBE_RESPACING / 36.0
     n_stream = len(stream)
-    while i < n_stream and len(chunks) < TARGET_WORDS:
-        step = 2 if (i + 1 < n_stream and rng.random() < 0.72) else 1
-        chunks.append(stream[i : i + step])
-        i += step
+    while idx < n_stream and len(ngrams) < n_words:
+        if idx == n_stream - 1 or rng.random() < unigram_prob:
+            ngrams.append(stream[idx])
+            idx += 1
+        else:
+            ngrams.append(stream[idx : idx + 2])
+            idx += 2
 
-    full_pool = _build_slot_pool(rng)
-    chunk_freq = [ch for ch, _ in Counter(chunks).most_common()]
+    deck = _new_shuffled_deck(rng, use_78_card_deck)
+    deck_idx = 0
 
-    homophone_table: dict[str, tuple[str, str]] = {}
-    ptr = 0
-    for ch in chunk_freq:
-        h1 = full_pool[ptr % len(full_pool)]
-        h2 = full_pool[(ptr + 1) % len(full_pool)]
-        homophone_table[ch] = (h1, h2)
-        ptr += 2
+    def draw_table() -> str:
+        nonlocal deck, deck_idx
+        if deck_idx >= len(deck):
+            deck = _new_shuffled_deck(rng, use_78_card_deck)
+            deck_idx = 0
+        t = deck[deck_idx]
+        deck_idx += 1
+        return t
 
     words: list[str] = []
-    for ch in chunks:
-        h1, h2 = homophone_table[ch]
-        words.append(h1 if rng.random() < 0.70 else h2)
+    for tok in ngrams:
+        if len(tok) == 1:
+            t = draw_table()
+            words.append(glyph_map[f"unigram_{t}_{tok}"])
+            continue
 
-    words = words[:TARGET_WORDS]
+        a, b = tok[0], tok[1]
+        if not unambiguous:
+            t1, t2 = draw_table(), draw_table()
+            words.append(glyph_map[f"prefix_{t1}_{a}"] + glyph_map[f"suffix_{t2}_{b}"])
+            continue
+
+        chosen = ""
+        for _ in range(_NAIBBE_MAX_RETRIES):
+            t1, t2 = draw_table(), draw_table()
+            p_code = f"prefix_{t1}_{a}"
+            s_code = f"suffix_{t2}_{b}"
+            combined = glyph_map[p_code] + glyph_map[s_code]
+            if combined in unigram_glyphs:
+                continue
+            pairs = bigram_catalog.get(combined, ())
+            if any(pair != (p_code, s_code) for pair in pairs):
+                continue
+            chosen = combined
+            break
+        if not chosen:
+            chosen = glyph_map[f"prefix_{draw_table()}_{a}"] + glyph_map[f"suffix_{draw_table()}_{b}"]
+        words.append(chosen)
+
     return words, _chunk_lines(words)
 
 
@@ -340,7 +444,8 @@ def gen_self_citation_hoax(
 ALL_GENERATORS: dict[str, tuple[str, Callable[..., tuple[list[str], list[list[str]]]]]] = {
     "monoalphabetic_cipher": ("latin", gen_monoalphabetic_cipher),
     "vigenere_cipher": ("latin", gen_vigenere_cipher),
-    "naibbe_slot_cipher": ("latin", gen_naibbe_slot_cipher),
+    "naibbe_cipher_latin": ("latin", gen_naibbe_cipher),
+    "naibbe_cipher_italian": ("italian", gen_naibbe_cipher),
     "word_nomenclature": ("latin", gen_word_nomenclature),
     "cardan_grille_single": ("standalone", gen_cardan_grille_single),
     "cardan_grille_multisection": ("standalone", gen_cardan_grille_multisection),

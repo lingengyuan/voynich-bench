@@ -48,6 +48,7 @@ def parse_voynich_ivtff(path: str | Path) -> dict[str, Any]:
           ``start_tokens``, and ``continuation_tokens``.
     """
     folios: dict[str, list[str]] = {}
+    folio_lines: dict[str, list[list[str]]] = {}
     folio_meta: dict[str, dict[str, str]] = {}
     all_lines: list[list[str]] = []
     all_words: list[str] = []
@@ -67,6 +68,7 @@ def parse_voynich_ivtff(path: str | Path) -> dict[str, Any]:
                 fid = m_folio.group(1)
                 folio_meta[fid] = dict(_META_KV_RE.findall(m_folio.group(2)))
                 folios.setdefault(fid, [])
+                folio_lines.setdefault(fid, [])
                 continue
 
             tag = ""
@@ -84,6 +86,7 @@ def parse_voynich_ivtff(path: str | Path) -> dict[str, Any]:
                 continue
 
             folios.setdefault(fid, []).extend(tokens)
+            folio_lines.setdefault(fid, []).append(tokens)
             all_lines.append(tokens)
             all_words.extend(tokens)
 
@@ -98,6 +101,7 @@ def parse_voynich_ivtff(path: str | Path) -> dict[str, Any]:
         "words": all_words,
         "lines": all_lines,
         "folios": folios,
+        "folio_lines": folio_lines,
         "folio_meta": folio_meta,
         "para_start_lines": {
             "start": para_start,

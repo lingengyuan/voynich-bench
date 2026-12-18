@@ -21,12 +21,14 @@ with open(EVO_JSON, "r", encoding="utf-8") as f:
 DISPLAY = {
     "voynich_ZL3b-n": ("Voynich MS (Real)", "ref"),
     "evolved_hybrid": ("Evolved Hybrid (Adversarial)", "evolved"),
-    "mandarin_pinyin": ("Mandarin Pinyin", "natural"),
+    "mandarin_pinyin": ("Mandarin Pinyin (Syllables)", "natural"),
+    "mandarin_pinyin_words": ("Mandarin Pinyin (Words)", "natural"),
     "finnish": ("Finnish (Kalevala)", "natural"),
     "italian": ("Italian (Dante)", "natural"),
     "latin": ("Latin (Caesar+Virgil)", "natural"),
     "english_herbal": ("English (Herbal)", "natural"),
-    "naibbe_slot_cipher": ("Naibbe-style Slot Cipher", "cipher"),
+    "naibbe_cipher_italian": ("Naibbe Cipher (Italian)", "cipher"),
+    "naibbe_cipher_latin": ("Naibbe Cipher (Latin)", "cipher"),
     "word_nomenclature": ("Word Nomenclature", "cipher"),
     "monoalphabetic_cipher": ("Monoalphabetic Cipher", "cipher"),
     "vigenere_cipher": ("Vigenère Cipher", "cipher"),
@@ -132,14 +134,15 @@ ax.text(
 label_offsets = {
     "voynich_ZL3b-n": (0.04, 0.045, "left"),
     "evolved_hybrid": (0.06, 0.025, "left"),
-    "mandarin_pinyin": (0.06, -0.015, "left"),
-    "naibbe_slot_cipher": (-0.02, -0.055, "left"),
-    "cardan_grille_single": (0.06, -0.005, "left"),
+    "mandarin_pinyin": (-0.02, 0.045, "center"),
+    "mandarin_pinyin_words": (0.06, 0.030, "left"),
+    "naibbe_cipher_italian": (-0.02, -0.055, "left"),
+    "cardan_grille_single": (0.06, 0.005, "left"),
     "cardan_grille_multisection": (0.08, -0.008, "left"),
-    "word_nomenclature": (0.05, 0.025, "left"),
+    "word_nomenclature": (0.05, -0.035, "left"),
     "finnish": (-0.06, 0.025, "right"),
-    "english_herbal": (0.06, 0.02, "left"),
-    "latin": (0.06, -0.02, "left"),
+    "english_herbal": (-0.06, 0.025, "right"),
+    "latin": (0.06, -0.015, "left"),
     "italian": (0.055, -0.025, "left"),
     "self_citation_hoax": (0.06, 0.015, "left"),
     "vigenere_cipher": (-0.06, 0.02, "right"),
@@ -147,7 +150,7 @@ label_offsets = {
 
 for r in records:
     cid = r["id"]
-    if cid == "monoalphabetic_cipher":
+    if cid in ("monoalphabetic_cipher", "naibbe_cipher_latin"):
         ax.scatter(r["metrics"]["h2_cond"], r["metrics"]["excess_page_mi"],
                    c=CAT_COLOR[r["cat"]], marker=CAT_MARKER[r["cat"]], s=85, edgecolors="white", lw=0.7, zorder=4)
         continue
@@ -164,6 +167,12 @@ for r in records:
         short_lbl = "Voynich MS (Real)"
     elif cid == "latin":
         short_lbl = "Latin / Monoalphabetic"
+    elif cid == "naibbe_cipher_italian":
+        short_lbl = "Naibbe Cipher (Lat & Ita)"
+    elif cid == "mandarin_pinyin":
+        short_lbl = "Mandarin (Syllables)"
+    elif cid == "mandarin_pinyin_words":
+        short_lbl = "Mandarin (Words)"
     ax.annotate(short_lbl, (r["metrics"]["h2_cond"], r["metrics"]["excess_page_mi"]),
                 xytext=(r["metrics"]["h2_cond"] + dx, r["metrics"]["excess_page_mi"] + dy),
                 fontsize=8.2, fontweight="bold" if cid in ("voynich_ZL3b-n", "evolved_hybrid") else "normal",
@@ -200,7 +209,7 @@ ax.set_xlim(0, 11.8)
 ax.axvline(classical_max + 0.5, color="#888888", ls="--", lw=1.0, alpha=0.7)
 ax.text(classical_max + 0.65, len(contenders) - 0.6, f"Classical Ceiling ({classical_max}/{total_tests})", fontsize=8.3, color="#555555", va="bottom")
 ax.set_xlabel("Core Forensic Tests Passed (out of 10)", fontsize=9.8)
-ax.set_title("B. Survival Leaderboard (All 13 Contenders)", fontsize=11.5, fontweight="bold", pad=8)
+ax.set_title(f"B. Survival Leaderboard (All {len(contenders)} Contenders)", fontsize=11.5, fontweight="bold", pad=8)
 ax.grid(axis="x", ls=":", alpha=0.45)
 
 ax = axes[1, 0]

@@ -16,10 +16,11 @@ from voynich_bench import (
     CORE_TOLERANCES,
     __version__,
     compute_all_metrics,
+    compute_stratification,
     gen_cardan_grille_multisection,
     gen_cardan_grille_single,
     gen_monoalphabetic_cipher,
-    gen_naibbe_slot_cipher,
+    gen_naibbe_cipher,
     gen_self_citation_hoax,
     gen_vigenere_cipher,
     gen_word_nomenclature,
@@ -186,11 +187,11 @@ class TestGenerators(unittest.TestCase):
             stems = ["gallia", "est", "omnis", "divisa", "in", "partes", "tres", "quarum", "unam", "incolunt"]
             cls.latin_words = [stems[i % len(stems)] for i in range(5000)]
 
-    def test_all_seven_generators_deterministic_and_sized(self) -> None:
-        self.assertEqual(len(ALL_GENERATORS), 7)
+    def test_all_eight_generators_deterministic_and_sized(self) -> None:
+        self.assertEqual(len(ALL_GENERATORS), 8)
         for name, (mode, fn) in ALL_GENERATORS.items():
             with self.subTest(generator=name):
-                if mode == "latin":
+                if mode != "standalone":
                     w1, l1 = fn(self.latin_words, seed=42)
                     w2, l2 = fn(self.latin_words, seed=42)
                 else:
@@ -201,6 +202,13 @@ class TestGenerators(unittest.TestCase):
                 self.assertEqual(l1, l2)
                 self.assertEqual(sum(len(ln) for ln in l1), len(w1))
                 self.assertTrue(all(len(w) > 0 for w in w1))
+
+    def test_naibbe_cipher_vocabulary_and_low_h2(self) -> None:
+        w_naibbe, _ = gen_naibbe_cipher(self.latin_words, seed=42)
+        self.assertGreater(len(set(w_naibbe)), 3000)
+        m = compute_all_metrics(w_naibbe, seed=42)
+        self.assertLess(m["h2_cond"], 2.4)
+        self.assertGreater(m["pos_rigidity"], 0.50)
 
     def test_monoalphabetic_preserves_h2_exactly(self) -> None:
         w_mono, _ = gen_monoalphabetic_cipher(self.latin_words, seed=42)
@@ -227,9 +235,9 @@ class TestGenerators(unittest.TestCase):
         m_vig = compute_all_metrics(w_vig[:5000], seed=42)
         self.assertGreater(m_vig["h2_cond"], m_mono["h2_cond"] + 0.3)
 
-        w_naibbe, _ = gen_naibbe_slot_cipher(self.latin_words, seed=42)
+        w_naibbe, _ = gen_naibbe_cipher(self.latin_words, seed=42, n_words=5000)
         w_nom, _ = gen_word_nomenclature(self.latin_words, seed=42)
-        self.assertGreater(compute_all_metrics(w_naibbe[:5000], seed=42)["pos_rigidity"], 0.30)
+        self.assertGreater(compute_all_metrics(w_naibbe, seed=42)["pos_rigidity"], 0.45)
         self.assertGreater(compute_all_metrics(w_nom[:5000], seed=42)["pos_rigidity"], 0.30)
 
 
@@ -248,8 +256,29 @@ class TestRealCorporaAndCLI(unittest.TestCase):
         self.assertGreater(m["pos_rigidity"], 0.35)
         self.assertGreater(m["excess_page_mi"], 0.20)
 
+    @unittest.skipUnless(REAL_VOYNICH.exists(), "Real ZL3b-n.txt not present")
+    def test_stratification_currier_and_scribes(self) -> None:
+        parsed = parse_voynich_ivtff(REAL_VOYNICH)
+        strat = compute_stratification(parsed, seed=42)
+        self.assertEqual(set(strat["currier_dialects"].keys()), {"A", "B"})
+        self.assertEqual(set(strat["scribes"].keys()), {f"scribe_{i}" for i in range(1, 6)})
+        self.assertGreater(strat["currier_divergence"]["unsupervised_svd"]["accuracy"], 0.90)
+        self.assertGreater(strat["currier_divergence"]["jensen_shannon_bits"], 0.30)
+        self.assertLess(
+            strat["currier_dialects"]["B"]["metrics"]["h2_cond"],
+            strat["currier_dialects"]["A"]["metrics"]["h2_cond"],
+        )
+
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = cli_main(["stratify", "--voynich", str(REAL_VOYNICH), "--json"])
+        self.assertEqual(rc, 0)
+        payload = json.loads(buf.getvalue())
+        self.assertIn("currier_divergence", payload)
+        self.assertIn("scribes", payload)
+
     def test_cli_eval_json(self) -> None:
-        self.assertEqual(__version__, "0.1.0")
+        self.assertEqual(__version__, "0.2.0")
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "tiny.txt"
             p.write_text(" ".join(["daiin", "chol", "shol", "qokain", "chedy"] * 60), encoding="utf-8")
