@@ -14,7 +14,7 @@ Published Voynich hypotheses routinely cherry-pick two or three favorable statis
 2. **The Grand Showdown (19 systems) + Real Historical Manuscript Controls**: pits a 15th-century **Chained Markov-Slot Grille** (`2,000 seeds`) against real-language ciphers, Greshko's 6-table **Naibbe Cipher** (`6 × 500 seeds`), a **12-restart CRN evolutionary optimizer** (`1,000 unseen seeds`), 6 modern/classical languages, **AND 3 real historical manuscript controls** — **CREMMA Medii Aevi** (21 real 12th–16th c. abbreviated Latin parchment manuscripts, 4,100 physical lines) and the **1730s Copiale Cipher** (both its 105-page 135-symbol homophonic ciphertext and its handwritten German plaintext).
 3. **Alphabet-Blind Multi-Scale Residuals, Physical Line-Width Audit & Cipher Trilemma**: replaces fragile single-metric checks with frequency-rank blind residuals calibrated against Voynich's odd-vs-even quire baseline (`AUC_internal`), exposes the renewal inspection paradox behind naive `Line Init/Fin` wrapping, and proves the formal **Rate–Length–Ambiguity cipher trilemma** via 100%-verified lossless round-trip decoding.
 
-## Key findings (v0.5, 19 systems x 14 constraints + bias-corrected blind held-out audit)
+## Key findings (v0.5–v0.7, 19 systems x 14 constraints + bias-corrected blind held-out audit)
 
 1. **A 15th-century hand-executable Chained Markov-Slot Grille cracks all 14/14 constraints (`z = 0.47`; `13.68 ± 0.52 / 14` across 2,000 independent seeds, `1,410/2,000 = 70.50%` perfect 14/14, 95% Wilson CI `[68.46%, 72.46%]`).**
    - Exact per-constraint failure rates across 2,000 seeds: `h2_cond` (`18.6%`), `pos_rigidity` (`5.2%`), `word_len_skew` (`4.1%`), `line_end_enrichment` (`3.35%`), `zipf_len_freq_corr` (`0.70%`), `excess_boundary_mi` (`0.15%`).
@@ -26,7 +26,7 @@ Published Voynich hypotheses routinely cherry-pick two or three favorable statis
 4. **Bias-Corrected Blind Held-Out Audit unmasks even the `14/14` Hoax Champion with zero 95% CI overlap across 500 seeds.**
    - **Adjacent word-length lag-1 autocorrelation (`LenAC1`)**: real Voynich is **`+0.1600`** (Quire-half 95% CI **`[+0.1214, +0.1869]`**; rises to **`+0.1758`** under single-glyph EVA collapse) vs. **`[+0.0084, +0.0437]`** for the 14/14 hoax (500 seeds), **`[-0.0489, -0.0286]`** for Naibbe, and **`-0.1470` / `-0.1264`** for Italian and English.
    - **Line-initial word lengthening (`LnI/F` & `LnI/M`)**: real Voynich shows **`1.140×`** Init/Final (Quire-half 95% CI **`[1.110×, 1.171×]`**) and **`1.095×`** Init/Mid (`[1.081×, 1.134×]`) vs. **`[0.939×, 0.992×]`** for the 14/14 hoax and `0.988–1.016×` for all ciphers and natural languages.
-   - *v0.5 methodological correction*: single-glyph EVA collapse shows `Mid/Fin = 0.999×` (`init = 4.61`, `mid = 4.15`, `fin = 4.17`), proving the universal manuscript-wide signature across Currier A/B, Scribes 1–5, and continuation lines (`+P0`) is **line-initial lengthening** rather than uniform right-margin shortening.
+   - *v0.5–v0.6 methodological corrections*: single-glyph EVA collapse shows `Mid/Fin = 0.999×` (`init = 4.61`, `mid = 4.15`, `fin = 4.17`), and the v0.6 physical character-width audit below shows greedy 43-char wrapping induces `Init/Fin = 1.09–1.26×` on every control via the renewal inspection paradox — whereas **`LenAC1`** and the four v0.6 blind residuals remain strictly invariant.
 5. **Large-scale permutation & resampling calibration (`N = 100,000` global / `10,000` stratified / `10,000` half-samples)**:
    - Global permutations (`N = 100,000`): `excess_page_mi = 0.3251` (`z = 81.8, p = 1.0e-5`); `excess_boundary_mi = 0.1575` (`z = 342.3, p = 1.0e-5`).
    - Hierarchical nulls (`N = 10,000`): **`94.3%`** of boundary MI survives strictly **within-line** shuffling (`excess = 0.1485`, `z = 178.1, p = 1.0e-4`); across all 227 true folios, **`65.6%`** of folio MI survives within-Currier shuffling and **`53.3%`** (`0.1707 bits`, `z = 61.5, p = 1.0e-4`) survives strictly **within-section** shuffling.
@@ -145,7 +145,7 @@ voynich-bench eval path/to/your_candidate.txt
 # Run multi-restart CRN red-team evolution and 6-variant x 500-seed Naibbe stress test
 python3 -m voynich_bench.optimizer --workers 8 --restarts 12 --generations 25 --pop-size 20 --eval-seeds 1000 --ablation-seeds 200 --naibbe-seeds 500
 
-# Regenerate both figures and interactive GitHub Pages leaderboard (docs/index.html)
+# Regenerate all four figures and interactive GitHub Pages leaderboard (docs/index.html)
 python3 scripts/generate_figures.py
 python3 scripts/build_leaderboard_html.py
 
@@ -159,5 +159,8 @@ See [`docs/REFERENCES.md`](docs/REFERENCES.md) for verified citations and tracea
 
 - **Code**: MIT License ([`LICENSE`](LICENSE)).
 - **Naibbe cipher tables and rules**: adapted from Michael A. Greshko (2025), [`greshko/naibbe-cipher`](https://github.com/greshko/naibbe-cipher) (MIT License; DOI: `10.1080/01611194.2025.2566408`).
-- **Voynich transliteration (`data/corpora/voynich_ZL3b-n.txt`)**: Zandbergen-Landini IVTFF transliteration (`ZL3b-n.txt`), credited to René Zandbergen and Gabriel Landini via [voynich.nu](https://www.voynich.nu/).
+- **Voynich transliterations (`data/corpora/voynich_ZL3b-n.txt`, `data/corpora/transliterations/`)**: Zandbergen-Landini (`ZL3b-n.txt`), Takeshi Takahashi (`IT2a-n.txt`), Currier-D'Imperio (`CD2a-n.txt`), Glen Claston v101 (`GC2a-n.txt`), and First Study Group (`FG2a-n.txt`) IVTFF 2.0 files via [voynich.nu](https://www.voynich.nu/).
+- **Historical manuscript controls**:
+  - **CREMMA Medii Aevi** (`data/corpora/medieval_latin_cremma.txt`): 21 medieval abbreviated Latin parchment manuscripts (12th–16th c., CC-BY-4.0, Pinche et al. / École nationale des chartes, [`HTR-United/CREMMA-Medieval-LAT`](https://github.com/HTR-United/CREMMA-Medieval-LAT)).
+  - **Copiale Cipher & German plaintext** (`data/corpora/copiale_cipher.txt`, `data/corpora/copiale_plain_de.txt`): 1730s 105-page homophonic cipher and decipherment credited to Kevin Knight, Beáta Megyesi, and Christiane Schaefer (2011, Stockholm University).
 - **Natural-language control corpora**: derived from Project Gutenberg public-domain editions ([`data/corpora/corpus_manifest.json`](data/corpora/corpus_manifest.json)).
