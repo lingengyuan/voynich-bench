@@ -1,0 +1,1234 @@
+{
+  "config": {
+    "n_voynich_quires": 17,
+    "alphabet_canonicalization": "corpus_frequency_rank",
+    "seed": 42
+  },
+  "internal_calibration_auc": {
+    "char_skip2_MI": 0.5833,
+    "intra_word_FL_MI": 0.7083,
+    "intra_word_FL_given_M": 0.6389,
+    "len_AC_lag1": 0.5833,
+    "len_AC_lag2": 0.75,
+    "len_AC_lag5": 0.625,
+    "len_AC_lag10": 0.5417,
+    "ed1_lag1_pct": 0.6111,
+    "ed1_lag2_pct": 0.7083,
+    "ed1_lag5_pct": 0.7222,
+    "ed1_lag10_pct": 0.6806,
+    "wpl_CV": 0.5278,
+    "line_init_mid": 0.5139,
+    "nonstat_len_SD200": 0.6667,
+    "top30_gap_CV_burst": 0.5694
+  },
+  "top_discriminative_residuals": [
+    {
+      "feature": "char_skip2_MI",
+      "voynich_mean": 0.9236,
+      "voynich_std": 0.1468,
+      "chained_grille_mean": 0.3459,
+      "auc_vs_chained_grille": 1.0,
+      "auc_internal_odd_even": 0.5833,
+      "auc_excess_over_internal": 0.4167
+    },
+    {
+      "feature": "intra_word_FL_given_M",
+      "voynich_mean": 0.0823,
+      "voynich_std": 0.0241,
+      "chained_grille_mean": 0.281,
+      "auc_vs_chained_grille": 1.0,
+      "auc_internal_odd_even": 0.6389,
+      "auc_excess_over_internal": 0.3611
+    },
+    {
+      "feature": "len_AC_lag1",
+      "voynich_mean": 0.1374,
+      "voynich_std": 0.0727,
+      "chained_grille_mean": 0.0096,
+      "auc_vs_chained_grille": 0.9965,
+      "auc_internal_odd_even": 0.5833,
+      "auc_excess_over_internal": 0.4132
+    },
+    {
+      "feature": "ed1_lag2_pct",
+      "voynich_mean": 3.2903,
+      "voynich_std": 1.6484,
+      "chained_grille_mean": 1.3603,
+      "auc_vs_chained_grille": 0.9758,
+      "auc_internal_odd_even": 0.7083,
+      "auc_excess_over_internal": 0.2675
+    },
+    {
+      "feature": "top30_gap_CV_burst",
+      "voynich_mean": 1.1366,
+      "voynich_std": 0.1416,
+      "chained_grille_mean": 0.9324,
+      "auc_vs_chained_grille": 0.9654,
+      "auc_internal_odd_even": 0.5694,
+      "auc_excess_over_internal": 0.396
+    },
+    {
+      "feature": "ed1_lag5_pct",
+      "voynich_mean": 2.9684,
+      "voynich_std": 1.4659,
+      "chained_grille_mean": 1.2034,
+      "auc_vs_chained_grille": 0.9377,
+      "auc_internal_odd_even": 0.7222,
+      "auc_excess_over_internal": 0.2155
+    }
+  ],
+  "voynich_single_glyph_sanity": {
+    "eva_full": {
+      "char_skip2_MI": 0.881884,
+      "intra_word_FL_MI": 0.081978,
+      "intra_word_FL_given_M": 0.087676,
+      "len_AC_lag1": 0.160006,
+      "len_AC_lag2": 0.068142,
+      "len_AC_lag5": 0.055605,
+      "len_AC_lag10": 0.054295,
+      "ed1_lag1_pct": 4.03,
+      "ed1_lag2_pct": 3.19,
+      "ed1_lag5_pct": 3.14,
+      "ed1_lag10_pct": 2.68,
+      "wpl_CV": 0.533389,
+      "line_init_mid": 1.097144,
+      "nonstat_len_SD200": 0.35821,
+      "top30_gap_CV_burst": 1.826397
+    },
+    "single_glyph_full": {
+      "char_skip2_MI": 0.876808,
+      "intra_word_FL_MI": 0.091686,
+      "intra_word_FL_given_M": 0.10586,
+      "len_AC_lag1": 0.175802,
+      "len_AC_lag2": 0.09336,
+      "len_AC_lag5": 0.069633,
+      "len_AC_lag10": 0.057465,
+      "ed1_lag1_pct": 5.29,
+      "ed1_lag2_pct": 4.46,
+      "ed1_lag5_pct": 4.33,
+      "ed1_lag10_pct": 3.62,
+      "wpl_CV": 0.533389,
+      "line_init_mid": 1.110893,
+      "nonstat_len_SD200": 0.333812,
+      "top30_gap_CV_burst": 1.826397
+    }
+  },
+  "lzma_compression": {
+    "voynich_real": {
+      "self_bpc_mean": 2.9158,
+      "self_bpc_std": 0.2129,
+      "cross_bpc_mean": 2.6682,
+      "cross_bpc_std": 0.1383,
+      "auc_internal_odd_even": 0.5556
+    },
+    "chained_markov_grille": {
+      "self_bpc_mean": 2.8319,
+      "self_bpc_std": 0.0418,
+      "cross_bpc_mean": 2.7566,
+      "cross_bpc_std": 0.0418,
+      "auc_cross_vs_voynich": 0.7924
+    },
+    "morph_shorthand_finnish": {
+      "self_bpc_mean": 2.8542,
+      "self_bpc_std": 0.0986,
+      "cross_bpc_mean": 2.7979,
+      "cross_bpc_std": 0.0996,
+      "auc_cross_vs_voynich": 0.7958
+    },
+    "morph_shorthand_latin": {
+      "self_bpc_mean": 3.1216,
+      "self_bpc_std": 0.0337,
+      "cross_bpc_mean": 3.0571,
+      "cross_bpc_std": 0.0352,
+      "auc_cross_vs_voynich": 1.0
+    },
+    "naibbe_cipher_italian": {
+      "self_bpc_mean": 2.8168,
+      "self_bpc_std": 0.0207,
+      "cross_bpc_mean": 2.7362,
+      "cross_bpc_std": 0.0216,
+      "auc_cross_vs_voynich": 0.7543
+    },
+    "latin_classical": {
+      "self_bpc_mean": 3.4299,
+      "self_bpc_std": 0.2053,
+      "cross_bpc_mean": 3.3946,
+      "cross_bpc_std": 0.2085,
+      "auc_cross_vs_voynich": 1.0
+    },
+    "italian_dante": {
+      "self_bpc_mean": 3.5235,
+      "self_bpc_std": 0.0243,
+      "cross_bpc_mean": 3.462,
+      "cross_bpc_std": 0.0259,
+      "auc_cross_vs_voynich": 1.0
+    },
+    "english_herbal": {
+      "self_bpc_mean": 3.1941,
+      "self_bpc_std": 0.0493,
+      "cross_bpc_mean": 3.139,
+      "cross_bpc_std": 0.0536,
+      "auc_cross_vs_voynich": 1.0
+    },
+    "medieval_latin_cremma": {
+      "self_bpc_mean": 3.1134,
+      "self_bpc_std": 0.4121,
+      "cross_bpc_mean": 3.079,
+      "cross_bpc_std": 0.4168,
+      "auc_cross_vs_voynich": 0.8201
+    },
+    "copiale_plain_de": {
+      "self_bpc_mean": 3.4203,
+      "self_bpc_std": 0.0747,
+      "cross_bpc_mean": 3.3336,
+      "cross_bpc_std": 0.0741,
+      "auc_cross_vs_voynich": 1.0
+    }
+  },
+  "systems": {
+    "voynich_real": {
+      "label": "Voynich MS 408 (Real, 17 Quires)",
+      "category": "Reference",
+      "n_blocks": 17,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.9236,
+          "std": 0.1468
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.0973,
+          "std": 0.0328
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.0823,
+          "std": 0.0241
+        },
+        "len_AC_lag1": {
+          "mean": 0.1374,
+          "std": 0.0727
+        },
+        "len_AC_lag2": {
+          "mean": 0.0483,
+          "std": 0.0711
+        },
+        "len_AC_lag5": {
+          "mean": 0.0345,
+          "std": 0.0664
+        },
+        "len_AC_lag10": {
+          "mean": 0.0354,
+          "std": 0.0624
+        },
+        "ed1_lag1_pct": {
+          "mean": 3.8866,
+          "std": 1.6829
+        },
+        "ed1_lag2_pct": {
+          "mean": 3.2903,
+          "std": 1.6484
+        },
+        "ed1_lag5_pct": {
+          "mean": 2.9684,
+          "std": 1.4659
+        },
+        "ed1_lag10_pct": {
+          "mean": 2.7315,
+          "std": 1.4153
+        },
+        "wpl_CV": {
+          "mean": 0.5604,
+          "std": 0.3489
+        },
+        "line_init_mid": {
+          "mean": 1.1189,
+          "std": 0.0506
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.2362,
+          "std": 0.0964
+        },
+        "top30_gap_CV_burst": {
+          "mean": 1.1366,
+          "std": 0.1416
+        }
+      }
+    },
+    "chained_markov_grille": {
+      "label": "Chained Markov Grille (14/14 Hoax)",
+      "category": "Hoax",
+      "n_blocks": 17,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.3459,
+          "std": 0.0265,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 5.476
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.1329,
+          "std": 0.0124,
+          "auc_vs_voynich": 0.827,
+          "z_gap": 1.437
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.281,
+          "std": 0.0318,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 7.049
+        },
+        "len_AC_lag1": {
+          "mean": 0.0096,
+          "std": 0.0161,
+          "auc_vs_voynich": 0.9965,
+          "z_gap": 2.426
+        },
+        "len_AC_lag2": {
+          "mean": -0.0099,
+          "std": 0.0202,
+          "auc_vs_voynich": 0.8443,
+          "z_gap": 1.113
+        },
+        "len_AC_lag5": {
+          "mean": -0.001,
+          "std": 0.022,
+          "auc_vs_voynich": 0.7855,
+          "z_gap": 0.717
+        },
+        "len_AC_lag10": {
+          "mean": 0.0098,
+          "std": 0.0154,
+          "auc_vs_voynich": 0.6644,
+          "z_gap": 0.564
+        },
+        "ed1_lag1_pct": {
+          "mean": 2.6344,
+          "std": 0.2752,
+          "auc_vs_voynich": 0.8443,
+          "z_gap": 1.038
+        },
+        "ed1_lag2_pct": {
+          "mean": 1.3603,
+          "std": 0.2037,
+          "auc_vs_voynich": 0.9758,
+          "z_gap": 1.643
+        },
+        "ed1_lag5_pct": {
+          "mean": 1.2034,
+          "std": 0.2065,
+          "auc_vs_voynich": 0.9377,
+          "z_gap": 1.686
+        },
+        "ed1_lag10_pct": {
+          "mean": 1.2546,
+          "std": 0.1635,
+          "auc_vs_voynich": 0.9239,
+          "z_gap": 1.466
+        },
+        "wpl_CV": {
+          "mean": 0.0009,
+          "std": 0.0034,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.268
+        },
+        "line_init_mid": {
+          "mean": 0.9653,
+          "std": 0.0234,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.898
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.1216,
+          "std": 0.0252,
+          "auc_vs_voynich": 0.8858,
+          "z_gap": 1.626
+        },
+        "top30_gap_CV_burst": {
+          "mean": 0.9324,
+          "std": 0.0365,
+          "auc_vs_voynich": 0.9654,
+          "z_gap": 1.975
+        }
+      }
+    },
+    "morph_shorthand_finnish": {
+      "label": "Morph Shorthand (Finnish, 8/14)",
+      "category": "Cipher",
+      "n_blocks": 17,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.2766,
+          "std": 0.0631,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 5.725
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.0512,
+          "std": 0.0129,
+          "auc_vs_voynich": 0.872,
+          "z_gap": 1.85
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.1605,
+          "std": 0.0184,
+          "auc_vs_voynich": 0.9965,
+          "z_gap": 3.648
+        },
+        "len_AC_lag1": {
+          "mean": 0.0951,
+          "std": 0.02,
+          "auc_vs_voynich": 0.7439,
+          "z_gap": 0.792
+        },
+        "len_AC_lag2": {
+          "mean": 0.0416,
+          "std": 0.028,
+          "auc_vs_voynich": 0.5536,
+          "z_gap": 0.124
+        },
+        "len_AC_lag5": {
+          "mean": 0.0077,
+          "std": 0.0284,
+          "auc_vs_voynich": 0.6609,
+          "z_gap": 0.524
+        },
+        "len_AC_lag10": {
+          "mean": -0.0093,
+          "std": 0.0196,
+          "auc_vs_voynich": 0.8408,
+          "z_gap": 0.966
+        },
+        "ed1_lag1_pct": {
+          "mean": 0.7516,
+          "std": 0.3521,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.579
+        },
+        "ed1_lag2_pct": {
+          "mean": 1.1729,
+          "std": 0.3919,
+          "auc_vs_voynich": 0.9723,
+          "z_gap": 1.767
+        },
+        "ed1_lag5_pct": {
+          "mean": 0.829,
+          "std": 0.3286,
+          "auc_vs_voynich": 0.9827,
+          "z_gap": 2.014
+        },
+        "ed1_lag10_pct": {
+          "mean": 0.7281,
+          "std": 0.2653,
+          "auc_vs_voynich": 0.9862,
+          "z_gap": 1.968
+        },
+        "wpl_CV": {
+          "mean": 0.0009,
+          "std": 0.0034,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.268
+        },
+        "line_init_mid": {
+          "mean": 0.9999,
+          "std": 0.0174,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.147
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.15,
+          "std": 0.0337,
+          "auc_vs_voynich": 0.827,
+          "z_gap": 1.194
+        },
+        "top30_gap_CV_burst": {
+          "mean": 1.0829,
+          "std": 0.0828,
+          "auc_vs_voynich": 0.5779,
+          "z_gap": 0.463
+        }
+      }
+    },
+    "morph_shorthand_latin": {
+      "label": "Morph Shorthand (Latin, 7/14)",
+      "category": "Cipher",
+      "n_blocks": 17,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.2543,
+          "std": 0.0467,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 6.142
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.0532,
+          "std": 0.0126,
+          "auc_vs_voynich": 0.8616,
+          "z_gap": 1.775
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.137,
+          "std": 0.0384,
+          "auc_vs_voynich": 0.8651,
+          "z_gap": 1.706
+        },
+        "len_AC_lag1": {
+          "mean": -0.0094,
+          "std": 0.0201,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.75
+        },
+        "len_AC_lag2": {
+          "mean": -0.0177,
+          "std": 0.0232,
+          "auc_vs_voynich": 0.8962,
+          "z_gap": 1.249
+        },
+        "len_AC_lag5": {
+          "mean": 0.0026,
+          "std": 0.0266,
+          "auc_vs_voynich": 0.737,
+          "z_gap": 0.631
+        },
+        "len_AC_lag10": {
+          "mean": 0.0,
+          "std": 0.0191,
+          "auc_vs_voynich": 0.7439,
+          "z_gap": 0.767
+        },
+        "ed1_lag1_pct": {
+          "mean": 0.3459,
+          "std": 0.2498,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.943
+        },
+        "ed1_lag2_pct": {
+          "mean": 0.4489,
+          "std": 0.3069,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.397
+        },
+        "ed1_lag5_pct": {
+          "mean": 0.4295,
+          "std": 0.2113,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.424
+        },
+        "ed1_lag10_pct": {
+          "mean": 0.4781,
+          "std": 0.2375,
+          "auc_vs_voynich": 0.9931,
+          "z_gap": 2.221
+        },
+        "wpl_CV": {
+          "mean": 0.0009,
+          "std": 0.0034,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.268
+        },
+        "line_init_mid": {
+          "mean": 1.0004,
+          "std": 0.0183,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.117
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.1132,
+          "std": 0.0322,
+          "auc_vs_voynich": 0.9135,
+          "z_gap": 1.713
+        },
+        "top30_gap_CV_burst": {
+          "mean": 0.9593,
+          "std": 0.0579,
+          "auc_vs_voynich": 0.8824,
+          "z_gap": 1.639
+        }
+      }
+    },
+    "naibbe_cipher_italian": {
+      "label": "Naibbe Cipher (Italian, 7/14)",
+      "category": "Cipher",
+      "n_blocks": 17,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.959,
+          "std": 0.0143,
+          "auc_vs_voynich": 0.526,
+          "z_gap": 0.339
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.1018,
+          "std": 0.0125,
+          "auc_vs_voynich": 0.5121,
+          "z_gap": 0.179
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.1359,
+          "std": 0.0198,
+          "auc_vs_voynich": 0.9585,
+          "z_gap": 2.435
+        },
+        "len_AC_lag1": {
+          "mean": -0.0373,
+          "std": 0.0136,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.339
+        },
+        "len_AC_lag2": {
+          "mean": 0.0038,
+          "std": 0.0221,
+          "auc_vs_voynich": 0.737,
+          "z_gap": 0.845
+        },
+        "len_AC_lag5": {
+          "mean": 0.004,
+          "std": 0.0191,
+          "auc_vs_voynich": 0.7405,
+          "z_gap": 0.625
+        },
+        "len_AC_lag10": {
+          "mean": -0.0011,
+          "std": 0.023,
+          "auc_vs_voynich": 0.7405,
+          "z_gap": 0.776
+        },
+        "ed1_lag1_pct": {
+          "mean": 1.1729,
+          "std": 0.2215,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.261
+        },
+        "ed1_lag2_pct": {
+          "mean": 1.2523,
+          "std": 0.2172,
+          "auc_vs_voynich": 0.9862,
+          "z_gap": 1.734
+        },
+        "ed1_lag5_pct": {
+          "mean": 1.3997,
+          "std": 0.2458,
+          "auc_vs_voynich": 0.8927,
+          "z_gap": 1.493
+        },
+        "ed1_lag10_pct": {
+          "mean": 1.3058,
+          "std": 0.2086,
+          "auc_vs_voynich": 0.8997,
+          "z_gap": 1.409
+        },
+        "wpl_CV": {
+          "mean": 0.0009,
+          "std": 0.0034,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.268
+        },
+        "line_init_mid": {
+          "mean": 0.9966,
+          "std": 0.0218,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.14
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.1068,
+          "std": 0.0151,
+          "auc_vs_voynich": 0.9031,
+          "z_gap": 1.875
+        },
+        "top30_gap_CV_burst": {
+          "mean": 0.9186,
+          "std": 0.0307,
+          "auc_vs_voynich": 0.9896,
+          "z_gap": 2.128
+        }
+      }
+    },
+    "latin_classical": {
+      "label": "Latin (Classical, Caesar+Virgil)",
+      "category": "Natural",
+      "n_blocks": 17,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.3386,
+          "std": 0.0315,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 5.509
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.2195,
+          "std": 0.0476,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.989
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.4175,
+          "std": 0.087,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 5.249
+        },
+        "len_AC_lag1": {
+          "mean": 0.0066,
+          "std": 0.0228,
+          "auc_vs_voynich": 0.9965,
+          "z_gap": 2.426
+        },
+        "len_AC_lag2": {
+          "mean": -0.0459,
+          "std": 0.0384,
+          "auc_vs_voynich": 0.9273,
+          "z_gap": 1.649
+        },
+        "len_AC_lag5": {
+          "mean": 0.0077,
+          "std": 0.0214,
+          "auc_vs_voynich": 0.7128,
+          "z_gap": 0.543
+        },
+        "len_AC_lag10": {
+          "mean": -0.0051,
+          "std": 0.0193,
+          "auc_vs_voynich": 0.782,
+          "z_gap": 0.877
+        },
+        "ed1_lag1_pct": {
+          "mean": 0.1977,
+          "std": 0.1704,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.084
+        },
+        "ed1_lag2_pct": {
+          "mean": 0.226,
+          "std": 0.1666,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.616
+        },
+        "ed1_lag5_pct": {
+          "mean": 0.3475,
+          "std": 0.218,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.501
+        },
+        "ed1_lag10_pct": {
+          "mean": 0.3223,
+          "std": 0.1802,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.388
+        },
+        "wpl_CV": {
+          "mean": 0.0005,
+          "std": 0.0018,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.269
+        },
+        "line_init_mid": {
+          "mean": 0.9989,
+          "std": 0.0209,
+          "auc_vs_voynich": 0.9965,
+          "z_gap": 3.102
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.1846,
+          "std": 0.044,
+          "auc_vs_voynich": 0.6782,
+          "z_gap": 0.689
+        },
+        "top30_gap_CV_burst": {
+          "mean": 0.9779,
+          "std": 0.0986,
+          "auc_vs_voynich": 0.7647,
+          "z_gap": 1.3
+        }
+      }
+    },
+    "italian_dante": {
+      "label": "Italian (Dante)",
+      "category": "Natural",
+      "n_blocks": 17,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.3478,
+          "std": 0.015,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 5.517
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.2346,
+          "std": 0.0244,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 4.749
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.3908,
+          "std": 0.0352,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 10.229
+        },
+        "len_AC_lag1": {
+          "mean": -0.1473,
+          "std": 0.023,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 5.277
+        },
+        "len_AC_lag2": {
+          "mean": -0.0074,
+          "std": 0.0165,
+          "auc_vs_voynich": 0.8754,
+          "z_gap": 1.08
+        },
+        "len_AC_lag5": {
+          "mean": -0.0102,
+          "std": 0.0163,
+          "auc_vs_voynich": 0.8443,
+          "z_gap": 0.924
+        },
+        "len_AC_lag10": {
+          "mean": -0.0054,
+          "std": 0.0188,
+          "auc_vs_voynich": 0.8062,
+          "z_gap": 0.885
+        },
+        "ed1_lag1_pct": {
+          "mean": 1.4937,
+          "std": 0.2046,
+          "auc_vs_voynich": 0.9723,
+          "z_gap": 1.996
+        },
+        "ed1_lag2_pct": {
+          "mean": 2.3163,
+          "std": 0.3836,
+          "auc_vs_voynich": 0.7612,
+          "z_gap": 0.814
+        },
+        "ed1_lag5_pct": {
+          "mean": 2.5041,
+          "std": 0.4007,
+          "auc_vs_voynich": 0.5882,
+          "z_gap": 0.432
+        },
+        "ed1_lag10_pct": {
+          "mean": 2.5687,
+          "std": 0.29,
+          "auc_vs_voynich": 0.5225,
+          "z_gap": 0.159
+        },
+        "wpl_CV": {
+          "mean": 0.0005,
+          "std": 0.0018,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.269
+        },
+        "line_init_mid": {
+          "mean": 1.0053,
+          "std": 0.0322,
+          "auc_vs_voynich": 0.9896,
+          "z_gap": 2.68
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.1251,
+          "std": 0.0386,
+          "auc_vs_voynich": 0.872,
+          "z_gap": 1.513
+        },
+        "top30_gap_CV_burst": {
+          "mean": 0.9869,
+          "std": 0.0372,
+          "auc_vs_voynich": 0.8097,
+          "z_gap": 1.446
+        }
+      }
+    },
+    "english_herbal": {
+      "label": "English (Culpeper Herbal)",
+      "category": "Natural",
+      "n_blocks": 17,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.5449,
+          "std": 0.0201,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.614
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.6014,
+          "std": 0.0336,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 15.18
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.8909,
+          "std": 0.0319,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 28.585
+        },
+        "len_AC_lag1": {
+          "mean": -0.1266,
+          "std": 0.0227,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 4.899
+        },
+        "len_AC_lag2": {
+          "mean": 0.0111,
+          "std": 0.021,
+          "auc_vs_voynich": 0.7232,
+          "z_gap": 0.709
+        },
+        "len_AC_lag5": {
+          "mean": 0.0044,
+          "std": 0.0203,
+          "auc_vs_voynich": 0.7682,
+          "z_gap": 0.613
+        },
+        "len_AC_lag10": {
+          "mean": 0.0075,
+          "std": 0.0161,
+          "auc_vs_voynich": 0.6782,
+          "z_gap": 0.613
+        },
+        "ed1_lag1_pct": {
+          "mean": 1.0755,
+          "std": 0.2143,
+          "auc_vs_voynich": 0.9965,
+          "z_gap": 2.343
+        },
+        "ed1_lag2_pct": {
+          "mean": 0.9626,
+          "std": 0.2297,
+          "auc_vs_voynich": 0.9965,
+          "z_gap": 1.978
+        },
+        "ed1_lag5_pct": {
+          "mean": 1.2309,
+          "std": 0.1716,
+          "auc_vs_voynich": 0.9585,
+          "z_gap": 1.665
+        },
+        "ed1_lag10_pct": {
+          "mean": 1.2161,
+          "std": 0.178,
+          "auc_vs_voynich": 0.9239,
+          "z_gap": 1.502
+        },
+        "wpl_CV": {
+          "mean": 0.0005,
+          "std": 0.0018,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.269
+        },
+        "line_init_mid": {
+          "mean": 0.9926,
+          "std": 0.0291,
+          "auc_vs_voynich": 0.9965,
+          "z_gap": 3.062
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.1473,
+          "std": 0.0339,
+          "auc_vs_voynich": 0.8304,
+          "z_gap": 1.231
+        },
+        "top30_gap_CV_burst": {
+          "mean": 1.0376,
+          "std": 0.0475,
+          "auc_vs_voynich": 0.6644,
+          "z_gap": 0.937
+        }
+      }
+    },
+    "medieval_latin_cremma": {
+      "label": "CREMMA Medieval Abbreviated Latin (12-16c, Real Lines)",
+      "category": "Historical MS",
+      "n_blocks": 17,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.6453,
+          "std": 0.1429,
+          "auc_vs_voynich": 0.8962,
+          "z_gap": 1.921
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.4258,
+          "std": 0.1314,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.431
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.6937,
+          "std": 0.1666,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 5.137
+        },
+        "len_AC_lag1": {
+          "mean": 0.0025,
+          "std": 0.0588,
+          "auc_vs_voynich": 0.955,
+          "z_gap": 2.039
+        },
+        "len_AC_lag2": {
+          "mean": 0.0101,
+          "std": 0.0552,
+          "auc_vs_voynich": 0.6747,
+          "z_gap": 0.6
+        },
+        "len_AC_lag5": {
+          "mean": 0.016,
+          "std": 0.0374,
+          "auc_vs_voynich": 0.654,
+          "z_gap": 0.342
+        },
+        "len_AC_lag10": {
+          "mean": 0.0085,
+          "std": 0.0464,
+          "auc_vs_voynich": 0.6263,
+          "z_gap": 0.489
+        },
+        "ed1_lag1_pct": {
+          "mean": 3.6158,
+          "std": 3.3529,
+          "auc_vs_voynich": 0.6401,
+          "z_gap": 0.102
+        },
+        "ed1_lag2_pct": {
+          "mean": 2.933,
+          "std": 2.4434,
+          "auc_vs_voynich": 0.6367,
+          "z_gap": 0.171
+        },
+        "ed1_lag5_pct": {
+          "mean": 3.014,
+          "std": 2.3876,
+          "auc_vs_voynich": 0.5986,
+          "z_gap": 0.023
+        },
+        "ed1_lag10_pct": {
+          "mean": 2.9613,
+          "std": 2.3907,
+          "auc_vs_voynich": 0.5744,
+          "z_gap": 0.117
+        },
+        "wpl_CV": {
+          "mean": 0.2514,
+          "std": 0.0883,
+          "auc_vs_voynich": 0.9377,
+          "z_gap": 1.214
+        },
+        "line_init_mid": {
+          "mean": 1.0134,
+          "std": 0.1917,
+          "auc_vs_voynich": 0.7336,
+          "z_gap": 0.753
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.2709,
+          "std": 0.1523,
+          "auc_vs_voynich": 0.519,
+          "z_gap": 0.272
+        },
+        "top30_gap_CV_burst": {
+          "mean": 1.0858,
+          "std": 0.119,
+          "auc_vs_voynich": 0.5848,
+          "z_gap": 0.388
+        }
+      },
+      "tokens": 38986,
+      "lines": 4100,
+      "v2_passed": 6,
+      "v2_total": 14,
+      "v2_z_distance": 2.8113,
+      "metrics": {
+        "h2_cond": 3.8274,
+        "h3_cond": 3.1632,
+        "word_len_mean": 4.0631,
+        "pos_rigidity": 0.2227,
+        "adj_quasi_rep_pct": 4.1401,
+        "excess_page_mi": 0.2782,
+        "excess_boundary_mi": 0.2291
+      },
+      "heldout": {
+        "excess_within_line_bmi": 0.2464,
+        "excess_cross_line_bmi": 0.3105,
+        "bmi_line_reset_drop": -0.0641,
+        "word_len_lag1_autocorr": 0.0893,
+        "line_init_final_len_ratio": 0.974,
+        "line_init_mid_len_ratio": 1.0385,
+        "line_mid_final_len_ratio": 0.9379
+      }
+    },
+    "copiale_plain_de": {
+      "label": "Copiale Handwritten German (1730s, Real Lines)",
+      "category": "Historical MS",
+      "n_blocks": 10,
+      "residuals": {
+        "char_skip2_MI": {
+          "mean": 0.547,
+          "std": 0.0305,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.551
+        },
+        "intra_word_FL_MI": {
+          "mean": 0.5004,
+          "std": 0.0549,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 8.912
+        },
+        "intra_word_FL_given_M": {
+          "mean": 0.7123,
+          "std": 0.0493,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 16.243
+        },
+        "len_AC_lag1": {
+          "mean": -0.0638,
+          "std": 0.0247,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 3.704
+        },
+        "len_AC_lag2": {
+          "mean": -0.0313,
+          "std": 0.0243,
+          "auc_vs_voynich": 0.9529,
+          "z_gap": 1.498
+        },
+        "len_AC_lag5": {
+          "mean": -0.0023,
+          "std": 0.0284,
+          "auc_vs_voynich": 0.7471,
+          "z_gap": 0.721
+        },
+        "len_AC_lag10": {
+          "mean": 0.0016,
+          "std": 0.0301,
+          "auc_vs_voynich": 0.6941,
+          "z_gap": 0.69
+        },
+        "ed1_lag1_pct": {
+          "mean": 0.4208,
+          "std": 0.1146,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.906
+        },
+        "ed1_lag2_pct": {
+          "mean": 0.9232,
+          "std": 0.4,
+          "auc_vs_voynich": 0.9882,
+          "z_gap": 1.974
+        },
+        "ed1_lag5_pct": {
+          "mean": 0.8332,
+          "std": 0.2418,
+          "auc_vs_voynich": 0.9882,
+          "z_gap": 2.032
+        },
+        "ed1_lag10_pct": {
+          "mean": 0.9372,
+          "std": 0.1679,
+          "auc_vs_voynich": 0.9529,
+          "z_gap": 1.781
+        },
+        "wpl_CV": {
+          "mean": 0.214,
+          "std": 0.05,
+          "auc_vs_voynich": 0.9765,
+          "z_gap": 1.39
+        },
+        "line_init_mid": {
+          "mean": 1.0079,
+          "std": 0.0207,
+          "auc_vs_voynich": 1.0,
+          "z_gap": 2.874
+        },
+        "nonstat_len_SD200": {
+          "mean": 0.1627,
+          "std": 0.047,
+          "auc_vs_voynich": 0.7706,
+          "z_gap": 0.97
+        },
+        "top30_gap_CV_burst": {
+          "mean": 1.0279,
+          "std": 0.0386,
+          "auc_vs_voynich": 0.6647,
+          "z_gap": 1.047
+        }
+      },
+      "tokens": 13257,
+      "lines": 1750,
+      "v2_passed": 3,
+      "v2_total": 14,
+      "v2_z_distance": 2.2428,
+      "metrics": {
+        "h2_cond": 3.2097,
+        "h3_cond": 2.4782,
+        "word_len_mean": 5.0678,
+        "pos_rigidity": 0.2762,
+        "adj_quasi_rep_pct": 0.4225,
+        "excess_page_mi": 0.1713,
+        "excess_boundary_mi": 0.0713
+      },
+      "heldout": {
+        "excess_within_line_bmi": 0.074,
+        "excess_cross_line_bmi": 0.1197,
+        "bmi_line_reset_drop": -0.0458,
+        "word_len_lag1_autocorr": -0.0635,
+        "line_init_final_len_ratio": 0.9944,
+        "line_init_mid_len_ratio": 1.0148,
+        "line_mid_final_len_ratio": 0.98
+      }
+    }
+  },
+  "copiale_cipher_glyph_control": {
+    "label": "Copiale Homophonic Cipher (1730s, raw glyph stream)",
+    "total_glyphs": 74858,
+    "distinct_symbols": 135,
+    "lines": 1767,
+    "h1_glyph": 6.0513,
+    "h2_cond_glyph": 4.8414,
+    "h3_cond_glyph": 3.3393,
+    "adj_glyph_mi": 1.221,
+    "skip2_glyph_mi": 0.5783
+  },
+  "redteam_patched_grille_diagnostic": {
+    "note": "Option 3A diagnostic (kept out of main leaderboard): minimal 2-rule patch breaks legacy LenAC1 & Line Init/Fin while still caught at AUC=1.000 by deep residuals.",
+    "v2_passed": 8,
+    "v2_total": 14,
+    "legacy_heldout": {
+      "word_len_lag1_autocorr": 0.2805,
+      "line_init_final_len_ratio": 1.1571,
+      "line_init_mid_len_ratio": 1.1341
+    },
+    "deep_residuals": {
+      "char_skip2_MI": {
+        "mean": 0.2982,
+        "std": 0.0198,
+        "auc_vs_voynich": 1.0
+      },
+      "intra_word_FL_given_M": {
+        "mean": 0.2475,
+        "std": 0.0246,
+        "auc_vs_voynich": 1.0
+      },
+      "len_AC_lag1": {
+        "mean": 0.2783,
+        "std": 0.0167,
+        "auc_vs_voynich": 0.9412
+      },
+      "ed1_lag2_pct": {
+        "mean": 1.1479,
+        "std": 0.1987,
+        "auc_vs_voynich": 0.9965
+      },
+      "ed1_lag5_pct": {
+        "mean": 0.9288,
+        "std": 0.2409,
+        "auc_vs_voynich": 0.9931
+      },
+      "ed1_lag10_pct": {
+        "mean": 1.0642,
+        "std": 0.195,
+        "auc_vs_voynich": 0.9481
+      },
+      "top30_gap_CV_burst": {
+        "mean": 0.9153,
+        "std": 0.0451,
+        "auc_vs_voynich": 0.9619
+      }
+    }
+  }
+}

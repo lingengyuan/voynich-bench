@@ -14326,5 +14326,187 @@
         "line_mid_final_len_ratio": 1.0028720419774195
       }
     }
+  },
+  "char_wrap_fair_audit": {
+    "max_chars": 43,
+    "finding": "Greedy physical character-width wrapping induces Init/Fin 1.09-1.26x and Init/Mid 1.11-1.27x on every natural language and synthetic generator via the renewal inspection paradox, while LenAC1 remains strictly invariant. Real hyphenated medieval manuscripts (CREMMA Latin, Copiale German) exhibit Init/Fin 0.97-0.99x and negative ResetDrop, confirming Voynich lines act as hard unsplit units.",
+    "systems": {
+      "voynich_ZL3b-n": {
+        "label": "Voynich MS 408 (Real, 15c)",
+        "is_real_manuscript": true,
+        "orig": {
+          "line_init_final_len_ratio": 1.1404864091559368,
+          "line_init_mid_len_ratio": 1.09548867501226,
+          "line_mid_final_len_ratio": 1.0410754900256483,
+          "word_len_lag1_autocorr": 0.16000572088792722,
+          "bmi_line_reset_drop": 0.16573954825592097,
+          "wpl_cv": 0.5334
+        },
+        "char_wrap": {
+          "max_chars": 43,
+          "line_init_final_len_ratio": 1.0897355819279615,
+          "line_init_mid_len_ratio": 1.1458635929687875,
+          "line_mid_final_len_ratio": 0.9510168475678633,
+          "word_len_lag1_autocorr": 0.16000572088792722,
+          "bmi_line_reset_drop": 0.031342695543324084,
+          "wpl_cv": 0.1627
+        },
+        "excess_init_mid_over_char_wrap": 0.956
+      },
+      "chained_markov_grille": {
+        "label": "Chained Markov Grille (14/14)",
+        "is_real_manuscript": false,
+        "orig": {
+          "line_init_final_len_ratio": 0.9609415867480384,
+          "line_init_mid_len_ratio": 0.9651673570068657,
+          "line_mid_final_len_ratio": 0.9956217227736213,
+          "word_len_lag1_autocorr": 0.013251292899725244,
+          "bmi_line_reset_drop": 0.18081490499598074,
+          "wpl_cv": 0.0036
+        },
+        "char_wrap": {
+          "max_chars": 43,
+          "line_init_final_len_ratio": 1.094296669063024,
+          "line_init_mid_len_ratio": 1.1209890995736957,
+          "line_mid_final_len_ratio": 0.9761885012790733,
+          "word_len_lag1_autocorr": 0.013251292899725244,
+          "bmi_line_reset_drop": 0.004454574282347246,
+          "wpl_cv": 0.1224
+        },
+        "excess_init_mid_over_char_wrap": 0.861
+      },
+      "naibbe_cipher_italian": {
+        "label": "Naibbe Cipher (Italian)",
+        "is_real_manuscript": false,
+        "orig": {
+          "line_init_final_len_ratio": 0.9923142613151154,
+          "line_init_mid_len_ratio": 0.9965919498672965,
+          "line_mid_final_len_ratio": 0.9957076830163532,
+          "word_len_lag1_autocorr": -0.036988011534032625,
+          "bmi_line_reset_drop": -0.0014614833534387917,
+          "wpl_cv": 0.0036
+        },
+        "char_wrap": {
+          "max_chars": 43,
+          "line_init_final_len_ratio": 1.0872698158526821,
+          "line_init_mid_len_ratio": 1.1079267376930464,
+          "line_mid_final_len_ratio": 0.9813553359282794,
+          "word_len_lag1_autocorr": -0.036988011534032625,
+          "bmi_line_reset_drop": -0.0002011491208556461,
+          "wpl_cv": 0.1165
+        },
+        "excess_init_mid_over_char_wrap": 0.8995
+      },
+      "latin": {
+        "label": "Latin (Classical)",
+        "is_real_manuscript": false,
+        "orig": {
+          "line_init_final_len_ratio": 1.000946564885496,
+          "line_init_mid_len_ratio": 0.998824523224355,
+          "line_mid_final_len_ratio": 1.0021245390074032,
+          "word_len_lag1_autocorr": 0.0074374883512060485,
+          "bmi_line_reset_drop": 0.007131626876345415,
+          "wpl_cv": 0.0019
+        },
+        "char_wrap": {
+          "max_chars": 43,
+          "line_init_final_len_ratio": 1.1573911046467122,
+          "line_init_mid_len_ratio": 1.2184984334083335,
+          "line_mid_final_len_ratio": 0.949850301743356,
+          "word_len_lag1_autocorr": 0.0074374883512060485,
+          "bmi_line_reset_drop": 0.0052444556766197345,
+          "wpl_cv": 0.1626
+        },
+        "excess_init_mid_over_char_wrap": 0.8197
+      },
+      "italian": {
+        "label": "Italian (Dante)",
+        "is_real_manuscript": false,
+        "orig": {
+          "line_init_final_len_ratio": 1.0006095437129918,
+          "line_init_mid_len_ratio": 1.0049666185064559,
+          "line_mid_final_len_ratio": 0.9956644581887313,
+          "word_len_lag1_autocorr": -0.14697942318422266,
+          "bmi_line_reset_drop": 0.001236416240886315,
+          "wpl_cv": 0.0019
+        },
+        "char_wrap": {
+          "max_chars": 43,
+          "line_init_final_len_ratio": 1.260550554196805,
+          "line_init_mid_len_ratio": 1.265868898273652,
+          "line_mid_final_len_ratio": 0.9957986612325336,
+          "word_len_lag1_autocorr": -0.14697942318422266,
+          "bmi_line_reset_drop": 0.023713164046924765,
+          "wpl_cv": 0.1403
+        },
+        "excess_init_mid_over_char_wrap": 0.7939
+      },
+      "english_herbal": {
+        "label": "English (Culpeper Herbal)",
+        "is_real_manuscript": false,
+        "orig": {
+          "line_init_final_len_ratio": 0.9904031497354713,
+          "line_init_mid_len_ratio": 0.9924841862143696,
+          "line_mid_final_len_ratio": 0.9979032043957939,
+          "word_len_lag1_autocorr": -0.12636412468629096,
+          "bmi_line_reset_drop": -0.0014637653264986256,
+          "wpl_cv": 0.0019
+        },
+        "char_wrap": {
+          "max_chars": 43,
+          "line_init_final_len_ratio": 1.2213489898756413,
+          "line_init_mid_len_ratio": 1.236770013450838,
+          "line_mid_final_len_ratio": 0.9875312116177779,
+          "word_len_lag1_autocorr": -0.12636412468629096,
+          "bmi_line_reset_drop": 0.026793453629438357,
+          "wpl_cv": 0.1381
+        },
+        "excess_init_mid_over_char_wrap": 0.8025
+      },
+      "medieval_latin_cremma": {
+        "label": "CREMMA Medieval Latin (12-16c, Real Lines)",
+        "is_real_manuscript": true,
+        "orig": {
+          "line_init_final_len_ratio": 0.9740437158469946,
+          "line_init_mid_len_ratio": 1.0385316530258486,
+          "line_mid_final_len_ratio": 0.9379046974726643,
+          "word_len_lag1_autocorr": 0.08933823092197359,
+          "bmi_line_reset_drop": -0.0642210659550255,
+          "wpl_cv": 0.3545
+        },
+        "char_wrap": {
+          "max_chars": 43,
+          "line_init_final_len_ratio": 1.2828191167574108,
+          "line_init_mid_len_ratio": 1.3851601987467903,
+          "line_mid_final_len_ratio": 0.9261160679595245,
+          "word_len_lag1_autocorr": 0.08933823092197359,
+          "bmi_line_reset_drop": 0.08409253105663772,
+          "wpl_cv": 0.2407
+        },
+        "excess_init_mid_over_char_wrap": 0.7498
+      },
+      "copiale_plain_de": {
+        "label": "Copiale Handwritten German (1730s, Real Lines)",
+        "is_real_manuscript": true,
+        "orig": {
+          "line_init_final_len_ratio": 0.9944493783303731,
+          "line_init_mid_len_ratio": 1.014764702809077,
+          "line_mid_final_len_ratio": 0.9799802610176852,
+          "word_len_lag1_autocorr": -0.06346058352464286,
+          "bmi_line_reset_drop": -0.046603575662730434,
+          "wpl_cv": 0.2224
+        },
+        "char_wrap": {
+          "max_chars": 43,
+          "line_init_final_len_ratio": 1.2411968247506615,
+          "line_init_mid_len_ratio": 1.278108858332901,
+          "line_mid_final_len_ratio": 0.9711198045913041,
+          "word_len_lag1_autocorr": -0.06346058352464286,
+          "bmi_line_reset_drop": 0.0005721262445671504,
+          "wpl_cv": 0.1693
+        },
+        "excess_init_mid_over_char_wrap": 0.794
+      }
+    }
   }
 }

@@ -145,5 +145,71 @@
       "ni",
       "ye"
     ]
+  },
+  {
+    "filename": "medieval_latin_cremma.txt",
+    "language": "Medieval Abbreviated Latin (12th-16th c. parchment manuscripts)",
+    "source_title": "CREMMA Medii Aevi HTR Ground Truth (21 manuscripts, graphematic diplomatic lines, CC-BY-4.0)",
+    "source_url": "https://github.com/HTR-United/CREMMA-Medieval-LAT",
+    "token_count": 38986,
+    "line_count": 4100,
+    "unique_types": 8323,
+    "top_10_words": [
+      "ꝙ",
+      "ad",
+      "ẽ",
+      "in",
+      "nõ",
+      "ͦ",
+      "est",
+      "ͥ",
+      "ñ",
+      "et"
+    ],
+    "raw_tokens": 112782
+  },
+  {
+    "filename": "copiale_plain_de.txt",
+    "language": "18th-century Handwritten German (1730s manuscript lines)",
+    "source_title": "Copiale Cipher Deciphered German Plaintext (Knight, Megyesi & Schaefer 2011, Stockholm University)",
+    "source_url": "https://www.ling.su.se/download/18.4347052c19c47d1ff802df0/1771943955387/copiale-deciphered.txt",
+    "token_count": 13257,
+    "line_count": 1750,
+    "unique_types": 3266,
+    "top_10_words": [
+      "und",
+      "der",
+      "die",
+      "nee",
+      "in",
+      "den",
+      "zu",
+      "auf",
+      "das",
+      "mit"
+    ],
+    "raw_tokens": 13257
+  },
+  {
+    "filename": "copiale_cipher.txt",
+    "language": "18th-century Homophonic Cipher (1730s, 135 glyph symbols)",
+    "source_title": "The Copiale Cipher Transcription (105-page historical homophonic cipher, Stockholm University)",
+    "source_url": "https://www.iies.su.se/download/18.4347052c19c47d1ff802df4/1771944422949/copiale-transcription%20(1).txt",
+    "token_count": 74858,
+    "line_count": 1767,
+    "unique_types": 135,
+    "top_10_words": [
+      "lam",
+      "bar",
+      "z",
+      "uu",
+      "three",
+      "c.",
+      "hd",
+      "zzz",
+      "iot",
+      "plus"
+    ],
+    "raw_tokens": 74858
   }
 ]

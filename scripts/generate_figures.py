@@ -1,9 +1,10 @@
-"""Generate publication-grade forensic figures for voynich-bench v0.5."""
+"""Generate publication-grade forensic figures for voynich-bench v0.6."""
 import json
 from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,7 +112,7 @@ ch_ms = heldout["chained_grille_multiseed"]
 cipher_max = max(r["passed"] for r in contenders if r["cat"] == "cipher")
 
 fig.suptitle(
-    f"voynich-bench v0.5: The Voynich Manuscript Falsification Benchmark ({len(records)} Systems x {total_tests} Forensic Tests)",
+    f"voynich-bench v0.6: The Voynich Manuscript Falsification Benchmark ({len(records)} Systems x {total_tests} Forensic Tests)",
     fontsize=15.5, fontweight="bold", color="#1C1C1C", y=0.975,
 )
 fig.text(
@@ -405,3 +406,150 @@ fig2_path = OUT_DIR / "voynich_grand_showdown_heldout.png"
 plt.savefig(fig2_path, dpi=180, facecolor=fig2.get_facecolor())
 plt.close(fig2)
 print(f"Saved held-out showdown figure to {fig2_path}")
+
+# ============================================================================
+# FIGURE 3: v0.6 Methodological Frontier (2x2 Publication Panel)
+# ============================================================================
+rep_path = ROOT / "results" / "representation_robustness.json"
+res_path = ROOT / "results" / "residual_audit.json"
+cf_path = ROOT / "results" / "cipher_frontier.json"
+if rep_path.exists() and res_path.exists() and cf_path.exists():
+    rep_data = json.loads(rep_path.read_text(encoding="utf-8"))
+    res_data = json.loads(res_path.read_text(encoding="utf-8"))
+    cf_data = json.loads(cf_path.read_text(encoding="utf-8"))
+    wrap_data = heldout.get("char_wrap_fair_audit", {})
+
+    fig3 = plt.figure(figsize=(16.5, 11.4), facecolor="#F8F7F4")
+    gs3 = gridspec.GridSpec(2, 2, figure=fig3, hspace=0.40, wspace=0.28, left=0.095, right=0.975, top=0.895, bottom=0.075)
+    fig3.suptitle(
+        "voynich-bench v0.6: Methodological Frontier — Blind Residuals, Cipher Trilemma, IVTFF Robustness & Physical Wrapping",
+        fontsize=14.0, fontweight="bold", color="#1C1C1C", y=0.968,
+    )
+    fig3.text(
+        0.5, 0.935,
+        "Calibrated against Voynich internal quire non-stationarity (AUC_internal), 100% lossless round-trip decoding, and real historical manuscripts (CREMMA 12–16c Latin, Copiale 1730s)",
+        ha="center", fontsize=9.7, color="#555555",
+    )
+
+    # Panel A: Alphabet-Blind Multi-Scale Residuals (AUC vs 14/14 Grille vs AUC_internal)
+    axA = fig3.add_subplot(gs3[0, 0])
+    top_r = res_data["top_discriminative_residuals"]
+    r_labels = [
+        {
+            "char_skip2_MI": "char_skip2_MI\nI(c_i; c_{i+2})",
+            "intra_word_FL_given_M": "intra_word_FL|M\nI(first; last | mid)",
+            "len_AC_lag1": "len_AC_lag1\nWord-Len AC(1)",
+            "ed1_lag2_pct": "ed1_lag2\nQuasi-Rep Lag 2",
+            "top30_gap_CV_burst": "top30_gap_CV\nWord Burstiness",
+            "ed1_lag5_pct": "ed1_lag5\nQuasi-Rep Lag 5",
+        }.get(x["feature"], x["feature"])
+        for x in top_r
+    ]
+    y_pos = np.arange(len(top_r))
+    auc_cg = [x["auc_vs_chained_grille"] for x in top_r]
+    auc_int = [x["auc_internal_odd_even"] for x in top_r]
+    axA.barh(y_pos - 0.19, auc_cg, height=0.35, color="#8E44AD", alpha=0.9, label="AUC: Voynich vs 14/14 Grille")
+    axA.barh(y_pos + 0.19, auc_int, height=0.35, color="#95A5A6", alpha=0.85, label="AUC_internal (Voynich Odd vs Even Quires)")
+    axA.axvline(0.5, color="#555555", lw=1.0, ls=":")
+    axA.set_yticks(y_pos)
+    axA.set_yticklabels(r_labels, fontsize=8.3)
+    axA.set_ylim(len(top_r) + 0.65, -0.55)
+    axA.set_xlim(0.45, 1.12)
+    axA.set_xlabel("Direction-Agnostic ROC AUC (Block-Level, Alphabet-Blind)", fontsize=9.1)
+    axA.set_title("A. Alphabet-Blind Multi-Scale Residuals (AUC vs Sanity Baseline)", fontsize=10.6, fontweight="bold", pad=8)
+    for i, (ac, ai) in enumerate(zip(auc_cg, auc_int)):
+        axA.text(ac + 0.01, i - 0.19, f"{ac:.3f}", va="center", fontsize=8.0, fontweight="bold", color="#5B2C6F")
+        axA.text(ai + 0.01, i + 0.19, f"{ai:.3f}", va="center", fontsize=7.8, color="#566573")
+    axA.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.8)
+
+    # Panel B: Cipher Rate-Length-Ambiguity Pareto Frontier
+    axB = fig3.add_subplot(gs3[0, 1])
+    vt = cf_data["voynich_target"]
+    lang_styles = {
+        "latin": ("#1F618D", "o", "Latin (Classical)"),
+        "finnish": ("#16A085", "s", "Finnish (Kalevala)"),
+        "italian": ("#D35400", "^", "Italian (Dante)"),
+        "medieval_latin_cremma": ("#7D3C98", "D", "CREMMA Medieval Latin (12–16c)"),
+    }
+    for lk, (col, mk, lbl) in lang_styles.items():
+        if lk not in cf_data["languages"]:
+            continue
+        pts = cf_data["languages"][lk]["points"]
+        ll = [p for p in pts if p["lossless_verified"]]
+        ly = [p for p in pts if not p["lossless_verified"]]
+        axB.plot([p["word_len_mean"] for p in ll], [p["h2_cond"] for p in ll],
+                 color=col, marker=mk, lw=1.8, ms=6.2, label=f"{lbl} (100% lossless)")
+        for p in ly:
+            axB.scatter(p["word_len_mean"], p["h2_cond"], color=col, marker=mk, s=90,
+                        facecolors="white", edgecolors=col, lw=2.0, zorder=6)
+    axB.scatter(vt["word_len_mean"], vt["h2_cond"], color="#C0392B", marker="*", s=330, edgecolors="white", lw=0.9, zorder=8)
+    axB.annotate("Voynich MS 408\n(L=4.98, H2=2.15)", (vt["word_len_mean"], vt["h2_cond"]),
+                 xytext=(vt["word_len_mean"] + 0.65, vt["h2_cond"] - 0.62),
+                 fontsize=8.4, fontweight="bold", color="#C0392B",
+                 arrowprops=dict(arrowstyle="->", color="#C0392B", lw=1.0))
+    axB.text(10.8, 2.88, "Hollow markers = Lossy Abjad\n(H(P|C) = 1.1–1.8 bits/word)",
+             fontsize=7.9, color="#444444",
+             bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#CCCCCC"))
+    axB.axhspan(1.90, 2.40, color="#FDEDEC", alpha=0.35, zorder=0)
+    axB.axvspan(4.2, 5.8, color="#FDEDEC", alpha=0.35, zorder=0)
+    axB.set_xlim(3.5, 18.6)
+    axB.set_ylim(1.22, 4.05)
+    axB.set_xlabel("Mean Cipher Word Length (chars/word)", fontsize=9.1)
+    axB.set_ylabel("Conditional Char Entropy H2 (bits/char)", fontsize=9.1)
+    axB.set_title("B. Cipher Trilemma: 100% Lossless Curves vs Lossy Abjad", fontsize=10.6, fontweight="bold", pad=8)
+    axB.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.5)
+
+    # Panel C: IVTFF Multi-Representation Drift (Max Drift / v2 Tolerance)
+    axC = fig3.add_subplot(gs3[1, 0])
+    bstab = rep_data["benchmark_stability"]
+    abs_metrics = [(k, v["seg_drift_over_tol"], v["all_drift_over_tol"]) for k, v in bstab.items() if "all_drift_over_tol" in v]
+    abs_metrics.sort(key=lambda x: -x[2])
+    yC = np.arange(len(abs_metrics))
+    colsC = ["#C0392B" if x[2] >= 1.0 else ("#D68910" if x[2] >= 0.5 else "#16A085") for x in abs_metrics]
+    axC.barh(yC, [x[2] for x in abs_metrics], height=0.62, color=colsC, alpha=0.88, label="All reps (incl. Single-Glyph)")
+    axC.scatter([x[1] for x in abs_metrics], yC, color="#1C1C1C", s=34, zorder=6, label="Segmentation/reading only (',' / [a:b])")
+    axC.axvline(1.0, color="#C0392B", lw=1.3, ls="--")
+    axC.text(1.03, 3.2, "1.0x v2 Tol\n(Fragile)", color="#C0392B", fontsize=8.0, fontweight="bold")
+    axC.set_yticks(yC)
+    axC.set_yticklabels([x[0] for x in abs_metrics], fontsize=8.1)
+    axC.invert_yaxis()
+    axC.set_xlim(0, 1.78)
+    axC.set_xlabel("Max Absolute Drift / v2 Tolerance", fontsize=9.1)
+    axC.set_title("C. IVTFF Transliteration & Segmentation Fragility (5 Representations)", fontsize=10.6, fontweight="bold", pad=8)
+    for i, (_, sd, ad) in enumerate(abs_metrics):
+        axC.text(ad + 0.03, i, f"{ad:.2f}x", va="center", fontsize=7.9, fontweight="bold" if ad >= 1.0 else "normal")
+    axC.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
+
+    # Panel D: Physical Character-Width Greedy Wrapping Audit (Renewal Inspection Paradox)
+    axD = fig3.add_subplot(gs3[1, 1])
+    wsys = wrap_data.get("systems", {})
+    d_order = [
+        ("voynich_ZL3b-n", "Voynich MS\n(Real 15c)"),
+        ("medieval_latin_cremma", "CREMMA Latin\n(Real 12–16c)"),
+        ("copiale_plain_de", "Copiale German\n(Real 1730s)"),
+        ("chained_markov_grille", "Chained Grille\n(14/14 Hoax)"),
+        ("latin", "Latin\n(Classical)"),
+        ("italian", "Italian\n(Dante)"),
+        ("english_herbal", "English\n(Herbal)"),
+    ]
+    d_items = [(k, lbl, wsys[k]) for k, lbl in d_order if k in wsys]
+    xD = np.arange(len(d_items))
+    orig_if = [it[2]["orig"]["line_init_final_len_ratio"] for it in d_items]
+    wrap_if = [it[2]["char_wrap"]["line_init_final_len_ratio"] for it in d_items]
+    axD.bar(xD - 0.18, orig_if, width=0.35, color="#2E86C1", alpha=0.9, label="Original / Fixed-WPL Lines")
+    axD.bar(xD + 0.18, wrap_if, width=0.35, color="#E67E22", alpha=0.9, label="Greedy Char-Wrap (43 ch/line)")
+    axD.axhline(1.0, color="#555555", lw=1.0, ls="--")
+    axD.set_xticks(xD)
+    axD.set_xticklabels([it[1] for it in d_items], fontsize=7.9)
+    axD.set_ylim(0.88, 1.39)
+    axD.set_ylabel("Line-Initial / Line-Final Mean Word Length", fontsize=9.1)
+    axD.set_title("D. Physical Line-Width Audit: Renewal Paradox vs Hyphenated MSS", fontsize=10.6, fontweight="bold", pad=8)
+    for i, (ov, wv) in enumerate(zip(orig_if, wrap_if)):
+        axD.text(i - 0.18, ov + 0.008, f"{ov:.2f}", ha="center", fontsize=7.4, color="#1B4F72", fontweight="bold")
+        axD.text(i + 0.18, wv + 0.008, f"{wv:.2f}", ha="center", fontsize=7.4, color="#A04000", fontweight="bold")
+    axD.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.8)
+
+    fig3_path = OUT_DIR / "voynich_v06_frontier.png"
+    fig3.savefig(fig3_path, dpi=180, facecolor=fig3.get_facecolor())
+    plt.close(fig3)
+    print(f"Saved v0.6 frontier figure to {fig3_path}")

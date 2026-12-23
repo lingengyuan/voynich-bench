@@ -1,10 +1,10 @@
 # References and Methodology Mapping
 
-This document provides verified bibliographic citations, core empirical findings, and accurate mappings between foundational Voynich studies and what `voynich-bench` v0.5 implements.
+This document provides verified bibliographic citations, core empirical findings, and accurate mappings between foundational Voynich studies and what `voynich-bench` v0.6 implements.
 
 ## Benchmark traceability matrix
 
-| Reference | Primary domain | Core verified finding | Implemented in `voynich-bench` v0.5 | Planned / out of scope in v0.5 |
+| Reference | Primary domain | Core verified finding | Implemented in `voynich-bench` v0.6 | Planned / out of scope in v0.6 |
 | :--- | :--- | :--- | :--- | :--- |
 | Currier (1976) | Dialect stratification and positional anomalies | Two statistically distinct "languages" (Currier A/B), strong line-boundary constraints, line-length anomalies, and consecutive word repeats | `line_start_enrichment`, `line_end_enrichment`, `pos_rigidity`, `adj_exact_rep_pct`, `excess_boundary_mi` (global 100k + within-line 10k permutations); `stratification.py` (Currier A/B JSD, Jaccard, 97.3% SVD); blind held-out bias-corrected `excess_within/cross_line_bmi`, `line_init_final/mid_len_ratio`, and `@P0`/`*P0` vs `+P0` confounder audit (`voynich-bench audit`) | Multi-folio scribal hand transition models |
 | Bennett (1976) | Information theory ($h_2$) | Second-order conditional character entropy ($h_2$) of Voynichese is far lower than European natural languages | `h1_char`, `h2_cond`, `h3_cond` + EVA single-glyph collapse sensitivity (`calibration.py`) | Non-EVA historical transliterations (e.g., Currier, Frogguy) |
@@ -14,7 +14,9 @@ This document provides verified bibliographic citations, core empirical findings
 | Timm & Schinner (2020) | Self-citation hoax | Tool-free copy-and-modify generation reproduces Zipf's laws, binomial-like word lengths, and local self-similarity | `self_citation_hoax` contender; `adj_quasi_rep_pct`, `zipf_len_freq_corr`, `word_len_skew` | Multi-lag edit-distance decay curve |
 | Davis (2020) | Digital paleography | Identified five scribal hands (Scribes 1–5) across 18 quires aligning with Currier A/B distributions | `stratification.py` (Scribes 1–5) + `calibration.py` (18-quire jackknife + 10,000-replicate unbiased folio & quire half-sampling) | Quire-by-quire longitudinal drift curves |
 | Bowern & Lindemann (2021) | Cross-linguistic typology | Voynichese $h_2$ falls below ~250 natural languages across writing systems and persists across transliterations | 6 matched natural-language controls + EVA-to-single-glyph sensitivity (`voynich-bench calibrate`) | Broad 250-language calibration |
-| Greshko (2025/2026) | Verbose homophonic substitution cipher | Hand-executable card-driven Naibbe cipher encrypts Latin and Italian into Voynich-like $h_2$ and word grammar | Official 6-table, 78-card Naibbe cipher on Latin and Italian + 6-variant × 500-seed stress test (`naibbe_stress_test.json`) | Space-removal respacing sweep and decryption benchmarks |
+| Greshko (2025/2026) | Verbose homophonic substitution cipher | Hand-executable card-driven Naibbe cipher encrypts Latin and Italian into Voynich-like $h_2$ and word grammar | Official 6-table, 78-card Naibbe cipher on Latin and Italian + 6-variant × 500-seed stress test (`naibbe_stress_test.json`) + 100% lossless vs lossy Abjad cipher trilemma (`cipher_frontier.json`) | Space-removal respacing sweep |
+| Knight, Megyesi & Schaefer (2011) | Historical homophonic cipher decipherment | 105-page 1730s Copiale Cipher (74,858 glyphs, 135 symbols) encoding German prose | Real historical cipher & handwritten German manuscript controls (`data/corpora/copiale_cipher.txt`, `copiale_plain_de.txt`) in `residual_audit.json` & `heldout_audit.json` | Automated symbol-clustering decipherment |
+| Pinche et al. / CREMMA Medii Aevi (2022) | Medieval Latin diplomatic paleography | Open CC-BY graphematic HTR ground truth of 12th–16th c. abbreviated Latin parchment manuscripts | 21-manuscript medieval abbreviated Latin control (`data/corpora/medieval_latin_cremma.txt`, 4,100 physical lines) in `residual_audit.json`, `cipher_frontier.json`, and physical line-width audit | Expansion of individual Tironian abbreviation glyphs |
 
 ---
 

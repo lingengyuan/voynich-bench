@@ -8,11 +8,11 @@ Interactive leaderboard: https://lingengyuan.github.io/voynich-bench/
 
 ## Why `voynich-bench`
 
-Published Voynich hypotheses routinely cherry-pick two or three favorable statistics while omitting constraints that falsify them. `voynich-bench` v0.5 pushes that falsification loop to publication-grade Monte Carlo resolution on the Zandbergen-Landini IVTFF EVA transliteration (`data/corpora/voynich_ZL3b-n.txt`, 38,982 tokens across 227 folios after splitting IVTFF drawing gaps `<->` and `<~>`):
+Published Voynich hypotheses routinely cherry-pick two or three favorable statistics while omitting constraints that falsify them. `voynich-bench` v0.6 pushes that falsification loop to publication-grade rigor on the Zandbergen-Landini IVTFF EVA transliteration (`data/corpora/voynich_ZL3b-n.txt`, 38,982 tokens across 227 folios after splitting IVTFF drawing gaps `<->` and `<~>`):
 
-1. **Standardized 14-constraint suite (v0.5 large-scale audit)**: empirically audited via 18-quire leave-one-out jackknife, **10,000-replicate unbiased without-replacement half-sampling** (folio $m=113$ & quire $m=9$, fixing v0.4 with-replacement duplication bias), **100,000 global + 10,000 hierarchical stratified permutations** (within-Currier, within-folio, within-line, and within-section 227-folio MI), and EVA compound-glyph collapse.
-2. **The Grand Showdown (19 systems)**: pits a 15th-century hand-executable **Chained Markov-Slot Grille** (Hoax Champion, audited over **2,000 seeds**) against a real-language **Syntactic Morphological Shorthand Cipher** (Cipher Champion), Greshko's official 6-table **Naibbe Cipher** (plus a **6-variant × 500-seed** deck-shift stress test), Rugg's Cardan grilles, Timm's self-citation model, a **12-restart CRN evolutionary optimizer** (evaluated across **1,000 unseen seeds** + **5×200-seed ablations**), and 6 natural-language controls.
-3. **Bias-Corrected Blind Held-Out Forensic Audit**: tests even a perfect **14/14** generator against 5 unseen physical and scribal signatures using finite-sample bias-corrected **Excess MI** (`n_shuffles = 1,000`), **4×500-seed** generator intervals, and Voynich confounder stratification (`@P0`/`*P0` vs `+P0`, Currier A/B, Scribes 1–5, and single-glyph EVA collapse).
+1. **Standardized 14-constraint suite + Multi-Representation Audit**: empirically audited via 18-quire jackknife, **10,000-replicate unbiased without-replacement half-sampling**, **100,000 global + 10,000 hierarchical permutations**, and a **5-representation IVTFF robustness matrix** (flagging `word_len_skew` as `1.51×` tolerance-fragile to the 2,748 uncertain comma spaces).
+2. **The Grand Showdown (19 systems) + Real Historical Manuscript Controls**: pits a 15th-century **Chained Markov-Slot Grille** (`2,000 seeds`) against real-language ciphers, Greshko's 6-table **Naibbe Cipher** (`6 × 500 seeds`), a **12-restart CRN evolutionary optimizer** (`1,000 unseen seeds`), 6 modern/classical languages, **AND 3 real historical manuscript controls** — **CREMMA Medii Aevi** (21 real 12th–16th c. abbreviated Latin parchment manuscripts, 4,100 physical lines) and the **1730s Copiale Cipher** (both its 105-page 135-symbol homophonic ciphertext and its handwritten German plaintext).
+3. **Alphabet-Blind Multi-Scale Residuals, Physical Line-Width Audit & Cipher Trilemma**: replaces fragile single-metric checks with frequency-rank blind residuals calibrated against Voynich's odd-vs-even quire baseline (`AUC_internal`), exposes the renewal inspection paradox behind naive `Line Init/Fin` wrapping, and proves the formal **Rate–Length–Ambiguity cipher trilemma** via 100%-verified lossless round-trip decoding.
 
 ## Key findings (v0.5, 19 systems x 14 constraints + bias-corrected blind held-out audit)
 
@@ -32,6 +32,25 @@ Published Voynich hypotheses routinely cherry-pick two or three favorable statis
    - Hierarchical nulls (`N = 10,000`): **`94.3%`** of boundary MI survives strictly **within-line** shuffling (`excess = 0.1485`, `z = 178.1, p = 1.0e-4`); across all 227 true folios, **`65.6%`** of folio MI survives within-Currier shuffling and **`53.3%`** (`0.1707 bits`, `z = 61.5, p = 1.0e-4`) survives strictly **within-section** shuffling.
    - Unbiased without-replacement half-sampling ($m=n/2$, `10,000` replicates) achieves **`0/13`** full-manuscript metrics outside their 95% CI (fixing v0.4 with-replacement duplication bias where `zipf_len_freq_corr = -0.2658` fell outside `[-0.3409, -0.2763]`).
    - Unsupervised TF-IDF + SVD separates Currier A/B folios at `97.3%` (`181/186`, JSD `0.468` bits, Jaccard `15.6%`).
+
+## v0.6 Methodological Frontier (`voynich-bench frontier`)
+
+![v0.6 Methodological Frontier](docs/figures/voynich_v06_frontier.png)
+
+1. **Physical Line-Width Fair Audit (Renewal Inspection Paradox)**:
+   - Re-wrapping controls at a fixed 43-char physical right margin automatically induces `Init/Fin = 1.09–1.26×` (`Chained Grille: 1.094×`, `Latin: 1.157×`, `Italian: 1.261×`) because long words that overflow the margin wrap to the start of the next line. Thus **`Line Init/Fin` alone cannot separate MS 408 from physical-margin prose**.
+   - By contrast, real handwritten European manuscripts (**CREMMA 12–16c Latin**: `Init/Fin = 0.974×, ResetDrop = -0.0625`; **Copiale 1730s German**: `Init/Fin = 0.994×, ResetDrop = -0.0451`) hyphenate/split words across margins, whereas MS 408 never splits words (`ResetDrop = +0.1666 bits`), confirming lines act as hard generative units. Crucially, **`LenAC1` is strictly invariant to line wrapping**.
+2. **Alphabet-Blind Multi-Scale Residuals (Calibrated vs. `AUC_internal`)**:
+   - Even if a minimal 2-rule red-team patch is added to the 14/14 Chained Grille to defeat legacy `LenAC1` (`+0.281`) and `Line Init/Fin` (`1.157×`), four alphabet-invariant residuals (all surviving EVA single-glyph collapse) still separate MS 408 at **`AUC = 0.965–1.000`** far above Voynich's odd-vs-even quire non-stationarity (`AUC_internal = 0.57–0.64`):
+     - **`char_skip2_MI`** ($I(c_i; c_{i+2})$): Voynich **`0.924`** (single-glyph `0.877`) vs. 14/14 Grille `0.346` (patched `0.298`), CREMMA `0.645`, Copiale German `0.547`, Latin `0.339` (**`AUC = 1.000`**, `AUC_internal = 0.583`).
+     - **`intra_word_FL_given_M`** ($I(\text{first}; \text{last} \mid \text{mid})$): Voynich **`0.082`** (Markovian core screening) vs. 14/14 Grille `0.281` (patched `0.248`), CREMMA `0.694`, Copiale German `0.712` (**`AUC = 1.000`**, `AUC_internal = 0.639`).
+     - **Multi-lag quasi-repeat plateau (`ed1_lag2 / 5 / 10`)**: Voynich **`3.29% → 2.97% → 2.73%`** (single-glyph `4.46% → 3.62%`) vs. 14/14 Grille `1.36% → 1.20% → 1.25%` (**`AUC = 0.924–0.976`**); notably, CREMMA abbreviated medieval Latin reaches `3.01%` at lag 5 due to short abbreviations (`L = 4.07`), yet fails `H2` (`3.83`), `FL|M` (`0.694`), and `ResetDrop` (`-0.063`).
+     - **Word burstiness (`top30_gap_CV_burst`)**: Voynich **`1.137`** (super-Poissonian) vs. 14/14 Grille `0.932` & Naibbe `0.919` (sub-Poissonian, **`AUC = 0.965`**, `AUC_internal = 0.569`).
+3. **Formal Rate–Length–Ambiguity Cipher Trilemma (100% Lossless Round-Trip Verified)**:
+   - Strict `decode(encode(w)) == w` ciphers prove European languages **can** reach Voynich $H_2$ (`2.03–2.12 bits`) and slot rigidity (`0.58–0.61`) losslessly, **only at `~2.0×` word-length expansion** (`L = 10.6–11.8 chars`).
+   - Matching both short word length (`L = 4.6–6.5 chars`) and low $H_2$ (`1.77–2.34 bits`) requires **lossy compression** (vowel-omitted Abjad + rigid CV yields empirical ambiguity $H(\text{Plain}\mid\text{Cipher}) = 1.10\text{–}1.78$ bits/word). Meanwhile, the real 1730s **Copiale Homophonic Cipher** (74,858 raw glyphs, 135 symbols) shows `H1 = 6.051, H2 = 4.841, H3 = 3.339` — expanding rather than compressing character entropy.
+4. **IVTFF Transliteration & Segmentation Fragility (`results/representation_robustness.json`)**:
+   - Merging the 2,748 uncertain comma spaces (8.4% of spaces) shifts `word_len_skew` from `+0.0282` to `+0.4062` (**`1.51×` v2 tolerance — fragile**) and collapses `line_mid_final_len_ratio` to `1.0075×` (`0.9940×` under single-glyph collapse). All other core invariants (`LenAC1`, `bmi_line_reset_drop`, `char_skip2_MI`, `ed1_lag2..10`, `h2_cond`, `excess_page_mi`) remain rock-solid across all 5 representations.
 
 ## Blind held-out forensic audit (`voynich-bench audit`)
 
@@ -85,7 +104,11 @@ pip install -e .
 # Run the full 14-constraint v2 benchmark across all 19 systems
 voynich-bench run --corpora-dir data/corpora --output results/benchmark_results.json
 
-# Run the full v0.5.0 large-scale audit locally with deterministic multi-core checkpoints
+# Run the v0.6.0 methodological frontier audits (representations, blind residuals, historical controls, cipher Pareto)
+voynich-bench frontier --corpora-dir data/corpora --output-dir results --workers 8
+python3 scripts/run_v06_audit.py --workers 8
+
+# Run the full v0.5.0 large-scale Monte Carlo audit locally with deterministic multi-core checkpoints
 python3 scripts/run_v05_audit.py --workers 8 --resume
 
 # Run the blind held-out forensic audit with multi-seed checks and 1,000 word-bigram shuffles
@@ -107,7 +130,7 @@ python3 -m voynich_bench.optimizer --workers 8 --restarts 12 --generations 25 --
 python3 scripts/generate_figures.py
 python3 scripts/build_leaderboard_html.py
 
-# Run all 23 unit tests (incl. 1e-12 vectorization equivalence, null calibration, and parallel determinism)
+# Run all 27 unit tests (incl. lossless round-trip decoding, IVTFF fragility, physical char-wrap, historical controls, and parallel determinism)
 python3 -m unittest discover -s tests -v
 ```
 

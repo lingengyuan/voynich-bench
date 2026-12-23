@@ -34,7 +34,10 @@ from voynich_bench.metrics import (
     compute_all_metrics,
     score_against_voynich,
 )
+from voynich_bench.cipher_frontier import run_cipher_frontier
 from voynich_bench.parser import parse_plain_text, parse_voynich_ivtff
+from voynich_bench.representation import run_representation_robustness
+from voynich_bench.residuals import run_residual_audit
 from voynich_bench.stratification import compute_stratification
 
 
@@ -449,6 +452,22 @@ def cmd_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_frontier(args: argparse.Namespace) -> int:
+    corpora_dir = Path(args.corpora_dir)
+    out_dir = Path(args.output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rep = run_representation_robustness(
+        corpora_dir / "voynich_ZL3b-n.txt", seed=args.seed, n_shuffles=args.shuffles, workers=args.workers
+    )
+    (out_dir / "representation_robustness.json").write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+    res = run_residual_audit(corpora_dir, seed=args.seed)
+    (out_dir / "residual_audit.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    cf = run_cipher_frontier(corpora_dir, seed=args.seed)
+    (out_dir / "cipher_frontier.json").write_text(json.dumps(cf, indent=2) + "\n", encoding="utf-8")
+    print(f"Saved v0.6 frontier audits to {out_dir}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="voynich-bench",
@@ -508,6 +527,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--workers", type=int, default=1, help="Parallel worker processes.")
     p_aud.add_argument("--seed", type=int, default=42)
     p_aud.set_defaults(func=cmd_audit)
+
+    p_fr = sub.add_parser("frontier", help="Run v0.6 representation robustness, alphabet-blind residuals, and cipher Pareto frontier.")
+    p_fr.add_argument("--corpora-dir", default="data/corpora", help="Directory containing corpus .txt files.")
+    p_fr.add_argument("--output-dir", default="results", help="Output directory for JSON audits.")
+    p_fr.add_argument("--shuffles", type=int, default=50, help="Null shuffles per representation.")
+    p_fr.add_argument("--workers", type=int, default=1, help="Parallel worker processes.")
+    p_fr.add_argument("--seed", type=int, default=42)
+    p_fr.set_defaults(func=cmd_frontier)
 
     return parser
 

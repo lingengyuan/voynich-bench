@@ -13,6 +13,9 @@ naibbe_stress = json.loads((ROOT / "results" / "naibbe_stress_test.json").read_t
 calib = json.loads((ROOT / "results" / "calibration_bootstrap.json").read_text(encoding="utf-8"))
 sens = json.loads((ROOT / "results" / "transcription_sensitivity.json").read_text(encoding="utf-8"))
 heldout = json.loads((ROOT / "results" / "heldout_audit.json").read_text(encoding="utf-8"))
+rep_rob = json.loads((ROOT / "results" / "representation_robustness.json").read_text(encoding="utf-8"))
+res_aud = json.loads((ROOT / "results" / "residual_audit.json").read_text(encoding="utf-8"))
+cf_aud = json.loads((ROOT / "results" / "cipher_frontier.json").read_text(encoding="utf-8"))
 
 voy_entry = bench["results"]["voynich_ZL3b-n"]
 ref_m = voy_entry["metrics"]
@@ -188,6 +191,9 @@ payload = {
     "calibration": calib,
     "sensitivity": sens,
     "heldout": heldout_slim,
+    "representation": rep_rob,
+    "residuals": res_aud,
+    "cipher_frontier": cf_aud,
 }
 
 html = f"""<!DOCTYPE html>
@@ -329,9 +335,9 @@ html = f"""<!DOCTYPE html>
       <div class="k-sub">Single-glyph +{heldout.get('voynich_confounders', {}).get('slices', {}).get('full_eva_collapsed', {}).get('word_len_lag1_autocorr', voy_ho['word_len_lag1_autocorr']):.4f} vs 14/14 Hoax +{hoax_ho['word_len_lag1_autocorr']:.4f}</div>
     </div>
     <div class="kpi">
-      <div class="k-label">Held-Out Unmasking (#2 Line Init)</div>
-      <div class="k-val" style="color: var(--blue);">{voy_ho['line_init_final_len_ratio']:.3f}×</div>
-      <div class="k-sub">Line-initial lengthening (Init/Mid {voy_ho.get('line_init_mid_len_ratio', 1.097):.3f}×; single-glyph Mid/Fin 0.999×) vs Hoax {hoax_ho['line_init_final_len_ratio']:.3f}×</div>
+      <div class="k-label">Deep Residual (#1 char_skip2_MI)</div>
+      <div class="k-val" style="color: var(--blue);">{res_aud['systems']['voynich_real']['residuals']['char_skip2_MI']['mean']:.3f} b</div>
+      <div class="k-sub">AUC=1.000 vs 14/14 Hoax ({res_aud['systems']['chained_markov_grille']['residuals']['char_skip2_MI']['mean']:.3f}) &amp; CREMMA ({res_aud['systems']['medieval_latin_cremma']['residuals']['char_skip2_MI']['mean']:.3f}); AUC_int={res_aud['internal_calibration_auc']['char_skip2_MI']:.3f}</div>
     </div>
   </div>
 
@@ -357,6 +363,52 @@ html = f"""<!DOCTYPE html>
       </thead>
       <tbody id="heldout-body"></tbody>
     </table>
+  </div>
+
+  <div class="panel">
+    <h2>v0.6 Methodological Frontier: Blind Residuals, Cipher Trilemma, IVTFF Robustness &amp; Historical Controls</h2>
+    <p style="color:var(--muted); font-size:13.5px; margin-top:0;">
+      <strong>Four v0.6.0 scientific corrections &amp; discoveries:</strong>
+      (1) <strong>Physical line-width fair audit</strong> shows greedy wrapping at 43 chars/line induces <code>Init/Fin = 1.09–1.26×</code> on every language &amp; hoax via the renewal inspection paradox (whereas real hyphenated historical MSS — <em>CREMMA 12–16c Latin</em> <code>0.974×</code> and <em>Copiale 1730s German</em> <code>0.994×</code> — split words across margins with negative <code>ResetDrop</code>);
+      (2) <strong>Alphabet-blind multi-scale residuals</strong> (calibrated against Voynich odd-vs-even quire <code>AUC_internal</code>) expose the 14/14 hoax at <code>AUC = 0.965–1.000</code> on <code>char_skip2_MI</code>, <code>intra_word_FL|M</code>, <code>ed1_lag2..10</code>, and <code>top30_gap_CV_burst</code> — even after a minimal 2-rule red-team patch breaks legacy <code>LenAC1</code> &amp; <code>Line Init</code>;
+      (3) <strong>100% lossless round-trip ciphers</strong> prove the true cipher wall is a 3-way trilemma (<code>H2 ≈ 2.15</code>, <code>L ≈ 5.0</code>, <code>H(P|C) = 0</code> cannot hold simultaneously for European prose);
+      (4) <strong>IVTFF representation audit</strong> flags <code>word_len_skew</code> (<code>1.51× tol</code>) as fragile to the 2,748 uncertain comma spaces.
+    </p>
+    <img class="fig-img" src="figures/voynich_v06_frontier.png" alt="v0.6 Methodological Frontier" style="margin-bottom:18px;" />
+    <div class="grid-2">
+      <div>
+        <h3 style="margin:0 0 8px 0; font-size:14.5px;">Alphabet-Blind Residuals &amp; Historical MS Controls</h3>
+        <table class="compact">
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>skip2 MI</th>
+              <th>FL|M MI</th>
+              <th>ed1 Lag5</th>
+              <th>Burst CV</th>
+              <th>LenAC1</th>
+            </tr>
+          </thead>
+          <tbody id="residual-body"></tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px 0; font-size:14.5px;">Rate–Length–Ambiguity Cipher Trilemma</h3>
+        <table class="compact">
+          <thead>
+            <tr>
+              <th>Cipher Point</th>
+              <th>H(P|C)</th>
+              <th>Mean L</th>
+              <th>H2</th>
+              <th>Rigid</th>
+              <th>QRep %</th>
+            </tr>
+          </thead>
+          <tbody id="frontier-body"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <div class="panel">
@@ -682,7 +734,67 @@ function renderStratification() {{
 }}
 
 renderTable();
+function renderV06Frontier() {{
+  const rBody = document.getElementById("residual-body");
+  const rKeys = ["voynich_real", "chained_markov_grille", "medieval_latin_cremma", "copiale_plain_de", "morph_shorthand_finnish", "naibbe_cipher_italian", "latin_classical"];
+  rBody.innerHTML = rKeys.filter(k => DATA.residuals.systems[k]).map(k => {{
+    const s = DATA.residuals.systems[k];
+    const r = s.residuals;
+    const isRef = k === "voynich_real";
+    return `
+      <tr class="${{isRef ? 'ref-row' : ''}}">
+        <td><strong>${{isRef ? '★ ' : ''}}${{s.label}}</strong></td>
+        <td>${{r.char_skip2_MI.mean.toFixed(3)}}</td>
+        <td>${{r.intra_word_FL_given_M.mean.toFixed(3)}}</td>
+        <td>${{r.ed1_lag5_pct.mean.toFixed(2)}}%</td>
+        <td>${{r.top30_gap_CV_burst.mean.toFixed(3)}}</td>
+        <td>${{(r.len_AC_lag1.mean >= 0 ? "+" : "") + r.len_AC_lag1.mean.toFixed(4)}}</td>
+      </tr>
+    `;
+  }}).join("");
+
+  const fBody = document.getElementById("frontier-body");
+  const vt = DATA.cipher_frontier.voynich_target;
+  let rows = `
+    <tr class="ref-row">
+      <td><strong>★ Voynich MS 408 Target</strong></td>
+      <td>—</td>
+      <td>${{vt.word_len_mean.toFixed(2)}}</td>
+      <td>${{vt.h2_cond.toFixed(3)}}</td>
+      <td>${{vt.pos_rigidity.toFixed(2)}}</td>
+      <td>${{vt.adj_quasi_rep_pct.toFixed(2)}}%</td>
+    </tr>
+  `;
+  const picks = [
+    ["latin", "lossless_2.0x_cv", "Latin 2.0x Rigid CV (Lossless)"],
+    ["finnish", "lossless_2.0x_cv", "Finnish 2.0x Rigid CV (Lossless)"],
+    ["latin", "lossy_abjad_cv", "Latin Lossy Abjad + CV"],
+    ["finnish", "lossy_abjad_cv", "Finnish Lossy Abjad + CV"],
+    ["medieval_latin_cremma", "lossless_1.0x_mono", "CREMMA 12–16c Latin (1.0x)"],
+    ["medieval_latin_cremma", "lossy_abjad_cv", "CREMMA Abjad + CV"],
+  ];
+  for (const [lk, pk, lbl] of picks) {{
+    const lang = DATA.cipher_frontier.languages[lk];
+    if (!lang) continue;
+    const pt = lang.points.find(x => x.key === pk);
+    if (!pt) continue;
+    const amb = pt.lossless_verified ? "0.00 (100%)" : `${{pt.ambiguity_bits_per_word.toFixed(2)}} b/w`;
+    rows += `
+      <tr>
+        <td>${{lbl}}</td>
+        <td>${{amb}}</td>
+        <td>${{pt.word_len_mean.toFixed(2)}} (${{pt.expansion_ratio.toFixed(1)}}×)</td>
+        <td>${{pt.h2_cond.toFixed(3)}}</td>
+        <td>${{pt.pos_rigidity.toFixed(2)}}</td>
+        <td>${{pt.adj_quasi_rep_pct.toFixed(2)}}%</td>
+      </tr>
+    `;
+  }}
+  fBody.innerHTML = rows;
+}}
+
 renderHeldout();
+renderV06Frontier();
 renderNaibbeStress();
 renderCalibration();
 renderStratification();

@@ -399,7 +399,7 @@ class TestRealCorporaAndCLI(unittest.TestCase):
         self.assertLess(h_hoax["line_init_final_len_ratio"], 1.02)
 
     def test_cli_eval_json(self) -> None:
-        self.assertEqual(__version__, "0.5.0")
+        self.assertEqual(__version__, "0.6.0")
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "tiny.txt"
             p.write_text(" ".join(["daiin", "chol", "shol", "qokain", "chedy"] * 60), encoding="utf-8")
@@ -529,6 +529,77 @@ class TestV05StatisticalGatesAndDeterminism(unittest.TestCase):
         e1["config"]["workers"] = e2["config"]["workers"] = 0
         e1["config"]["elapsed_seconds"] = e2["config"]["elapsed_seconds"] = 0.0
         self.assertEqual(e1, e2)
+
+
+class TestV06FrontierAudits(unittest.TestCase):
+    def test_representation_robustness_flags_skew_and_preserves_invariants(self) -> None:
+        from voynich_bench.representation import run_representation_robustness
+
+        voy_path = REPO_ROOT / "data" / "corpora" / "voynich_ZL3b-n.txt"
+        if not voy_path.exists():
+            self.skipTest("Bundled Voynich corpus not found.")
+        rep = run_representation_robustness(voy_path, seed=42, n_shuffles=10, workers=1)
+        self.assertGreater(rep["ivtff_inventory"]["uncertain_spaces_comma"], 2000)
+        self.assertIn("word_len_skew", rep["fragile_metrics"])
+        self.assertIn("line_mid_final_len_ratio", rep["fragile_metrics"])
+        # Core deep residuals survive single-glyph collapse
+        eva_s2 = rep["representations"]["default_eva"]["residuals"]["char_skip2_MI"]
+        sg_s2 = rep["representations"]["eva_single_glyph"]["residuals"]["char_skip2_MI"]
+        self.assertGreater(eva_s2, 0.80)
+        self.assertGreater(sg_s2, 0.80)
+
+    def test_cipher_frontier_lossless_roundtrip_and_abjad_ambiguity(self) -> None:
+        from voynich_bench.cipher_frontier import evaluate_language_frontier
+
+        lat_path = REPO_ROOT / "data" / "corpora" / "latin.txt"
+        if not lat_path.exists():
+            self.skipTest("Latin corpus not found.")
+        words = lat_path.read_text(encoding="utf-8").split()[:6000]
+        res = evaluate_language_frontier(words, "LatinTest", seed=42)
+        by_key = {p["key"]: p for p in res["points"]}
+        # Every lossless point passes 100% roundtrip decode with zero ambiguity
+        for k in ("lossless_1.0x_mono", "lossless_1.5x_pf", "lossless_2.0x_cv", "lossless_3.0x_cvc"):
+            self.assertTrue(by_key[k]["lossless_verified"])
+            self.assertEqual(by_key[k]["ambiguity_bits_per_word"], 0.0)
+        # 2.0x lossless CV reaches Voynich-level H2 (~2.1) at ~2x length expansion
+        self.assertLess(by_key["lossless_2.0x_cv"]["h2_cond"], 2.30)
+        self.assertGreater(by_key["lossless_2.0x_cv"]["expansion_ratio"], 1.8)
+        # Lossy Abjad achieves short length & low H2 at positive ambiguity entropy
+        self.assertGreater(by_key["lossy_abjad_cv"]["ambiguity_bits_per_word"], 0.5)
+        self.assertLess(by_key["lossy_abjad_cv"]["h2_cond"], 2.15)
+
+    def test_greedy_char_wrap_reproduces_inspection_paradox_while_lenac1_invariant(self) -> None:
+        from voynich_bench.heldout import compute_char_wrap_fair_audit
+
+        lat_path = REPO_ROOT / "data" / "corpora" / "latin.txt"
+        if not lat_path.exists():
+            self.skipTest("Latin corpus not found.")
+        words = [w.lower() for w in lat_path.read_text(encoding="utf-8").split() if w.isalpha()][:8000]
+        fixed_lines = [words[i : i + 7] for i in range(0, len(words), 7)]
+        audit = compute_char_wrap_fair_audit({"lat": ("Latin", words, fixed_lines, False)}, max_chars=43, seed=42)
+        row = audit["systems"]["lat"]
+        self.assertGreater(row["char_wrap"]["line_init_final_len_ratio"], 1.10)
+        self.assertAlmostEqual(
+            row["orig"]["word_len_lag1_autocorr"],
+            row["char_wrap"]["word_len_lag1_autocorr"],
+            places=6,
+        )
+
+    def test_historical_controls_and_alphabet_blind_residuals(self) -> None:
+        from voynich_bench.residuals import run_residual_audit
+
+        corpora_dir = REPO_ROOT / "data" / "corpora"
+        if not (corpora_dir / "medieval_latin_cremma.txt").exists():
+            self.skipTest("Historical controls not found.")
+        res = run_residual_audit(corpora_dir, seed=42, n_words=12000)
+        self.assertIn("medieval_latin_cremma", res["systems"])
+        self.assertIn("copiale_plain_de", res["systems"])
+        self.assertIsNotNone(res["copiale_cipher_glyph_control"])
+        # char_skip2_MI and intra_word_FL_given_M separate Voynich from Chained Grille cleanly above AUC_internal
+        cg_res = res["systems"]["chained_markov_grille"]["residuals"]
+        self.assertGreater(cg_res["char_skip2_MI"]["auc_vs_voynich"], 0.95)
+        self.assertGreater(cg_res["intra_word_FL_given_M"]["auc_vs_voynich"], 0.95)
+        self.assertLess(res["internal_calibration_auc"]["char_skip2_MI"], 0.75)
 
 
 if __name__ == "__main__":

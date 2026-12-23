@@ -17,12 +17,17 @@ from voynich_bench.generators import (
     gen_vigenere_cipher,
     gen_word_nomenclature,
 )
+from voynich_bench.cipher_frontier import evaluate_language_frontier, run_cipher_frontier
 from voynich_bench.heldout import (
+    compute_char_wrap_fair_audit,
     compute_heldout_audit,
     compute_voynich_heldout_confounders,
     evaluate_chained_grille_multiseed,
     evaluate_generator_heldout_multiseed,
+    greedy_char_wrap,
 )
+from voynich_bench.representation import inspect_ivtff_inventory, run_representation_robustness
+from voynich_bench.residuals import extract_multiscale_residuals, run_residual_audit
 from voynich_bench.metrics import (
     CORE_TOLERANCES,
     V2_TOLERANCES,
@@ -37,7 +42,7 @@ from voynich_bench.parser import (
 )
 from voynich_bench.stratification import compute_stratification
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 __all__ = [
     "__version__",
@@ -50,10 +55,18 @@ __all__ = [
     "compute_stratification",
     "compute_voynich_calibration",
     "compute_transcription_sensitivity",
+    "compute_char_wrap_fair_audit",
     "compute_heldout_audit",
     "compute_voynich_heldout_confounders",
     "evaluate_chained_grille_multiseed",
     "evaluate_generator_heldout_multiseed",
+    "evaluate_language_frontier",
+    "extract_multiscale_residuals",
+    "greedy_char_wrap",
+    "inspect_ivtff_inventory",
+    "run_cipher_frontier",
+    "run_representation_robustness",
+    "run_residual_audit",
     "CORE_TOLERANCES",
     "V2_TOLERANCES",
     "gen_monoalphabetic_cipher",
