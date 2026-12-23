@@ -36,6 +36,7 @@ from voynich_bench.metrics import (
 )
 from voynich_bench.cipher_frontier import run_cipher_frontier
 from voynich_bench.parser import parse_plain_text, parse_voynich_ivtff
+from voynich_bench.natural_experiments import run_all_v07_natural_experiments
 from voynich_bench.representation import run_representation_robustness
 from voynich_bench.residuals import run_residual_audit
 from voynich_bench.stratification import compute_stratification
@@ -468,6 +469,18 @@ def cmd_frontier(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_natural(args: argparse.Namespace) -> int:
+    corpora_dir = Path(args.corpora_dir)
+    out_path = Path(args.output)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = run_all_v07_natural_experiments(
+        corpora_dir, seed=args.seed, n_shuffles=args.shuffles, n_boot=args.boot
+    )
+    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(f"Saved v0.7 natural experiments audit to {out_path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="voynich-bench",
@@ -535,6 +548,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_fr.add_argument("--workers", type=int, default=1, help="Parallel worker processes.")
     p_fr.add_argument("--seed", type=int, default=42)
     p_fr.set_defaults(func=cmd_frontier)
+
+    p_nat = sub.add_parser("natural", help="Run v0.7 drawing-gap natural experiment, 5 independent IVTFF transliterations, and homophone-context audit.")
+    p_nat.add_argument("--corpora-dir", default="data/corpora", help="Directory containing corpus .txt files.")
+    p_nat.add_argument("--output", default="results/natural_experiments.json", help="JSON output path.")
+    p_nat.add_argument("--shuffles", type=int, default=500, help="Null shuffles for drawing-gap BMI test.")
+    p_nat.add_argument("--boot", type=int, default=500, help="Bootstrap replicates for drawing-gap CIs.")
+    p_nat.add_argument("--seed", type=int, default=42)
+    p_nat.set_defaults(func=cmd_natural)
 
     return parser
 

@@ -211,5 +211,45 @@
       "plus"
     ],
     "raw_tokens": 74858
+  },
+  {
+    "filename": "transliterations/IT2a-n.txt",
+    "language": "Voynichese (Takahashi Basic EVA)",
+    "source_title": "Takeshi Takahashi IVTFF 2.0 Transliteration (via Stolfi Interlinear)",
+    "source_url": "https://www.voynich.nu/data/IT2a-n.txt",
+    "token_count": 37886,
+    "unique_types": 8078,
+    "folios": 225,
+    "alphabet_size": 22
+  },
+  {
+    "filename": "transliterations/CD2a-n.txt",
+    "language": "Voynichese (Currier-D'Imperio native alphabet)",
+    "source_title": "Currier-D'Imperio IVTFF 2.0 Transliteration",
+    "source_url": "https://www.voynich.nu/data/CD2a-n.txt",
+    "token_count": 16245,
+    "unique_types": 3997,
+    "folios": 131,
+    "alphabet_size": 35
+  },
+  {
+    "filename": "transliterations/GC2a-n.txt",
+    "language": "Voynichese (Glen Claston v101 native alphabet)",
+    "source_title": "Glen Claston v101 IVTFF 2.0 Transliteration",
+    "source_url": "https://www.voynich.nu/data/GC2a-n.txt",
+    "token_count": 40134,
+    "unique_types": 9477,
+    "folios": 225,
+    "alphabet_size": 162
+  },
+  {
+    "filename": "transliterations/FG2a-n.txt",
+    "language": "Voynichese (First Study Group native alphabet)",
+    "source_title": "FSG IVTFF 2.0 Transliteration (Reeds 1994)",
+    "source_url": "https://www.voynich.nu/data/FG2a-n.txt",
+    "token_count": 33293,
+    "unique_types": 6614,
+    "folios": 202,
+    "alphabet_size": 23
   }
 ]

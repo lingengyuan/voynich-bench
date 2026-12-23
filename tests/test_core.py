@@ -399,7 +399,7 @@ class TestRealCorporaAndCLI(unittest.TestCase):
         self.assertLess(h_hoax["line_init_final_len_ratio"], 1.02)
 
     def test_cli_eval_json(self) -> None:
-        self.assertEqual(__version__, "0.6.0")
+        self.assertEqual(__version__, "0.7.0")
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "tiny.txt"
             p.write_text(" ".join(["daiin", "chol", "shol", "qokain", "chedy"] * 60), encoding="utf-8")
@@ -600,6 +600,51 @@ class TestV06FrontierAudits(unittest.TestCase):
         self.assertGreater(cg_res["char_skip2_MI"]["auc_vs_voynich"], 0.95)
         self.assertGreater(cg_res["intra_word_FL_given_M"]["auc_vs_voynich"], 0.95)
         self.assertLess(res["internal_calibration_auc"]["char_skip2_MI"], 0.75)
+
+
+class TestV07NaturalExperiments(unittest.TestCase):
+    def test_drawing_gap_decouples_bmi_from_lenac1_and_preserves_label_invariants(self) -> None:
+        from voynich_bench.natural_experiments import run_drawing_gap_experiment
+
+        voy_path = REPO_ROOT / "data" / "corpora" / "voynich_ZL3b-n.txt"
+        if not voy_path.exists():
+            self.skipTest("Voynich corpus not found.")
+        res = run_drawing_gap_experiment(voy_path, seed=42, n_shuffles=100, n_boot=100)
+        pc = res["pair_comparisons"]
+        # Mid-line drawing gaps collapse Excess BMI by > 75% to match cross-line breaks
+        self.assertGreater(res["gap_bmi_drop_pct_vs_matched"], 75.0)
+        self.assertLess(pc["drawing_gap_same_line"]["excess_bmi"], 0.05)
+        self.assertGreater(pc["unbroken_folio_matched_n"]["excess_bmi"], 0.14)
+        # LenAC1 survives across drawing gaps & line breaks
+        self.assertGreater(pc["drawing_gap_same_line"]["len_ac1"], 0.05)
+        # Isolated @L0 labels retain low FL|M and high LenAC1
+        lbl = res["non_prose_slices"]["labels"]
+        self.assertLess(lbl["intra_word_FL_given_M"], 0.10)
+        self.assertGreater(lbl["len_AC_lag1"], 0.25)
+
+    def test_five_independent_transliterations_and_homophone_context_rank(self) -> None:
+        from voynich_bench.natural_experiments import (
+            run_cross_transliteration_audit,
+            run_homophone_context_audit,
+        )
+
+        corpora_dir = REPO_ROOT / "data" / "corpora"
+        if not (corpora_dir / "transliterations" / "CD2a-n.txt").exists():
+            self.skipTest("Independent transliterations not found.")
+        ct = run_cross_transliteration_audit(corpora_dir, seed=42)
+        self.assertEqual(ct["n_transliterations"], 5)
+        for tid, v in ct["transliterations"].items():
+            # Every independent transliteration keeps strong reset drop, LenAC1, skip2_MI, and low FL|M
+            self.assertGreater(v["heldout"]["bmi_line_reset_drop"], 0.10, tid)
+            self.assertGreater(v["heldout"]["word_len_lag1_autocorr"], 0.12, tid)
+            self.assertGreater(v["residuals"]["char_skip2_MI"], 0.60, tid)
+            self.assertLess(v["residuals"]["intra_word_FL_given_M"], 0.12, tid)
+
+        hc = run_homophone_context_audit(corpora_dir, seed=42)["systems"]
+        # Copiale homophonic cipher compresses K=85 into EffR/K < 0.22; v101 collapses allographs onto eff_rank ~ 5-7
+        self.assertLess(hc["copiale_cipher_1730s"]["eff_rank_ratio"], 0.22)
+        self.assertGreater(hc["voynich_v101_gc"]["frac_homophone_gt085"], 0.70)
+        self.assertLess(hc["voynich_v101_gc"]["eff_rank"], 8.0)
 
 
 if __name__ == "__main__":

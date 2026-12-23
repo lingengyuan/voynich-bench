@@ -1,0 +1,576 @@
+{
+  "drawing_gap_experiment": {
+    "pair_comparisons": {
+      "unbroken_same_line_all": {
+        "n": 32453,
+        "raw_bmi": 0.19995,
+        "excess_bmi": 0.19293,
+        "bmi_z_score": 356.32,
+        "bmi_p_value": 0.002,
+        "len_ac1": 0.1719,
+        "len_ac1_ci95": [
+          0.162,
+          0.1834
+        ],
+        "quasi_rep_pct": 3.904,
+        "quasi_rep_ci95": [
+          3.691,
+          4.126
+        ],
+        "exact_rep_pct": 0.906,
+        "mean_len_left": 4.992,
+        "mean_len_right": 4.887
+      },
+      "unbroken_same_gap_lines": {
+        "n": 3873,
+        "raw_bmi": 0.20879,
+        "excess_bmi": 0.17029,
+        "bmi_z_score": 54.34,
+        "bmi_p_value": 0.002,
+        "len_ac1": 0.1113,
+        "len_ac1_ci95": [
+          0.0832,
+          0.1426
+        ],
+        "quasi_rep_pct": 4.054,
+        "quasi_rep_ci95": [
+          3.446,
+          4.673
+        ],
+        "exact_rep_pct": 1.11,
+        "mean_len_left": 4.769,
+        "mean_len_right": 4.547
+      },
+      "unbroken_folio_matched_n": {
+        "n": 756,
+        "raw_bmi": 0.33766,
+        "excess_bmi": 0.20118,
+        "bmi_z_score": 14.77,
+        "bmi_p_value": 0.002,
+        "len_ac1": 0.1244,
+        "len_ac1_ci95": [
+          0.0409,
+          0.1957
+        ],
+        "quasi_rep_pct": 4.497,
+        "quasi_rep_ci95": [
+          3.042,
+          6.154
+        ],
+        "exact_rep_pct": 1.19,
+        "mean_len_left": 4.779,
+        "mean_len_right": 4.497
+      },
+      "drawing_gap_same_line": {
+        "n": 756,
+        "raw_bmi": 0.12186,
+        "excess_bmi": 0.02212,
+        "bmi_z_score": 1.94,
+        "bmi_p_value": 0.02794,
+        "len_ac1": 0.1113,
+        "len_ac1_ci95": [
+          0.0375,
+          0.189
+        ],
+        "quasi_rep_pct": 2.778,
+        "quasi_rep_ci95": [
+          1.72,
+          4.101
+        ],
+        "exact_rep_pct": 0.794,
+        "mean_len_left": 4.279,
+        "mean_len_right": 4.837
+      },
+      "cross_line_same_folio": {
+        "n": 4990,
+        "raw_bmi": 0.05931,
+        "excess_bmi": 0.02364,
+        "bmi_z_score": 8.26,
+        "bmi_p_value": 0.002,
+        "len_ac1": 0.1029,
+        "len_ac1_ci95": [
+          0.0754,
+          0.1319
+        ],
+        "quasi_rep_pct": 2.585,
+        "quasi_rep_ci95": [
+          2.184,
+          3.026
+        ],
+        "exact_rep_pct": 0.2,
+        "mean_len_left": 4.832,
+        "mean_len_right": 5.379
+      }
+    },
+    "gap_bmi_drop_pct_vs_matched": 89.0,
+    "by_currier": {
+      "A": {
+        "gap": {
+          "n": 521,
+          "raw_bmi": 0.14245,
+          "excess_bmi": 0.01088,
+          "bmi_z_score": 0.72,
+          "bmi_p_value": 0.22259,
+          "len_ac1": 0.0967,
+          "len_ac1_ci95": [
+            0.0149,
+            0.1834
+          ],
+          "quasi_rep_pct": 3.647,
+          "quasi_rep_ci95": [
+            2.202,
+            5.091
+          ],
+          "exact_rep_pct": 0.576,
+          "mean_len_left": 4.238,
+          "mean_len_right": 4.76
+        },
+        "unbroken_same_lines": {
+          "n": 2528,
+          "raw_bmi": 0.19002,
+          "excess_bmi": 0.13695,
+          "bmi_z_score": 28.73,
+          "bmi_p_value": 0.00332,
+          "len_ac1": 0.0925,
+          "len_ac1_ci95": [
+            0.0538,
+            0.1295
+          ],
+          "quasi_rep_pct": 4.351,
+          "quasi_rep_ci95": [
+            3.521,
+            5.124
+          ],
+          "exact_rep_pct": 1.187,
+          "mean_len_left": 4.716,
+          "mean_len_right": 4.51
+        }
+      },
+      "B": {
+        "gap": {
+          "n": 221,
+          "raw_bmi": 0.31967,
+          "excess_bmi": 0.09567,
+          "bmi_z_score": 3.17,
+          "bmi_p_value": 0.00332,
+          "len_ac1": 0.1456,
+          "len_ac1_ci95": [
+            0.0265,
+            0.2803
+          ],
+          "quasi_rep_pct": 0.905,
+          "quasi_rep_ci95": [
+            0.0,
+            2.262
+          ],
+          "exact_rep_pct": 1.357,
+          "mean_len_left": 4.344,
+          "mean_len_right": 4.995
+        },
+        "unbroken_same_lines": {
+          "n": 1286,
+          "raw_bmi": 0.33926,
+          "excess_bmi": 0.26044,
+          "bmi_z_score": 32.24,
+          "bmi_p_value": 0.00332,
+          "len_ac1": 0.1592,
+          "len_ac1_ci95": [
+            0.1097,
+            0.2147
+          ],
+          "quasi_rep_pct": 3.655,
+          "quasi_rep_ci95": [
+            2.644,
+            4.629
+          ],
+          "exact_rep_pct": 1.011,
+          "mean_len_left": 4.869,
+          "mean_len_right": 4.608
+        }
+      }
+    },
+    "non_prose_slices": {
+      "para_body": {
+        "label": "Paragraph Body (+P0)",
+        "tokens": 32376,
+        "lines": 3795,
+        "h2_cond": 2.0826,
+        "h3_cond": 1.8206,
+        "word_len_mean": 4.937,
+        "char_skip2_MI": 0.947709,
+        "intra_word_FL_given_M": 0.089362,
+        "len_AC_lag1": 0.139346,
+        "ed1_lag1_pct": 4.13
+      },
+      "para_start": {
+        "label": "Paragraph Start (@P0 / *P0)",
+        "tokens": 2350,
+        "lines": 278,
+        "h2_cond": 2.2677,
+        "h3_cond": 1.956,
+        "word_len_mean": 5.249,
+        "char_skip2_MI": 0.8376,
+        "intra_word_FL_given_M": 0.088269,
+        "len_AC_lag1": 0.135667,
+        "ed1_lag1_pct": 2.128565
+      },
+      "circular_radial": {
+        "label": "Circular / Radial (@R0 / @C0)",
+        "tokens": 2387,
+        "lines": 214,
+        "h2_cond": 2.2051,
+        "h3_cond": 1.9014,
+        "word_len_mean": 4.843,
+        "char_skip2_MI": 0.660817,
+        "intra_word_FL_given_M": 0.060226,
+        "len_AC_lag1": 0.251006,
+        "ed1_lag1_pct": 6.621961
+      },
+      "labels": {
+        "label": "Isolated Labels (@L0)",
+        "tokens": 1033,
+        "lines": 883,
+        "h2_cond": 2.3971,
+        "h3_cond": 2.0364,
+        "word_len_mean": 5.191,
+        "char_skip2_MI": 0.576729,
+        "intra_word_FL_given_M": 0.05024,
+        "len_AC_lag1": 0.440872,
+        "ed1_lag1_pct": 8.624031
+      }
+    },
+    "causal_finding": "Mid-line botanical drawing gaps (<->/<~>, N=756) destroy 89.0% of Excess Boundary MI (+0.2012 -> +0.0221, z=1.94), matching a full line break (+0.0236), while LenAC1 survives unscathed (+0.1113 vs +0.1113). This decouples local quill/layout-boundary chaining from macro-register word-length clustering."
+  },
+  "cross_transliteration_audit": {
+    "n_transliterations": 5,
+    "transliterations": {
+      "ZL3b-n": {
+        "label": "Zandbergen-Landini (EVA, default)",
+        "filename": "voynich_ZL3b-n.txt",
+        "tokens": 38982,
+        "types": 8162,
+        "folios": 227,
+        "alphabet_size": 25,
+        "metrics": {
+          "h2_cond": 2.1506,
+          "h3_cond": 1.8919,
+          "zipf_alpha": -1.0755,
+          "heaps_beta": 0.7569,
+          "word_len_mean": 4.9835,
+          "word_len_cv": 0.3658,
+          "word_len_skew": 0.0282,
+          "pos_rigidity": 0.576,
+          "adj_exact_rep_pct": 0.8107,
+          "adj_quasi_rep_pct": 3.6659,
+          "excess_page_mi": 0.3235,
+          "excess_boundary_mi": 0.1574
+        },
+        "heldout": {
+          "excess_within_line_bmi": 0.1874,
+          "excess_cross_line_bmi": 0.0211,
+          "bmi_line_reset_drop": 0.1662,
+          "word_len_lag1_autocorr": 0.16,
+          "line_init_final_len_ratio": 1.1405,
+          "line_init_mid_len_ratio": 1.0955
+        },
+        "residuals": {
+          "char_skip2_MI": 0.8819,
+          "intra_word_FL_given_M": 0.0877,
+          "ed1_lag2_pct": 3.19,
+          "ed1_lag5_pct": 3.14,
+          "ed1_lag10_pct": 2.68,
+          "top30_gap_CV_burst": 1.8264
+        }
+      },
+      "IT2a-n": {
+        "label": "Takeshi Takahashi (Basic EVA)",
+        "filename": "transliterations/IT2a-n.txt",
+        "tokens": 37886,
+        "types": 8078,
+        "folios": 225,
+        "alphabet_size": 22,
+        "metrics": {
+          "h2_cond": 2.1511,
+          "h3_cond": 1.8842,
+          "zipf_alpha": -1.0603,
+          "heaps_beta": 0.7547,
+          "word_len_mean": 5.0558,
+          "word_len_cv": 0.3445,
+          "word_len_skew": 0.0931,
+          "pos_rigidity": 0.5819,
+          "adj_exact_rep_pct": 0.842,
+          "adj_quasi_rep_pct": 3.4446,
+          "excess_page_mi": 0.3215,
+          "excess_boundary_mi": 0.1452
+        },
+        "heldout": {
+          "excess_within_line_bmi": 0.1719,
+          "excess_cross_line_bmi": 0.0168,
+          "bmi_line_reset_drop": 0.1551,
+          "word_len_lag1_autocorr": 0.1604,
+          "line_init_final_len_ratio": 1.1667,
+          "line_init_mid_len_ratio": 1.0872
+        },
+        "residuals": {
+          "char_skip2_MI": 0.8785,
+          "intra_word_FL_given_M": 0.0837,
+          "ed1_lag2_pct": 3.23,
+          "ed1_lag5_pct": 3.04,
+          "ed1_lag10_pct": 2.75,
+          "top30_gap_CV_burst": 1.8807
+        }
+      },
+      "CD2a-n": {
+        "label": "Currier-D'Imperio (Native Currier)",
+        "filename": "transliterations/CD2a-n.txt",
+        "tokens": 16245,
+        "types": 3997,
+        "folios": 131,
+        "alphabet_size": 35,
+        "metrics": {
+          "h2_cond": 2.34,
+          "h3_cond": 2.0976,
+          "zipf_alpha": -1.0953,
+          "heaps_beta": 0.7395,
+          "word_len_mean": 4.0977,
+          "word_len_cv": 0.3641,
+          "word_len_skew": 0.4895,
+          "pos_rigidity": 0.5143,
+          "adj_exact_rep_pct": 1.0896,
+          "adj_quasi_rep_pct": 5.1465,
+          "excess_page_mi": 0.308,
+          "excess_boundary_mi": 0.1349
+        },
+        "heldout": {
+          "excess_within_line_bmi": 0.1639,
+          "excess_cross_line_bmi": 0.0219,
+          "bmi_line_reset_drop": 0.1421,
+          "word_len_lag1_autocorr": 0.1774,
+          "line_init_final_len_ratio": 1.1779,
+          "line_init_mid_len_ratio": 1.1293
+        },
+        "residuals": {
+          "char_skip2_MI": 0.6973,
+          "intra_word_FL_given_M": 0.0725,
+          "ed1_lag2_pct": 4.85,
+          "ed1_lag5_pct": 4.39,
+          "ed1_lag10_pct": 4.33,
+          "top30_gap_CV_burst": 1.7728
+        }
+      },
+      "GC2a-n": {
+        "label": "Glen Claston v101 (Case-Sensitive Native)",
+        "filename": "transliterations/GC2a-n.txt",
+        "tokens": 40134,
+        "types": 9477,
+        "folios": 225,
+        "alphabet_size": 162,
+        "metrics": {
+          "h2_cond": 2.5707,
+          "h3_cond": 2.3271,
+          "zipf_alpha": -1.042,
+          "heaps_beta": 0.7661,
+          "word_len_mean": 3.8882,
+          "word_len_cv": 0.3893,
+          "word_len_skew": 0.2488,
+          "pos_rigidity": 0.4774,
+          "adj_exact_rep_pct": 0.6055,
+          "adj_quasi_rep_pct": 4.5947,
+          "excess_page_mi": 0.2746,
+          "excess_boundary_mi": 0.1995
+        },
+        "heldout": {
+          "excess_within_line_bmi": 0.227,
+          "excess_cross_line_bmi": 0.0328,
+          "bmi_line_reset_drop": 0.1942,
+          "word_len_lag1_autocorr": 0.208,
+          "line_init_final_len_ratio": 1.114,
+          "line_init_mid_len_ratio": 1.1258
+        },
+        "residuals": {
+          "char_skip2_MI": 0.6877,
+          "intra_word_FL_given_M": 0.0884,
+          "ed1_lag2_pct": 4.53,
+          "ed1_lag5_pct": 4.5,
+          "ed1_lag10_pct": 4.24,
+          "top30_gap_CV_burst": 1.6769
+        }
+      },
+      "FG2a-n": {
+        "label": "First Study Group (Native FSG)",
+        "filename": "transliterations/FG2a-n.txt",
+        "tokens": 33293,
+        "types": 6614,
+        "folios": 202,
+        "alphabet_size": 23,
+        "metrics": {
+          "h2_cond": 2.3011,
+          "h3_cond": 2.06,
+          "zipf_alpha": -1.0886,
+          "heaps_beta": 0.6957,
+          "word_len_mean": 4.2803,
+          "word_len_cv": 0.3292,
+          "word_len_skew": 0.2713,
+          "pos_rigidity": 0.5253,
+          "adj_exact_rep_pct": 0.8681,
+          "adj_quasi_rep_pct": 4.2232,
+          "excess_page_mi": 0.3033,
+          "excess_boundary_mi": 0.1486
+        },
+        "heldout": {
+          "excess_within_line_bmi": 0.168,
+          "excess_cross_line_bmi": 0.0196,
+          "bmi_line_reset_drop": 0.1484,
+          "word_len_lag1_autocorr": 0.1505,
+          "line_init_final_len_ratio": 1.1145,
+          "line_init_mid_len_ratio": 1.0784
+        },
+        "residuals": {
+          "char_skip2_MI": 0.656,
+          "intra_word_FL_given_M": 0.0793,
+          "ed1_lag2_pct": 4.14,
+          "ed1_lag5_pct": 4.03,
+          "ed1_lag10_pct": 3.62,
+          "top30_gap_CV_burst": 1.7289
+        }
+      }
+    }
+  },
+  "homophone_context_audit": {
+    "finding": "Copiale 1730s homophonic cipher (K=85) compresses into EffR/K=0.177 with 50.6% near-duplicate homophones (cos > 0.85), matching plaintext German (0.182). Voynich (EVA K=20: EffR/K=0.336, BipEig=1.614) exhibits low homophonic redundancy and high spectral bipartiteness, structurally distinct from 1:many homophonic ciphers.",
+    "systems": {
+      "copiale_cipher_1730s": {
+        "label": "Copiale Cipher (1730s Homophonic Pos Control)",
+        "K": 85,
+        "nn_cos_mean": 0.8028,
+        "nn_cos_p90": 0.9464,
+        "frac_homophone_gt085": 0.5059,
+        "eff_rank": 15.048,
+        "eff_rank_ratio": 0.177,
+        "bipartite_eig": 1.5162,
+        "vc_cross_frac": 0.7234
+      },
+      "copiale_plain_de": {
+        "label": "Copiale German Plaintext (1730s)",
+        "K": 28,
+        "nn_cos_mean": 0.8,
+        "nn_cos_p90": 0.912,
+        "frac_homophone_gt085": 0.3929,
+        "eff_rank": 5.099,
+        "eff_rank_ratio": 0.1821,
+        "bipartite_eig": 1.4227,
+        "vc_cross_frac": 0.6629
+      },
+      "voynich_currier_cd": {
+        "label": "Voynich MS 408 (Currier CD2a-n)",
+        "K": 28,
+        "nn_cos_mean": 0.8644,
+        "nn_cos_p90": 0.9843,
+        "frac_homophone_gt085": 0.6786,
+        "eff_rank": 5.263,
+        "eff_rank_ratio": 0.188,
+        "bipartite_eig": 1.6287,
+        "vc_cross_frac": 0.7279
+      },
+      "voynich_v101_gc": {
+        "label": "Voynich MS 408 (v101 GC2a-n)",
+        "K": 52,
+        "nn_cos_mean": 0.92,
+        "nn_cos_p90": 0.9895,
+        "frac_homophone_gt085": 0.8269,
+        "eff_rank": 5.072,
+        "eff_rank_ratio": 0.0975,
+        "bipartite_eig": 1.6419,
+        "vc_cross_frac": 0.7352
+      },
+      "voynich_zl_eva": {
+        "label": "Voynich MS 408 (ZL3b-n EVA)",
+        "K": 20,
+        "nn_cos_mean": 0.719,
+        "nn_cos_p90": 0.9741,
+        "frac_homophone_gt085": 0.4,
+        "eff_rank": 6.714,
+        "eff_rank_ratio": 0.3357,
+        "bipartite_eig": 1.614,
+        "vc_cross_frac": 0.7367
+      },
+      "voynich_single_glyph": {
+        "label": "Voynich MS 408 (Single-Glyph EVA)",
+        "K": 29,
+        "nn_cos_mean": 0.8337,
+        "nn_cos_p90": 0.9806,
+        "frac_homophone_gt085": 0.5862,
+        "eff_rank": 6.232,
+        "eff_rank_ratio": 0.2149,
+        "bipartite_eig": 1.6443,
+        "vc_cross_frac": 0.773
+      },
+      "chained_markov_grille": {
+        "label": "Chained Markov Grille (14/14 Hoax)",
+        "K": 17,
+        "nn_cos_mean": 0.7531,
+        "nn_cos_p90": 0.9749,
+        "frac_homophone_gt085": 0.4118,
+        "eff_rank": 4.98,
+        "eff_rank_ratio": 0.2929,
+        "bipartite_eig": 1.5319,
+        "vc_cross_frac": 0.6413
+      },
+      "naibbe_cipher_italian": {
+        "label": "Naibbe Cipher (Italian)",
+        "K": 19,
+        "nn_cos_mean": 0.7002,
+        "nn_cos_p90": 0.9748,
+        "frac_homophone_gt085": 0.4737,
+        "eff_rank": 7.012,
+        "eff_rank_ratio": 0.3691,
+        "bipartite_eig": 1.5573,
+        "vc_cross_frac": 0.6909
+      },
+      "latin_classical": {
+        "label": "Latin (Classical)",
+        "K": 22,
+        "nn_cos_mean": 0.8576,
+        "nn_cos_p90": 0.9268,
+        "frac_homophone_gt085": 0.6818,
+        "eff_rank": 3.943,
+        "eff_rank_ratio": 0.1792,
+        "bipartite_eig": 1.5232,
+        "vc_cross_frac": 0.7467
+      },
+      "italian_dante": {
+        "label": "Italian (Dante)",
+        "K": 22,
+        "nn_cos_mean": 0.8135,
+        "nn_cos_p90": 0.942,
+        "frac_homophone_gt085": 0.6818,
+        "eff_rank": 4.863,
+        "eff_rank_ratio": 0.221,
+        "bipartite_eig": 1.5164,
+        "vc_cross_frac": 0.735
+      },
+      "finnish_kalevala": {
+        "label": "Finnish (Kalevala)",
+        "K": 18,
+        "nn_cos_mean": 0.8789,
+        "nn_cos_p90": 0.9401,
+        "frac_homophone_gt085": 0.7222,
+        "eff_rank": 3.096,
+        "eff_rank_ratio": 0.172,
+        "bipartite_eig": 1.4816,
+        "vc_cross_frac": 0.718
+      },
+      "medieval_latin_cremma": {
+        "label": "CREMMA Medieval Abbreviated Latin (12-16c)",
+        "K": 59,
+        "nn_cos_mean": 0.7767,
+        "nn_cos_p90": 0.9099,
+        "frac_homophone_gt085": 0.339,
+        "eff_rank": 8.773,
+        "eff_rank_ratio": 0.1487,
+        "bipartite_eig": 1.4529,
+        "vc_cross_frac": 0.7055
+      }
+    }
+  }
+}

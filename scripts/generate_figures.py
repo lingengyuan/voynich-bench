@@ -1,4 +1,4 @@
-"""Generate publication-grade forensic figures for voynich-bench v0.6."""
+"""Generate publication-grade forensic figures for voynich-bench v0.7."""
 import json
 from pathlib import Path
 import numpy as np
@@ -112,7 +112,7 @@ ch_ms = heldout["chained_grille_multiseed"]
 cipher_max = max(r["passed"] for r in contenders if r["cat"] == "cipher")
 
 fig.suptitle(
-    f"voynich-bench v0.6: The Voynich Manuscript Falsification Benchmark ({len(records)} Systems x {total_tests} Forensic Tests)",
+    f"voynich-bench v0.7: The Voynich Manuscript Falsification Benchmark ({len(records)} Systems x {total_tests} Forensic Tests)",
     fontsize=15.5, fontweight="bold", color="#1C1C1C", y=0.975,
 )
 fig.text(
@@ -553,3 +553,143 @@ if rep_path.exists() and res_path.exists() and cf_path.exists():
     fig3.savefig(fig3_path, dpi=180, facecolor=fig3.get_facecolor())
     plt.close(fig3)
     print(f"Saved v0.6 frontier figure to {fig3_path}")
+
+# ============================================================================
+# FIGURE 4: v0.7 Natural Experiments, 5 Independent Transliterations & Homophone Rank
+# ============================================================================
+nat_path = ROOT / "results" / "natural_experiments.json"
+if nat_path.exists():
+    nat = json.loads(nat_path.read_text(encoding="utf-8"))
+    dg = nat["drawing_gap_experiment"]
+    ct = nat["cross_transliteration_audit"]["transliterations"]
+    hc = nat["homophone_context_audit"]["systems"]
+
+    fig4 = plt.figure(figsize=(16.5, 11.4), facecolor="#F8F7F4")
+    gs4 = gridspec.GridSpec(2, 2, figure=fig4, hspace=0.40, wspace=0.28, left=0.085, right=0.975, top=0.895, bottom=0.075)
+    fig4.suptitle(
+        "voynich-bench v0.7: Manuscript-Internal Natural Experiments, 5 Independent Transliterations & Spectral Homophony",
+        fontsize=14.0, fontweight="bold", color="#1C1C1C", y=0.968,
+    )
+    fig4.text(
+        0.5, 0.935,
+        "Mid-line botanical drawing gaps (<->/<~>) causally decouple Boundary MI (-89%) from LenAC1 (invariant); all deep signatures replicate across 5 independent IVTFF 2.0 alphabets",
+        ha="center", fontsize=9.6, color="#555555",
+    )
+
+    # Panel A: Drawing-Gap Causal Natural Experiment
+    axA4 = fig4.add_subplot(gs4[0, 0])
+    pc = dg["pair_comparisons"]
+    a_keys = [
+        ("unbroken_same_line_all", "Unbroken\nSame-Line\n(All)"),
+        ("unbroken_same_gap_lines", "Unbroken\n(Same Gap\nLines)"),
+        ("unbroken_folio_matched_n", "Unbroken\n(Folio-Matched\nN=756)"),
+        ("drawing_gap_same_line", "<->/<~>\nDrawing Gap\n(Same Line!)"),
+        ("cross_line_same_folio", "Cross-Line\nBreak\n(Same Folio)"),
+    ]
+    xA = np.arange(len(a_keys))
+    bmis = [pc[k]["excess_bmi"] for k, _ in a_keys]
+    lacs = [pc[k]["len_ac1"] for k, _ in a_keys]
+    lac_lo = [pc[k]["len_ac1"] - pc[k]["len_ac1_ci95"][0] for k, _ in a_keys]
+    lac_hi = [pc[k]["len_ac1_ci95"][1] - pc[k]["len_ac1"] for k, _ in a_keys]
+    axA4.bar(xA - 0.19, bmis, width=0.36, color=["#2E86C1", "#2E86C1", "#1F618D", "#C0392B", "#7F8C8D"], alpha=0.9, label="Excess Boundary MI (bits)")
+    axA4.bar(xA + 0.19, lacs, width=0.36, yerr=[lac_lo, lac_hi], capsize=3, color="#16A085", alpha=0.88, label="Word-Length Lag-1 AC (95% CI)")
+    axA4.axhline(0.0, color="#555555", lw=0.8)
+    axA4.set_xticks(xA)
+    axA4.set_xticklabels([lbl for _, lbl in a_keys], fontsize=8.0)
+    axA4.set_ylim(-0.01, 0.255)
+    axA4.set_ylabel("Bits / Correlation", fontsize=9.1)
+    axA4.set_title("A. Natural Experiment: Mid-Line Drawing Gaps (<->) Decouple BMI & LenAC1", fontsize=10.4, fontweight="bold", pad=8)
+    for i, (b, l) in enumerate(zip(bmis, lacs)):
+        axA4.text(i - 0.19, b + 0.006, f"{b:.3f}", ha="center", fontsize=7.6, fontweight="bold", color="#922B21" if i == 3 else "#1B4F72")
+        axA4.text(i + 0.19, l + lac_hi[i] + 0.006, f"+{l:.3f}", ha="center", fontsize=7.5, color="#0E6251")
+    axA4.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.8)
+
+    # Panel B: Non-Prose Layout Slices (@L0 Labels, @R0 Circular vs Prose)
+    axB4 = fig4.add_subplot(gs4[0, 1])
+    nps = dg["non_prose_slices"]
+    b_keys = [
+        ("para_body", "Para Body\n(+P0)\n32,376 tok"),
+        ("para_start", "Para Start\n(@P0/*P0)\n2,350 tok"),
+        ("circular_radial", "Circular /\nRadial (R/C)\n2,387 tok"),
+        ("labels", "Isolated\nLabels (@L0)\n1,033 tok"),
+    ]
+    xB = np.arange(len(b_keys))
+    s_skip = [nps[k]["char_skip2_MI"] for k, _ in b_keys]
+    s_flm = [nps[k]["intra_word_FL_given_M"] for k, _ in b_keys]
+    s_lac = [nps[k]["len_AC_lag1"] for k, _ in b_keys]
+    axB4.bar(xB - 0.25, s_skip, width=0.24, color="#8E44AD", alpha=0.9, label="char_skip2_MI (bits)")
+    axB4.bar(xB, s_lac, width=0.24, color="#16A085", alpha=0.9, label="LenAC1 (word-len corr)")
+    axB4.bar(xB + 0.25, s_flm, width=0.24, color="#D35400", alpha=0.9, label="intra_word_FL|M (bits)")
+    axB4.set_xticks(xB)
+    axB4.set_xticklabels([lbl for _, lbl in b_keys], fontsize=8.1)
+    axB4.set_ylim(0.0, 1.12)
+    axB4.set_ylabel("Metric Value", fontsize=9.1)
+    axB4.set_title("B. Layout Slices: Deep Invariants Persist on Isolated @L0 Labels", fontsize=10.4, fontweight="bold", pad=8)
+    for i, (sk, la, fl) in enumerate(zip(s_skip, s_lac, s_flm)):
+        axB4.text(i - 0.25, sk + 0.018, f"{sk:.2f}", ha="center", fontsize=7.5, color="#5B2C6F", fontweight="bold")
+        axB4.text(i, la + 0.018, f"+{la:.2f}", ha="center", fontsize=7.5, color="#0E6251", fontweight="bold")
+        axB4.text(i + 0.25, fl + 0.018, f"{fl:.2f}", ha="center", fontsize=7.5, color="#A04000")
+    axB4.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.8)
+
+    # Panel C: 5 Independent IVTFF 2.0 Transliterations Invariance Check
+    axC4 = fig4.add_subplot(gs4[1, 0])
+    t_order = [
+        ("ZL3b-n", "ZL3b-n\n(EVA, K=25)"),
+        ("IT2a-n", "Takahashi\n(EVA, K=22)"),
+        ("CD2a-n", "Currier\n(Nat, K=35)"),
+        ("FG2a-n", "FSG\n(Nat, K=23)"),
+        ("GC2a-n", "v101\n(Nat, K=162)"),
+    ]
+    xC = np.arange(len(t_order))
+    c_skip = [ct[k]["residuals"]["char_skip2_MI"] for k, _ in t_order]
+    c_rst = [ct[k]["heldout"]["bmi_line_reset_drop"] for k, _ in t_order]
+    c_lac = [ct[k]["heldout"]["word_len_lag1_autocorr"] for k, _ in t_order]
+    c_flm = [ct[k]["residuals"]["intra_word_FL_given_M"] for k, _ in t_order]
+    axC4.plot(xC, c_skip, "o-", color="#8E44AD", lw=2.0, ms=7, label="char_skip2_MI (Grille ref: 0.35)")
+    axC4.plot(xC, c_lac, "s-", color="#16A085", lw=2.0, ms=7, label="LenAC1 (Grille ref: +0.01)")
+    axC4.plot(xC, c_rst, "^-", color="#2E86C1", lw=2.0, ms=7, label="BMI Line Reset Drop (Latin ref: 0.00)")
+    axC4.plot(xC, c_flm, "D-", color="#C0392B", lw=2.0, ms=6.5, label="intra_word_FL|M (Grille ref: 0.28)")
+    axC4.axhline(0.346, color="#8E44AD", ls=":", lw=1.0, alpha=0.6)
+    axC4.axhline(0.281, color="#C0392B", ls=":", lw=1.0, alpha=0.6)
+    axC4.set_xticks(xC)
+    axC4.set_xticklabels([lbl for _, lbl in t_order], fontsize=8.0)
+    axC4.set_ylim(0.0, 1.06)
+    axC4.set_ylabel("Metric Value", fontsize=9.1)
+    axC4.set_title("C. 5 Independent IVTFF 2.0 Transliterations (All Core Signatures Survive)", fontsize=10.4, fontweight="bold", pad=8)
+    axC4.legend(loc="center right", bbox_to_anchor=(0.99, 0.45), frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
+
+    # Panel D: Distributional Homophone Compression (EffR/K vs Spectral Bipartiteness)
+    axD4 = fig4.add_subplot(gs4[1, 1])
+    d_styles = {
+        "copiale_cipher_1730s": ("#D35400", "D", 115, (0.012, -0.012, "left"), "Copiale 1730s Cipher (K=85, EffR=15.0)"),
+        "copiale_plain_de": ("#2E86C1", "o", 80, (0.012, -0.004, "left"), "Copiale German"),
+        "medieval_latin_cremma": ("#1F618D", "o", 85, (0.012, 0.005, "left"), "CREMMA Latin (K=59)"),
+        "latin_classical": ("#5499C7", "o", 70, (0.012, 0.004, "left"), "Latin"),
+        "finnish_kalevala": ("#5499C7", "o", 70, (-0.012, -0.015, "right"), "Finnish"),
+        "voynich_zl_eva": ("#C0392B", "*", 250, (-0.012, -0.016, "right"), "Voynich EVA (K=20, EffR=6.7)"),
+        "voynich_single_glyph": ("#C0392B", "*", 200, (0.010, 0.007, "left"), "Voynich 1-Glyph (K=29)"),
+        "voynich_currier_cd": ("#C0392B", "*", 180, (0.000, -0.021, "center"), "Voynich Currier (K=28)"),
+        "voynich_v101_gc": ("#922B21", "*", 230, (-0.004, +0.014, "left"), "Voynich v101 (K=52, EffR=5.1)"),
+        "chained_markov_grille": ("#8E44AD", "s", 110, (0.000, +0.013, "center"), "Chained Grille (14/14)"),
+        "naibbe_cipher_italian": ("#BA4A00", "^", 100, (-0.010, 0.009, "right"), "Naibbe Cipher"),
+    }
+    for k, (col, mk, sz, (dx, dy, ha), lbl) in d_styles.items():
+        if k not in hc:
+            continue
+        x_v = hc[k]["eff_rank_ratio"]
+        y_v = hc[k]["bipartite_eig"]
+        axD4.scatter(x_v, y_v, c=col, marker=mk, s=sz, edgecolors="white", lw=0.8, zorder=6 if "voynich" in k else 4)
+        axD4.annotate(lbl, (x_v, y_v), xytext=(x_v + dx, y_v + dy), fontsize=7.6,
+                      fontweight="bold" if k in ("voynich_zl_eva", "voynich_v101_gc", "copiale_cipher_1730s") else "normal",
+                      color=col, ha=ha)
+    axD4.set_xlim(0.05, 0.41)
+    axD4.set_ylim(1.40, 1.685)
+    axD4.set_xlabel("Effective SVD Transition Rank Ratio (EffR / K; Lower = More Homophones/Allographs)", fontsize=8.8)
+    axD4.set_ylabel("Spectral Bipartiteness Eigenvalue (Higher = Stronger V/C Alternation)", fontsize=8.8)
+    axD4.set_title("D. Symbol Context Rank & Bipartiteness (Voynich EffR ~ 5–7 Across All Alphabets)", fontsize=10.3, fontweight="bold", pad=8)
+    axD4.grid(True, ls=":", alpha=0.45)
+
+    fig4_path = OUT_DIR / "voynich_v07_natural_experiments.png"
+    fig4.savefig(fig4_path, dpi=180, facecolor=fig4.get_facecolor())
+    plt.close(fig4)
+    print(f"Saved v0.7 natural experiments figure to {fig4_path}")

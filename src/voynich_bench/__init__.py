@@ -26,6 +26,14 @@ from voynich_bench.heldout import (
     evaluate_generator_heldout_multiseed,
     greedy_char_wrap,
 )
+from voynich_bench.natural_experiments import (
+    parse_ivtff_native,
+    run_all_v07_natural_experiments,
+    run_cross_transliteration_audit,
+    run_drawing_gap_experiment,
+    run_homophone_context_audit,
+    symbol_context_structure,
+)
 from voynich_bench.representation import inspect_ivtff_inventory, run_representation_robustness
 from voynich_bench.residuals import extract_multiscale_residuals, run_residual_audit
 from voynich_bench.metrics import (
@@ -42,7 +50,7 @@ from voynich_bench.parser import (
 )
 from voynich_bench.stratification import compute_stratification
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 __all__ = [
     "__version__",
@@ -64,9 +72,15 @@ __all__ = [
     "extract_multiscale_residuals",
     "greedy_char_wrap",
     "inspect_ivtff_inventory",
+    "parse_ivtff_native",
+    "run_all_v07_natural_experiments",
     "run_cipher_frontier",
+    "run_cross_transliteration_audit",
+    "run_drawing_gap_experiment",
+    "run_homophone_context_audit",
     "run_representation_robustness",
     "run_residual_audit",
+    "symbol_context_structure",
     "CORE_TOLERANCES",
     "V2_TOLERANCES",
     "gen_monoalphabetic_cipher",

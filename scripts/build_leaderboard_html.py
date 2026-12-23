@@ -16,6 +16,7 @@ heldout = json.loads((ROOT / "results" / "heldout_audit.json").read_text(encodin
 rep_rob = json.loads((ROOT / "results" / "representation_robustness.json").read_text(encoding="utf-8"))
 res_aud = json.loads((ROOT / "results" / "residual_audit.json").read_text(encoding="utf-8"))
 cf_aud = json.loads((ROOT / "results" / "cipher_frontier.json").read_text(encoding="utf-8"))
+nat_aud = json.loads((ROOT / "results" / "natural_experiments.json").read_text(encoding="utf-8"))
 
 voy_entry = bench["results"]["voynich_ZL3b-n"]
 ref_m = voy_entry["metrics"]
@@ -194,6 +195,7 @@ payload = {
     "representation": rep_rob,
     "residuals": res_aud,
     "cipher_frontier": cf_aud,
+    "natural_experiments": nat_aud,
 }
 
 html = f"""<!DOCTYPE html>
@@ -409,6 +411,34 @@ html = f"""<!DOCTYPE html>
         </table>
       </div>
     </div>
+  </div>
+
+  <div class="panel">
+    <h2>v0.7 Manuscript-Internal Natural Experiments, 5 Independent Transliterations &amp; Spectral Homophony</h2>
+    <p style="color:var(--muted); font-size:13.5px; margin-top:0;">
+      <strong>Three zero-GPU v0.7.0 scientific probes:</strong>
+      (1) <strong>Mid-line botanical drawing gaps (<code>&lt;-&gt;</code>/<code>&lt;~&gt;</code>, N={nat_aud['drawing_gap_experiment']['pair_comparisons']['drawing_gap_same_line']['n']})</strong> destroy <strong>{nat_aud['drawing_gap_experiment']['gap_bmi_drop_pct_vs_matched']:.1f}%</strong> of Excess Boundary MI (<code>+0.2012 → +0.0221, z=1.9</code>, identical to a full line break <code>+0.0236</code>) while <code>LenAC1</code> survives unscathed (<code>+0.1113</code>), causally decoupling local quill/layout-boundary chaining from macro-register word-length clustering;
+      (2) <strong>All 5 independent IVTFF 2.0 transliterations</strong> (ZL3b-n, Takahashi, Currier, FSG, and 162-glyph v101) reproduce every deep signature (<code>H2 = 2.15–2.57</code>, <code>ResetDrop = +0.14–0.19</code>, <code>LenAC1 = +0.15–0.21</code>, <code>skip2_MI = 0.66–0.88</code>, <code>FL|M = 0.07–0.09</code>);
+      (3) <strong>Distributional homophone-rank analysis</strong> shows Voynich's effective SVD transition rank stays invariant at <code>~5–7</code> across every alphabet from <code>K=20</code> (EVA) to <code>K=52</code> (v101, <code>82.7%</code> contextual allographs), distinct from 1730s Copiale homophonic cipher (<code>K=85, EffR=15.0</code>).
+    </p>
+    <img class="fig-img" src="figures/voynich_v07_natural_experiments.png" alt="v0.7 Natural Experiments and 5 Independent Transliterations" style="margin-bottom:18px;" />
+    <table class="compact">
+      <thead>
+        <tr>
+          <th>Independent IVTFF 2.0 Transliteration</th>
+          <th>Tokens</th>
+          <th>Folios</th>
+          <th>K</th>
+          <th>H2</th>
+          <th>Reset Drop</th>
+          <th>LenAC1</th>
+          <th>skip2 MI</th>
+          <th>FL|M MI</th>
+          <th>ed1 Lag5</th>
+        </tr>
+      </thead>
+      <tbody id="translit-body"></tbody>
+    </table>
   </div>
 
   <div class="panel">
@@ -794,7 +824,27 @@ function renderV06Frontier() {{
 }}
 
 renderHeldout();
+function renderV07Natural() {{
+  const tbody = document.getElementById("translit-body");
+  const trs = DATA.natural_experiments.cross_transliteration_audit.transliterations;
+  tbody.innerHTML = Object.entries(trs).map(([k, v]) => `
+    <tr class="${{k === 'ZL3b-n' ? 'ref-row' : ''}}">
+      <td><strong>${{k}}</strong> — ${{v.label}}</td>
+      <td>${{v.tokens.toLocaleString()}}</td>
+      <td>${{v.folios}}</td>
+      <td>${{v.alphabet_size}}</td>
+      <td>${{v.metrics.h2_cond.toFixed(3)}}</td>
+      <td>+${{v.heldout.bmi_line_reset_drop.toFixed(3)}}</td>
+      <td>+${{v.heldout.word_len_lag1_autocorr.toFixed(4)}}</td>
+      <td>${{v.residuals.char_skip2_MI.toFixed(3)}}</td>
+      <td>${{v.residuals.intra_word_FL_given_M.toFixed(3)}}</td>
+      <td>${{v.residuals.ed1_lag5_pct.toFixed(2)}}%</td>
+    </tr>
+  `).join("");
+}}
+
 renderV06Frontier();
+renderV07Natural();
 renderNaibbeStress();
 renderCalibration();
 renderStratification();

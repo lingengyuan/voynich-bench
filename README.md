@@ -8,7 +8,7 @@ Interactive leaderboard: https://lingengyuan.github.io/voynich-bench/
 
 ## Why `voynich-bench`
 
-Published Voynich hypotheses routinely cherry-pick two or three favorable statistics while omitting constraints that falsify them. `voynich-bench` v0.6 pushes that falsification loop to publication-grade rigor on the Zandbergen-Landini IVTFF EVA transliteration (`data/corpora/voynich_ZL3b-n.txt`, 38,982 tokens across 227 folios after splitting IVTFF drawing gaps `<->` and `<~>`):
+Published Voynich hypotheses routinely cherry-pick two or three favorable statistics while omitting constraints that falsify them. `voynich-bench` v0.7 pushes that falsification loop to publication-grade rigor across **5 independent IVTFF 2.0 transliterations**, manuscript-internal causal natural experiments, alphabet-blind multi-scale residuals, and real historical manuscript controls (centered on `data/corpora/voynich_ZL3b-n.txt`, 38,982 tokens across 227 folios):
 
 1. **Standardized 14-constraint suite + Multi-Representation Audit**: empirically audited via 18-quire jackknife, **10,000-replicate unbiased without-replacement half-sampling**, **100,000 global + 10,000 hierarchical permutations**, and a **5-representation IVTFF robustness matrix** (flagging `word_len_skew` as `1.51×` tolerance-fragile to the 2,748 uncertain comma spaces).
 2. **The Grand Showdown (19 systems) + Real Historical Manuscript Controls**: pits a 15th-century **Chained Markov-Slot Grille** (`2,000 seeds`) against real-language ciphers, Greshko's 6-table **Naibbe Cipher** (`6 × 500 seeds`), a **12-restart CRN evolutionary optimizer** (`1,000 unseen seeds`), 6 modern/classical languages, **AND 3 real historical manuscript controls** — **CREMMA Medii Aevi** (21 real 12th–16th c. abbreviated Latin parchment manuscripts, 4,100 physical lines) and the **1730s Copiale Cipher** (both its 105-page 135-symbol homophonic ciphertext and its handwritten German plaintext).
@@ -32,6 +32,21 @@ Published Voynich hypotheses routinely cherry-pick two or three favorable statis
    - Hierarchical nulls (`N = 10,000`): **`94.3%`** of boundary MI survives strictly **within-line** shuffling (`excess = 0.1485`, `z = 178.1, p = 1.0e-4`); across all 227 true folios, **`65.6%`** of folio MI survives within-Currier shuffling and **`53.3%`** (`0.1707 bits`, `z = 61.5, p = 1.0e-4`) survives strictly **within-section** shuffling.
    - Unbiased without-replacement half-sampling ($m=n/2$, `10,000` replicates) achieves **`0/13`** full-manuscript metrics outside their 95% CI (fixing v0.4 with-replacement duplication bias where `zipf_len_freq_corr = -0.2658` fell outside `[-0.3409, -0.2763]`).
    - Unsupervised TF-IDF + SVD separates Currier A/B folios at `97.3%` (`181/186`, JSD `0.468` bits, Jaccard `15.6%`).
+
+## v0.7 Natural Experiments, 5 Independent Transliterations & Spectral Homophony (`voynich-bench natural`)
+
+![v0.7 Natural Experiments and Independent Transliterations](docs/figures/voynich_v07_natural_experiments.png)
+
+1. **Manuscript-Internal Causal Natural Experiment (`<->`/`<~>` Mid-Line Botanical Drawing Gaps, $N = 756$)**:
+   - Comparing within-line adjacent word pairs straddling a botanical drawing (`<->`/`<~>`) against folio-matched unbroken pairs on the same pages (`N = 756`) causally decouples MS 408's two core adjacent-word signals:
+     - **`Excess Boundary MI` collapses by `89.0%`** (`+0.2012, z=14.8` → **`+0.0221, z=1.9`**, indistinguishable from a full cross-line break `+0.0236`), while the word immediately before the drawing shortens (`4.28` chars) and the word after resets (`4.84` chars). This proves cross-word character chaining resets at **every physical visual obstacle** (line break or mid-line stem).
+     - **`LenAC1` survives unscathed across drawing gaps (`+0.1113`, 95% CI `[+0.038, +0.189]`) and line breaks (`+0.1029`)**, and rises to **`+0.4409`** (`ed1_lag1 = 8.62%`) on isolated `@L0` plant/star labels — proving `LenAC1` reflects local register/block-level length clustering rather than adjacent-word mechanics.
+2. **5 Independent IVTFF 2.0 Transliterations (`data/corpora/transliterations/`)**:
+   - Every core deep signature replicates across **ZL3b-n** (EVA, `K=25`), **Takahashi `IT2a-n`** (EVA, `K=22`), **Currier `CD2a-n`** (native, `K=35`), **FSG `FG2a-n`** (native, `K=23`), and **Glen Claston `v101` `GC2a-n`** (case-sensitive native, `K=162`):
+     - `H2 = 2.151–2.571` (even at 162 allographic glyphs!), `ResetDrop = +0.142–+0.194`, `LenAC1 = +0.151–+0.208`, `char_skip2_MI = 0.656–0.882`, `intra_word_FL|M = 0.072–0.088`, `ed1_lag5 = 3.04%–4.50%`.
+3. **Distributional Homophone-Context Rank & Spectral Bipartiteness**:
+   - Real 1730s **Copiale Homophonic Cipher** (`K=85`) compresses to `EffR/K = 0.177` (`eff_rank = 15.0`, `50.6%` symbols with `cos > 0.85` homophones, matching plaintext German `0.182`).
+   - Voynich's effective SVD transition rank stays **invariant at `5.1–6.7`** across every alphabet from `K=20` (EVA `EffR=6.7`) to `K=52` (v101 `EffR=5.1`, where `82.7%` of glyphs are contextually redundant allographs), while exhibiting the highest spectral bipartiteness (`BipEig = 1.614–1.644`) of any tested system.
 
 ## v0.6 Methodological Frontier (`voynich-bench frontier`)
 
@@ -104,6 +119,10 @@ pip install -e .
 # Run the full 14-constraint v2 benchmark across all 19 systems
 voynich-bench run --corpora-dir data/corpora --output results/benchmark_results.json
 
+# Run the v0.7.0 zero-GPU natural experiments, 5 independent transliterations & homophone-rank audit
+voynich-bench natural --corpora-dir data/corpora --output results/natural_experiments.json
+python3 scripts/run_v07_audit.py
+
 # Run the v0.6.0 methodological frontier audits (representations, blind residuals, historical controls, cipher Pareto)
 voynich-bench frontier --corpora-dir data/corpora --output-dir results --workers 8
 python3 scripts/run_v06_audit.py --workers 8
@@ -130,7 +149,7 @@ python3 -m voynich_bench.optimizer --workers 8 --restarts 12 --generations 25 --
 python3 scripts/generate_figures.py
 python3 scripts/build_leaderboard_html.py
 
-# Run all 27 unit tests (incl. lossless round-trip decoding, IVTFF fragility, physical char-wrap, historical controls, and parallel determinism)
+# Run all 29 unit tests (incl. drawing-gap causal audit, 5 independent IVTFF transliterations, homophone rank, lossless decoding, and parallel determinism)
 python3 -m unittest discover -s tests -v
 ```
 
