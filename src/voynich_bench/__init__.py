@@ -19,7 +19,9 @@ from voynich_bench.generators import (
 )
 from voynich_bench.heldout import (
     compute_heldout_audit,
+    compute_voynich_heldout_confounders,
     evaluate_chained_grille_multiseed,
+    evaluate_generator_heldout_multiseed,
 )
 from voynich_bench.metrics import (
     CORE_TOLERANCES,
@@ -35,7 +37,7 @@ from voynich_bench.parser import (
 )
 from voynich_bench.stratification import compute_stratification
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 __all__ = [
     "__version__",
@@ -49,7 +51,9 @@ __all__ = [
     "compute_voynich_calibration",
     "compute_transcription_sensitivity",
     "compute_heldout_audit",
+    "compute_voynich_heldout_confounders",
     "evaluate_chained_grille_multiseed",
+    "evaluate_generator_heldout_multiseed",
     "CORE_TOLERANCES",
     "V2_TOLERANCES",
     "gen_monoalphabetic_cipher",

@@ -38,7 +38,20 @@ from voynich_bench import (
 )
 from voynich_bench.cli import main as cli_main
 from voynich_bench.generators import TARGET_WORDS
-from voynich_bench.optimizer import MedievalParams, ParameterizedMedievalGenerator
+from voynich_bench.heldout import (
+    _pair_mi,
+    _word_bigram_mi_from_ids,
+    evaluate_chained_grille_multiseed,
+)
+from voynich_bench.metrics import (
+    _boundary_char_mi,
+    _char_entropies,
+    _encode_boundary_chars,
+    _encode_word_ids,
+    _mi_from_int_pairs,
+    _page_mi,
+)
+from voynich_bench.optimizer import MedievalParams, ParameterizedMedievalGenerator, run_adversarial_evolution
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CORPORA_DIR = REPO_ROOT / "data" / "corpora"
@@ -386,7 +399,7 @@ class TestRealCorporaAndCLI(unittest.TestCase):
         self.assertLess(h_hoax["line_init_final_len_ratio"], 1.02)
 
     def test_cli_eval_json(self) -> None:
-        self.assertEqual(__version__, "0.4.0")
+        self.assertEqual(__version__, "0.5.0")
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "tiny.txt"
             p.write_text(" ".join(["daiin", "chol", "shol", "qokain", "chedy"] * 60), encoding="utf-8")
@@ -406,6 +419,116 @@ class TestRealCorporaAndCLI(unittest.TestCase):
             out_table = buf_no_score.getvalue()
             self.assertIn("N/A", out_table)
             self.assertNotIn("REF", out_table)
+
+
+class TestV05StatisticalGatesAndDeterminism(unittest.TestCase):
+    def test_vectorized_metrics_match_pure_python_reference(self) -> None:
+        from collections import Counter
+        import math
+
+        sample_ascii = ["qokain", "chedy", "daiin", "shol", "otar", "qokeedy", "chedy", "aiin"] * 40
+        sample_unicode = ["über", "straße", "café", "naïve", "λόγος", "über", "café"] * 30
+
+        def ref_ent(ws: list[str]) -> tuple[float, float, float]:
+            seq = " ".join(ws)
+            n = len(seq)
+            def ent(c: Counter, tot: int) -> float:
+                return -sum((v / tot) * math.log2(v / tot) for v in c.values() if v > 0)
+            h1 = ent(Counter(seq), n)
+            h2 = max(0.0, ent(Counter(zip(seq[:-1], seq[1:])), n - 1) - ent(Counter(seq[:-1]), n - 1))
+            h3 = max(0.0, ent(Counter(zip(seq[:-2], seq[1:-1], seq[2:])), n - 2) - ent(Counter(zip(seq[:-2], seq[1:-1])), n - 2))
+            return h1, h2, h3
+
+        for corpus in (sample_ascii, sample_unicode):
+            got = _char_entropies(corpus)
+            exp = ref_ent(corpus)
+            for a, b in zip(got, exp):
+                self.assertAlmostEqual(a, b, delta=1e-12)
+
+        # Reference boundary MI via _pair_mi
+        ref_bmi = _pair_mi([(a[-1], b[0]) for a, b in zip(sample_ascii[:-1], sample_ascii[1:])])
+        self.assertAlmostEqual(_boundary_char_mi(sample_ascii), ref_bmi, delta=1e-12)
+
+        # Reference word bigram MI
+        wids, v = _encode_word_ids(sample_ascii)
+        ref_wb = _pair_mi(list(zip(sample_ascii[:-1], sample_ascii[1:])))
+        self.assertAlmostEqual(_word_bigram_mi_from_ids(wids, v), ref_wb, delta=1e-12)
+
+        # Reference page MI
+        k_pages = 8
+        sz = len(sample_ascii) // k_pages
+        trimmed = sample_ascii[: sz * k_pages]
+        wt = Counter(trimmed)
+        ref_pmi = 0.0
+        for p in range(k_pages):
+            pc = Counter(trimmed[p * sz : (p + 1) * sz])
+            for w, cnt in pc.items():
+                p_wp = cnt / len(trimmed)
+                ref_pmi += p_wp * math.log2(p_wp / ((wt[w] / len(trimmed)) * (1.0 / k_pages)))
+        self.assertAlmostEqual(_page_mi(sample_ascii, k_pages), ref_pmi, delta=1e-12)
+
+    def test_iid_null_recovery_and_pvalue_calibration(self) -> None:
+        rng = np.random.default_rng(1234)
+        vocab = [f"{a}{b}{c}" for a in "abcdefghij" for b in "aeiou" for c in "klmnrst"]
+        words = [vocab[int(i)] for i in rng.integers(0, len(vocab), size=12000)]
+        lines = [words[i : i + 8] for i in range(0, len(words), 8)]
+        h = compute_heldout_audit(words, lines, seed=42, n_shuffles=40, n_bmi_shuffles=60, workers=1)
+
+        # Bias-corrected excess MI must recover ~0 on i.i.d. text regardless of within/cross sample-size ratio
+        self.assertLess(abs(h["excess_within_line_bmi"]), 0.01)
+        self.assertLess(abs(h["excess_cross_line_bmi"]), 0.01)
+        self.assertLess(abs(h["bmi_line_reset_drop"]), 0.01)
+        self.assertLess(abs(h["word_len_lag1_autocorr"]), 0.03)
+
+        # Permutation p-value calibration under the null (60 independent null draws x 49 perms)
+        ends, starts, k = _encode_boundary_chars(words[:2000])
+        pvals = []
+        for _ in range(60):
+            obs_p = rng.permutation(len(ends))
+            obs_mi = _mi_from_int_pairs(ends[obs_p[:-1]], starts[obs_p[1:]], k, k)
+            exceed = 0
+            for _ in range(49):
+                p = rng.permutation(len(ends))
+                if _mi_from_int_pairs(ends[p[:-1]], starts[p[1:]], k, k) >= obs_mi:
+                    exceed += 1
+            pvals.append((exceed + 1) / 50.0)
+        mean_p = float(np.mean(pvals))
+        self.assertGreater(mean_p, 0.35)
+        self.assertLess(mean_p, 0.65)
+        self.assertLessEqual(float(np.mean(np.array(pvals) <= 0.05)), 0.15)
+
+    @unittest.skipUnless(REAL_VOYNICH.exists(), "Real ZL3b-n.txt not present")
+    def test_parallel_determinism_workers_1_vs_2(self) -> None:
+        parsed = parse_voynich_ivtff(REAL_VOYNICH)
+        c1 = compute_voynich_calibration(
+            parsed, n_bootstrap=6, n_subsamples=6, n_permutations=600, n_stratified_permutations=40, seed=42, workers=1
+        )
+        c2 = compute_voynich_calibration(
+            parsed, n_bootstrap=6, n_subsamples=6, n_permutations=600, n_stratified_permutations=40, seed=42, workers=2
+        )
+        c1["config"]["workers"] = c2["config"]["workers"] = 0
+        self.assertEqual(c1, c2)
+
+        h1 = compute_heldout_audit(parsed["words"], parsed["lines"], seed=42, n_shuffles=220, n_bmi_shuffles=20, workers=1)
+        h2 = compute_heldout_audit(parsed["words"], parsed["lines"], seed=42, n_shuffles=220, n_bmi_shuffles=20, workers=2)
+        self.assertEqual(h1, h2)
+
+        vm = compute_all_metrics(parsed["words"], lines=parsed["lines"], seed=42)
+        m1 = evaluate_chained_grille_multiseed(vm, seeds=(0, 1, 2, 3), n_words=4000, workers=1)
+        m2 = evaluate_chained_grille_multiseed(vm, seeds=(0, 1, 2, 3), n_words=4000, workers=2)
+        self.assertEqual(m1, m2)
+
+        e1 = run_adversarial_evolution(
+            vm, n_generations=2, pop_size=4, seed=42, search_words=3000, full_words=3000,
+            eval_seeds=(10, 11, 12, 13), n_restarts=2, crn_k=2, workers=1
+        )
+        e2 = run_adversarial_evolution(
+            vm, n_generations=2, pop_size=4, seed=42, search_words=3000, full_words=3000,
+            eval_seeds=(10, 11, 12, 13), n_restarts=2, crn_k=2, workers=2
+        )
+        e1["config"]["workers"] = e2["config"]["workers"] = 0
+        e1["config"]["elapsed_seconds"] = e2["config"]["elapsed_seconds"] = 0.0
+        self.assertEqual(e1, e2)
 
 
 if __name__ == "__main__":

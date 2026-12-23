@@ -2,7 +2,7 @@
   "seed": 42,
   "voynich_reference": {
     "h1_char": 3.869699375503208,
-    "h2_cond": 2.150561377422065,
+    "h2_cond": 2.1505613774220653,
     "h3_cond": 1.891879627386535,
     "zipf_alpha": -1.0754657072158273,
     "zipf_len_freq_corr": -0.265768682299306,
@@ -15,8 +15,8 @@
     "adj_quasi_rep_pct": 3.6658885097868197,
     "line_end_enrichment": 19.856486344537817,
     "line_start_enrichment": 14.817460317460316,
-    "excess_page_mi": 0.32352111093370217,
-    "excess_boundary_mi": 0.15741632325225588
+    "excess_page_mi": 0.32352111093370617,
+    "excess_boundary_mi": 0.1574163232522559
   },
   "variants": {
     "naibbe_vanilla_latin": {
@@ -26,8 +26,8 @@
       "tokens": 38982,
       "types": 5922,
       "metrics": {
-        "h1_char": 3.884209373310778,
-        "h2_cond": 2.105206062159878,
+        "h1_char": 3.8842093733107776,
+        "h2_cond": 2.105206062159877,
         "h3_cond": 1.8143726433861378,
         "zipf_alpha": -0.906974116819746,
         "zipf_len_freq_corr": -0.2147986912377447,
@@ -40,18 +40,18 @@
         "adj_quasi_rep_pct": 1.0774479874810805,
         "line_end_enrichment": 1.150412801048445,
         "line_start_enrichment": 1.0949453942027696,
-        "excess_page_mi": -0.0008653771940689836,
-        "excess_boundary_mi": 0.002310836640858198
+        "excess_page_mi": -0.0008653771940778654,
+        "excess_boundary_mi": 0.00231083664085816
       },
       "v1_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.105206062159878,
-            "voynich": 2.150561377422065,
-            "diff": -0.045355315262186835,
+            "candidate": 2.105206062159877,
+            "voynich": 2.1505613774220653,
+            "diff": -0.04535531526218817,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.18142126104874734
+            "norm_distance": 0.18142126104875267
           },
           "h3_cond": {
             "candidate": 1.8143726433861378,
@@ -118,28 +118,28 @@
             "norm_distance": 1.849587198951555
           },
           "excess_page_mi": {
-            "candidate": -0.0008653771940689836,
-            "voynich": 0.32352111093370217,
-            "diff": -0.32438648812777116,
+            "candidate": -0.0008653771940778654,
+            "voynich": 0.32352111093370617,
+            "diff": -0.32438648812778403,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.703220734398093
+            "norm_distance": 2.7032207343982004
           }
         },
         "passed_count": 5,
         "total_tests": 10,
         "survival_score": 50.0,
-        "z_distance": 1.3844161280494474
+        "z_distance": 1.3844161280494685
       },
       "v2_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.105206062159878,
-            "voynich": 2.150561377422065,
-            "diff": -0.045355315262186835,
+            "candidate": 2.105206062159877,
+            "voynich": 2.1505613774220653,
+            "diff": -0.04535531526218817,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.18142126104874734
+            "norm_distance": 0.18142126104875267
           },
           "h3_cond": {
             "candidate": 1.8143726433861378,
@@ -206,12 +206,12 @@
             "norm_distance": 1.849587198951555
           },
           "excess_page_mi": {
-            "candidate": -0.0008653771940689836,
-            "voynich": 0.32352111093370217,
-            "diff": -0.32438648812777116,
+            "candidate": -0.0008653771940778654,
+            "voynich": 0.32352111093370617,
+            "diff": -0.32438648812778403,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.703220734398093
+            "norm_distance": 2.7032207343982004
           },
           "zipf_len_freq_corr": {
             "candidate": -0.2147986912377447,
@@ -230,12 +230,12 @@
             "norm_distance": 0.1485248200611337
           },
           "excess_boundary_mi": {
-            "candidate": 0.002310836640858198,
-            "voynich": 0.15741632325225588,
-            "diff": -0.15510548661139767,
+            "candidate": 0.00231083664085816,
+            "voynich": 0.1574163232522559,
+            "diff": -0.15510548661139775,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.1021097322279534
+            "norm_distance": 3.1021097322279547
           },
           "line_start_enrichment": {
             "candidate": 1.0949453942027696,
@@ -249,7 +249,7 @@
         "passed_count": 7,
         "total_tests": 14,
         "survival_score": 50.0,
-        "z_distance": 1.5249337601436983
+        "z_distance": 1.524933760143712
       },
       "v2_failed": [
         "heaps_beta",
@@ -268,9 +268,9 @@
       "tokens": 38982,
       "types": 5704,
       "metrics": {
-        "h1_char": 3.8875748250298474,
+        "h1_char": 3.887574825029847,
         "h2_cond": 2.1219340313500967,
-        "h3_cond": 1.830884794174513,
+        "h3_cond": 1.830884794174512,
         "zipf_alpha": -0.9088998608870175,
         "zipf_len_freq_corr": -0.16695299025391294,
         "heaps_beta": 0.5702726362914627,
@@ -282,26 +282,26 @@
         "adj_quasi_rep_pct": 1.1723660244734615,
         "line_end_enrichment": 1.0704020040051798,
         "line_start_enrichment": 1.1650929744543668,
-        "excess_page_mi": 0.005025812470729196,
-        "excess_boundary_mi": 0.002591458296578833
+        "excess_page_mi": 0.005025812470732305,
+        "excess_boundary_mi": 0.002591458296578859
       },
       "v1_score": {
         "tests": {
           "h2_cond": {
             "candidate": 2.1219340313500967,
-            "voynich": 2.150561377422065,
-            "diff": -0.02862734607196815,
+            "voynich": 2.1505613774220653,
+            "diff": -0.028627346071968596,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.1145093842878726
+            "norm_distance": 0.11450938428787438
           },
           "h3_cond": {
-            "candidate": 1.830884794174513,
+            "candidate": 1.830884794174512,
             "voynich": 1.891879627386535,
-            "diff": -0.06099483321202204,
+            "diff": -0.060994833212022925,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.24397933284808815
+            "norm_distance": 0.2439793328480917
           },
           "zipf_alpha": {
             "candidate": -0.9088998608870175,
@@ -360,36 +360,36 @@
             "norm_distance": 1.9295979959948202
           },
           "excess_page_mi": {
-            "candidate": 0.005025812470729196,
-            "voynich": 0.32352111093370217,
-            "diff": -0.318495298462973,
+            "candidate": 0.005025812470732305,
+            "voynich": 0.32352111093370617,
+            "diff": -0.31849529846297386,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.6541274871914418
+            "norm_distance": 2.654127487191449
           }
         },
         "passed_count": 5,
         "total_tests": 10,
         "survival_score": 50.0,
-        "z_distance": 1.3653389946582137
+        "z_distance": 1.365338994658215
       },
       "v2_score": {
         "tests": {
           "h2_cond": {
             "candidate": 2.1219340313500967,
-            "voynich": 2.150561377422065,
-            "diff": -0.02862734607196815,
+            "voynich": 2.1505613774220653,
+            "diff": -0.028627346071968596,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.1145093842878726
+            "norm_distance": 0.11450938428787438
           },
           "h3_cond": {
-            "candidate": 1.830884794174513,
+            "candidate": 1.830884794174512,
             "voynich": 1.891879627386535,
-            "diff": -0.06099483321202204,
+            "diff": -0.060994833212022925,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.24397933284808815
+            "norm_distance": 0.2439793328480917
           },
           "zipf_alpha": {
             "candidate": -0.9088998608870175,
@@ -448,12 +448,12 @@
             "norm_distance": 1.9295979959948202
           },
           "excess_page_mi": {
-            "candidate": 0.005025812470729196,
-            "voynich": 0.32352111093370217,
-            "diff": -0.318495298462973,
+            "candidate": 0.005025812470732305,
+            "voynich": 0.32352111093370617,
+            "diff": -0.31849529846297386,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.6541274871914418
+            "norm_distance": 2.654127487191449
           },
           "zipf_len_freq_corr": {
             "candidate": -0.16695299025391294,
@@ -472,8 +472,8 @@
             "norm_distance": 0.06999481820468523
           },
           "excess_boundary_mi": {
-            "candidate": 0.002591458296578833,
-            "voynich": 0.15741632325225588,
+            "candidate": 0.002591458296578859,
+            "voynich": 0.1574163232522559,
             "diff": -0.15482486495567704,
             "rule": "\u00b10.05",
             "passed": false,
@@ -491,7 +491,7 @@
         "passed_count": 7,
         "total_tests": 14,
         "survival_score": 50.0,
-        "z_distance": 1.5126977767618697
+        "z_distance": 1.5126977767618708
       },
       "v2_failed": [
         "heaps_beta",
@@ -511,7 +511,7 @@
       "types": 6171,
       "metrics": {
         "h1_char": 3.886526772903451,
-        "h2_cond": 2.1435702225136493,
+        "h2_cond": 2.1435702225136475,
         "h3_cond": 1.8475394368245448,
         "zipf_alpha": -0.9121089308010744,
         "zipf_len_freq_corr": -0.16944718230798622,
@@ -524,18 +524,18 @@
         "adj_quasi_rep_pct": 1.0877093968856621,
         "line_end_enrichment": 1.097622015649951,
         "line_start_enrichment": 1.0877559973694577,
-        "excess_page_mi": 0.043938641740988604,
-        "excess_boundary_mi": 0.0022467289111035385
+        "excess_page_mi": 0.04393864174098239,
+        "excess_boundary_mi": 0.0022467289111035207
       },
       "v1_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.1435702225136493,
-            "voynich": 2.150561377422065,
-            "diff": -0.00699115490841562,
+            "candidate": 2.1435702225136475,
+            "voynich": 2.1505613774220653,
+            "diff": -0.00699115490841784,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.02796461963366248
+            "norm_distance": 0.02796461963367136
           },
           "h3_cond": {
             "candidate": 1.8475394368245448,
@@ -602,28 +602,28 @@
             "norm_distance": 1.902377984350049
           },
           "excess_page_mi": {
-            "candidate": 0.043938641740988604,
-            "voynich": 0.32352111093370217,
-            "diff": -0.27958246919271357,
+            "candidate": 0.04393864174098239,
+            "voynich": 0.32352111093370617,
+            "diff": -0.2795824691927238,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.32985390993928
+            "norm_distance": 2.329853909939365
           }
         },
         "passed_count": 5,
         "total_tests": 10,
         "survival_score": 50.0,
-        "z_distance": 1.2945863157997226
+        "z_distance": 1.294586315799738
       },
       "v2_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.1435702225136493,
-            "voynich": 2.150561377422065,
-            "diff": -0.00699115490841562,
+            "candidate": 2.1435702225136475,
+            "voynich": 2.1505613774220653,
+            "diff": -0.00699115490841784,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.02796461963366248
+            "norm_distance": 0.02796461963367136
           },
           "h3_cond": {
             "candidate": 1.8475394368245448,
@@ -690,12 +690,12 @@
             "norm_distance": 1.902377984350049
           },
           "excess_page_mi": {
-            "candidate": 0.043938641740988604,
-            "voynich": 0.32352111093370217,
-            "diff": -0.27958246919271357,
+            "candidate": 0.04393864174098239,
+            "voynich": 0.32352111093370617,
+            "diff": -0.2795824691927238,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.32985390993928
+            "norm_distance": 2.329853909939365
           },
           "zipf_len_freq_corr": {
             "candidate": -0.16944718230798622,
@@ -714,12 +714,12 @@
             "norm_distance": 0.14804715923583633
           },
           "excess_boundary_mi": {
-            "candidate": 0.0022467289111035385,
-            "voynich": 0.15741632325225588,
-            "diff": -0.15516959434115235,
+            "candidate": 0.0022467289111035207,
+            "voynich": 0.1574163232522559,
+            "diff": -0.15516959434115238,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.103391886823047
+            "norm_distance": 3.1033918868230472
           },
           "line_start_enrichment": {
             "candidate": 1.0877559973694577,
@@ -733,7 +733,7 @@
         "passed_count": 7,
         "total_tests": 14,
         "survival_score": 50.0,
-        "z_distance": 1.4755512684413072
+        "z_distance": 1.4755512684413168
       },
       "v2_failed": [
         "heaps_beta",
@@ -752,9 +752,9 @@
       "tokens": 38982,
       "types": 5897,
       "metrics": {
-        "h1_char": 3.8855955453425746,
-        "h2_cond": 2.1598129410478673,
-        "h3_cond": 1.8632556330758208,
+        "h1_char": 3.885595545342574,
+        "h2_cond": 2.159812941047866,
+        "h3_cond": 1.863255633075819,
         "zipf_alpha": -0.8989104788742063,
         "zipf_len_freq_corr": -0.11272041515102982,
         "heaps_beta": 0.5855990347079805,
@@ -766,26 +766,26 @@
         "adj_quasi_rep_pct": 1.1236243298016984,
         "line_end_enrichment": 1.1185361618313656,
         "line_start_enrichment": 1.1766181249126588,
-        "excess_page_mi": 0.04853908494712744,
-        "excess_boundary_mi": 0.0034303238279849092
+        "excess_page_mi": 0.04853908494713055,
+        "excess_boundary_mi": 0.0034303238279848945
       },
       "v1_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.1598129410478673,
-            "voynich": 2.150561377422065,
-            "diff": 0.009251563625802373,
+            "candidate": 2.159812941047866,
+            "voynich": 2.1505613774220653,
+            "diff": 0.009251563625800596,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.03700625450320949
+            "norm_distance": 0.037006254503202385
           },
           "h3_cond": {
-            "candidate": 1.8632556330758208,
+            "candidate": 1.863255633075819,
             "voynich": 1.891879627386535,
-            "diff": -0.028623994310714274,
+            "diff": -0.02862399431071605,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.1144959772428571
+            "norm_distance": 0.1144959772428642
           },
           "zipf_alpha": {
             "candidate": -0.8989104788742063,
@@ -844,36 +844,36 @@
             "norm_distance": 1.8814638381686344
           },
           "excess_page_mi": {
-            "candidate": 0.04853908494712744,
-            "voynich": 0.32352111093370217,
-            "diff": -0.27498202598657473,
+            "candidate": 0.04853908494713055,
+            "voynich": 0.32352111093370617,
+            "diff": -0.2749820259865756,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.291516883221456
+            "norm_distance": 2.2915168832214636
           }
         },
         "passed_count": 5,
         "total_tests": 10,
         "survival_score": 50.0,
-        "z_distance": 1.2774719303853845
+        "z_distance": 1.2774719303853859
       },
       "v2_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.1598129410478673,
-            "voynich": 2.150561377422065,
-            "diff": 0.009251563625802373,
+            "candidate": 2.159812941047866,
+            "voynich": 2.1505613774220653,
+            "diff": 0.009251563625800596,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.03700625450320949
+            "norm_distance": 0.037006254503202385
           },
           "h3_cond": {
-            "candidate": 1.8632556330758208,
+            "candidate": 1.863255633075819,
             "voynich": 1.891879627386535,
-            "diff": -0.028623994310714274,
+            "diff": -0.02862399431071605,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.1144959772428571
+            "norm_distance": 0.1144959772428642
           },
           "zipf_alpha": {
             "candidate": -0.8989104788742063,
@@ -932,12 +932,12 @@
             "norm_distance": 1.8814638381686344
           },
           "excess_page_mi": {
-            "candidate": 0.04853908494712744,
-            "voynich": 0.32352111093370217,
-            "diff": -0.27498202598657473,
+            "candidate": 0.04853908494713055,
+            "voynich": 0.32352111093370617,
+            "diff": -0.2749820259865756,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.291516883221456
+            "norm_distance": 2.2915168832214636
           },
           "zipf_len_freq_corr": {
             "candidate": -0.11272041515102982,
@@ -956,12 +956,12 @@
             "norm_distance": 0.025740263543389152
           },
           "excess_boundary_mi": {
-            "candidate": 0.0034303238279849092,
-            "voynich": 0.15741632325225588,
-            "diff": -0.15398599942427096,
+            "candidate": 0.0034303238279848945,
+            "voynich": 0.1574163232522559,
+            "diff": -0.15398599942427102,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.079719988485419
+            "norm_distance": 3.07971998848542
           },
           "line_start_enrichment": {
             "candidate": 1.1766181249126588,
@@ -975,7 +975,7 @@
         "passed_count": 6,
         "total_tests": 14,
         "survival_score": 42.857142857142854,
-        "z_distance": 1.468003043423911
+        "z_distance": 1.468003043423912
       },
       "v2_failed": [
         "heaps_beta",
@@ -995,9 +995,9 @@
       "tokens": 38982,
       "types": 6194,
       "metrics": {
-        "h1_char": 3.9003463450326956,
-        "h2_cond": 2.1946393103833617,
-        "h3_cond": 1.893162145101284,
+        "h1_char": 3.900346345032695,
+        "h2_cond": 2.194639310383362,
+        "h3_cond": 1.8931621451012832,
         "zipf_alpha": -0.8981201417570946,
         "zipf_len_freq_corr": -0.055327018601358156,
         "heaps_beta": 0.6007524944793428,
@@ -1009,26 +1009,26 @@
         "adj_quasi_rep_pct": 0.908134732305482,
         "line_end_enrichment": 1.1006817295773192,
         "line_start_enrichment": 1.0625399887082805,
-        "excess_page_mi": 0.0956258555856695,
-        "excess_boundary_mi": 0.0034817243792492885
+        "excess_page_mi": 0.09562585558565218,
+        "excess_boundary_mi": 0.003481724379249299
       },
       "v1_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.1946393103833617,
-            "voynich": 2.150561377422065,
+            "candidate": 2.194639310383362,
+            "voynich": 2.1505613774220653,
             "diff": 0.044077932961296806,
             "rule": "\u00b10.25",
             "passed": true,
             "norm_distance": 0.17631173184518723
           },
           "h3_cond": {
-            "candidate": 1.893162145101284,
+            "candidate": 1.8931621451012832,
             "voynich": 1.891879627386535,
-            "diff": 0.0012825177147490763,
+            "diff": 0.001282517714748188,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.005130070858996305
+            "norm_distance": 0.005130070858992752
           },
           "zipf_alpha": {
             "candidate": -0.8981201417570946,
@@ -1087,36 +1087,36 @@
             "norm_distance": 1.8993182704226808
           },
           "excess_page_mi": {
-            "candidate": 0.0956258555856695,
-            "voynich": 0.32352111093370217,
-            "diff": -0.22789525534803268,
+            "candidate": 0.09562585558565218,
+            "voynich": 0.32352111093370617,
+            "diff": -0.227895255348054,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 1.8991271279002724
+            "norm_distance": 1.89912712790045
           }
         },
         "passed_count": 5,
         "total_tests": 10,
         "survival_score": 50.0,
-        "z_distance": 1.2223101422942928
+        "z_distance": 1.2223101422943203
       },
       "v2_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.1946393103833617,
-            "voynich": 2.150561377422065,
+            "candidate": 2.194639310383362,
+            "voynich": 2.1505613774220653,
             "diff": 0.044077932961296806,
             "rule": "\u00b10.25",
             "passed": true,
             "norm_distance": 0.17631173184518723
           },
           "h3_cond": {
-            "candidate": 1.893162145101284,
+            "candidate": 1.8931621451012832,
             "voynich": 1.891879627386535,
-            "diff": 0.0012825177147490763,
+            "diff": 0.001282517714748188,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.005130070858996305
+            "norm_distance": 0.005130070858992752
           },
           "zipf_alpha": {
             "candidate": -0.8981201417570946,
@@ -1175,12 +1175,12 @@
             "norm_distance": 1.8993182704226808
           },
           "excess_page_mi": {
-            "candidate": 0.0956258555856695,
-            "voynich": 0.32352111093370217,
-            "diff": -0.22789525534803268,
+            "candidate": 0.09562585558565218,
+            "voynich": 0.32352111093370617,
+            "diff": -0.227895255348054,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 1.8991271279002724
+            "norm_distance": 1.89912712790045
           },
           "zipf_len_freq_corr": {
             "candidate": -0.055327018601358156,
@@ -1199,12 +1199,12 @@
             "norm_distance": 0.06992808195255298
           },
           "excess_boundary_mi": {
-            "candidate": 0.0034817243792492885,
-            "voynich": 0.15741632325225588,
-            "diff": -0.1539345988730066,
+            "candidate": 0.003481724379249299,
+            "voynich": 0.1574163232522559,
+            "diff": -0.15393459887300662,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.0786919774601316
+            "norm_distance": 3.078691977460132
           },
           "line_start_enrichment": {
             "candidate": 1.0625399887082805,
@@ -1218,7 +1218,7 @@
         "passed_count": 6,
         "total_tests": 14,
         "survival_score": 42.857142857142854,
-        "z_distance": 1.4673995322702502
+        "z_distance": 1.4673995322702666
       },
       "v2_failed": [
         "heaps_beta",
@@ -1239,8 +1239,8 @@
       "types": 6149,
       "metrics": {
         "h1_char": 3.8935505274577515,
-        "h2_cond": 2.162871090325881,
-        "h3_cond": 1.868902426508793,
+        "h2_cond": 2.1628710903258814,
+        "h3_cond": 1.8689024265087921,
         "zipf_alpha": -0.8924126913003768,
         "zipf_len_freq_corr": -0.10093009660616539,
         "heaps_beta": 0.5922116239950072,
@@ -1252,26 +1252,26 @@
         "adj_quasi_rep_pct": 1.0877093968856621,
         "line_end_enrichment": 3.9578831105901413,
         "line_start_enrichment": 1.105940795438313,
-        "excess_page_mi": 0.04818409790486644,
-        "excess_boundary_mi": 0.003258900548354616
+        "excess_page_mi": 0.048184097904871326,
+        "excess_boundary_mi": 0.00325890054835462
       },
       "v1_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.162871090325881,
-            "voynich": 2.150561377422065,
+            "candidate": 2.1628710903258814,
+            "voynich": 2.1505613774220653,
             "diff": 0.012309712903816106,
             "rule": "\u00b10.25",
             "passed": true,
             "norm_distance": 0.04923885161526442
           },
           "h3_cond": {
-            "candidate": 1.868902426508793,
+            "candidate": 1.8689024265087921,
             "voynich": 1.891879627386535,
-            "diff": -0.02297720087774202,
+            "diff": -0.02297720087774291,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.09190880351096808
+            "norm_distance": 0.09190880351097164
           },
           "zipf_alpha": {
             "candidate": -0.8924126913003768,
@@ -1330,36 +1330,36 @@
             "norm_distance": 0.0
           },
           "excess_page_mi": {
-            "candidate": 0.04818409790486644,
-            "voynich": 0.32352111093370217,
-            "diff": -0.27533701302883573,
+            "candidate": 0.048184097904871326,
+            "voynich": 0.32352111093370617,
+            "diff": -0.27533701302883484,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.2944751085736312
+            "norm_distance": 2.2944751085736237
           }
         },
         "passed_count": 6,
         "total_tests": 10,
         "survival_score": 60.0,
-        "z_distance": 1.1316761192858835
+        "z_distance": 1.131676119285882
       },
       "v2_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.162871090325881,
-            "voynich": 2.150561377422065,
+            "candidate": 2.1628710903258814,
+            "voynich": 2.1505613774220653,
             "diff": 0.012309712903816106,
             "rule": "\u00b10.25",
             "passed": true,
             "norm_distance": 0.04923885161526442
           },
           "h3_cond": {
-            "candidate": 1.868902426508793,
+            "candidate": 1.8689024265087921,
             "voynich": 1.891879627386535,
-            "diff": -0.02297720087774202,
+            "diff": -0.02297720087774291,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.09190880351096808
+            "norm_distance": 0.09190880351097164
           },
           "zipf_alpha": {
             "candidate": -0.8924126913003768,
@@ -1418,12 +1418,12 @@
             "norm_distance": 0.0
           },
           "excess_page_mi": {
-            "candidate": 0.04818409790486644,
-            "voynich": 0.32352111093370217,
-            "diff": -0.27533701302883573,
+            "candidate": 0.048184097904871326,
+            "voynich": 0.32352111093370617,
+            "diff": -0.27533701302883484,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.2944751085736312
+            "norm_distance": 2.2944751085736237
           },
           "zipf_len_freq_corr": {
             "candidate": -0.10093009660616539,
@@ -1442,12 +1442,12 @@
             "norm_distance": 0.10922799328096267
           },
           "excess_boundary_mi": {
-            "candidate": 0.003258900548354616,
-            "voynich": 0.15741632325225588,
-            "diff": -0.15415742270390126,
+            "candidate": 0.00325890054835462,
+            "voynich": 0.1574163232522559,
+            "diff": -0.1541574227039013,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.083148454078025
+            "norm_distance": 3.0831484540780254
           },
           "line_start_enrichment": {
             "candidate": 1.105940795438313,
@@ -1461,7 +1461,7 @@
         "passed_count": 7,
         "total_tests": 14,
         "survival_score": 50.0,
-        "z_distance": 1.3918060608060832
+        "z_distance": 1.3918060608060823
       },
       "v2_failed": [
         "heaps_beta",
@@ -1473,5 +1473,587 @@
         "line_start_enrichment"
       ]
     }
+  },
+  "multi_seed_summary": {
+    "n_seeds": 500,
+    "variants": {
+      "naibbe_vanilla_latin": {
+        "label": "Latin (Vanilla 78-card)",
+        "n_seeds": 500,
+        "section_decks": 1,
+        "line_end_m_prob": 0.0,
+        "stats": {
+          "v1_passed": {
+            "mean": 5.0,
+            "std": 0.0,
+            "ci95_low": 5.0,
+            "ci95_high": 5.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "v2_passed": {
+            "mean": 7.0,
+            "std": 0.0,
+            "ci95_low": 7.0,
+            "ci95_high": 7.0,
+            "min": 7.0,
+            "max": 7.0
+          },
+          "v2_z_distance": {
+            "mean": 1.51636,
+            "std": 0.01026,
+            "ci95_low": 1.49582,
+            "ci95_high": 1.53652,
+            "min": 1.48268,
+            "max": 1.54161
+          },
+          "excess_page_mi": {
+            "mean": 0.00037,
+            "std": 0.0041,
+            "ci95_low": -0.00725,
+            "ci95_high": 0.00831,
+            "min": -0.01181,
+            "max": 0.01392
+          },
+          "excess_boundary_mi": {
+            "mean": 0.00264,
+            "std": 0.00054,
+            "ci95_low": 0.00159,
+            "ci95_high": 0.00365,
+            "min": 0.00108,
+            "max": 0.00425
+          },
+          "h2_cond": {
+            "mean": 2.10299,
+            "std": 0.0031,
+            "ci95_low": 2.09639,
+            "ci95_high": 2.10913,
+            "min": 2.09413,
+            "max": 2.11188
+          },
+          "pos_rigidity": {
+            "mean": 0.58319,
+            "std": 0.00117,
+            "ci95_low": 0.58094,
+            "ci95_high": 0.58546,
+            "min": 0.58015,
+            "max": 0.58668
+          }
+        },
+        "failure_breakdown": {
+          "heaps_beta": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_exact_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_quasi_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_end_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_page_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_boundary_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_start_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          }
+        }
+      },
+      "naibbe_vanilla_italian": {
+        "label": "Italian (Vanilla 78-card)",
+        "n_seeds": 500,
+        "section_decks": 1,
+        "line_end_m_prob": 0.0,
+        "stats": {
+          "v1_passed": {
+            "mean": 5.0,
+            "std": 0.0,
+            "ci95_low": 5.0,
+            "ci95_high": 5.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "v2_passed": {
+            "mean": 7.0,
+            "std": 0.0,
+            "ci95_low": 7.0,
+            "ci95_high": 7.0,
+            "min": 7.0,
+            "max": 7.0
+          },
+          "v2_z_distance": {
+            "mean": 1.52106,
+            "std": 0.01159,
+            "ci95_low": 1.49613,
+            "ci95_high": 1.54312,
+            "min": 1.48989,
+            "max": 1.54859
+          },
+          "excess_page_mi": {
+            "mean": 0.00223,
+            "std": 0.00435,
+            "ci95_low": -0.00651,
+            "ci95_high": 0.01104,
+            "min": -0.00915,
+            "max": 0.01776
+          },
+          "excess_boundary_mi": {
+            "mean": 0.00313,
+            "std": 0.00056,
+            "ci95_low": 0.00203,
+            "ci95_high": 0.0042,
+            "min": 0.00143,
+            "max": 0.00471
+          },
+          "h2_cond": {
+            "mean": 2.12002,
+            "std": 0.00294,
+            "ci95_low": 2.11438,
+            "ci95_high": 2.12629,
+            "min": 2.11145,
+            "max": 2.12882
+          },
+          "pos_rigidity": {
+            "mean": 0.57542,
+            "std": 0.00115,
+            "ci95_low": 0.57306,
+            "ci95_high": 0.57766,
+            "min": 0.57208,
+            "max": 0.57906
+          }
+        },
+        "failure_breakdown": {
+          "heaps_beta": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_exact_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_quasi_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_end_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_page_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_boundary_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_start_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          }
+        }
+      },
+      "naibbe_2sec_latin": {
+        "label": "Latin (2-Section Deck Shift)",
+        "n_seeds": 500,
+        "section_decks": 2,
+        "line_end_m_prob": 0.0,
+        "stats": {
+          "v1_passed": {
+            "mean": 5.0,
+            "std": 0.0,
+            "ci95_low": 5.0,
+            "ci95_high": 5.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "v2_passed": {
+            "mean": 7.0,
+            "std": 0.0,
+            "ci95_low": 7.0,
+            "ci95_high": 7.0,
+            "min": 7.0,
+            "max": 7.0
+          },
+          "v2_z_distance": {
+            "mean": 1.46335,
+            "std": 0.01124,
+            "ci95_low": 1.44149,
+            "ci95_high": 1.4819,
+            "min": 1.40542,
+            "max": 1.49045
+          },
+          "excess_page_mi": {
+            "mean": 0.0488,
+            "std": 0.0043,
+            "ci95_low": 0.041,
+            "ci95_high": 0.05724,
+            "min": 0.03266,
+            "max": 0.0621
+          },
+          "excess_boundary_mi": {
+            "mean": 0.00264,
+            "std": 0.00057,
+            "ci95_low": 0.00156,
+            "ci95_high": 0.00387,
+            "min": 0.00128,
+            "max": 0.00458
+          },
+          "h2_cond": {
+            "mean": 2.1422,
+            "std": 0.00314,
+            "ci95_low": 2.13593,
+            "ci95_high": 2.14842,
+            "min": 2.13078,
+            "max": 2.15178
+          },
+          "pos_rigidity": {
+            "mean": 0.56929,
+            "std": 0.00131,
+            "ci95_low": 0.56666,
+            "ci95_high": 0.57186,
+            "min": 0.5655,
+            "max": 0.57317
+          }
+        },
+        "failure_breakdown": {
+          "heaps_beta": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_exact_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_quasi_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_end_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_page_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_boundary_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_start_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          }
+        }
+      },
+      "naibbe_2sec_italian": {
+        "label": "Italian (2-Section Deck Shift)",
+        "n_seeds": 500,
+        "section_decks": 2,
+        "line_end_m_prob": 0.0,
+        "stats": {
+          "v1_passed": {
+            "mean": 5.0,
+            "std": 0.0,
+            "ci95_low": 5.0,
+            "ci95_high": 5.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "v2_passed": {
+            "mean": 6.68,
+            "std": 0.46694,
+            "ci95_low": 6.0,
+            "ci95_high": 7.0,
+            "min": 6.0,
+            "max": 7.0
+          },
+          "v2_z_distance": {
+            "mean": 1.47632,
+            "std": 0.01033,
+            "ci95_low": 1.45562,
+            "ci95_high": 1.49522,
+            "min": 1.44181,
+            "max": 1.50527
+          },
+          "excess_page_mi": {
+            "mean": 0.05007,
+            "std": 0.00454,
+            "ci95_low": 0.04168,
+            "ci95_high": 0.05864,
+            "min": 0.03843,
+            "max": 0.06472
+          },
+          "excess_boundary_mi": {
+            "mean": 0.00338,
+            "std": 0.00058,
+            "ci95_low": 0.00238,
+            "ci95_high": 0.00468,
+            "min": 0.00185,
+            "max": 0.00519
+          },
+          "h2_cond": {
+            "mean": 2.15661,
+            "std": 0.003,
+            "ci95_low": 2.15051,
+            "ci95_high": 2.16216,
+            "min": 2.14881,
+            "max": 2.16531
+          },
+          "pos_rigidity": {
+            "mean": 0.56184,
+            "std": 0.00119,
+            "ci95_low": 0.55954,
+            "ci95_high": 0.56419,
+            "min": 0.55837,
+            "max": 0.5658
+          }
+        },
+        "failure_breakdown": {
+          "heaps_beta": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_exact_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_quasi_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_end_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_page_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_boundary_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_start_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "zipf_len_freq_corr": {
+            "fail_count": 160,
+            "fail_rate": 0.32
+          }
+        }
+      },
+      "naibbe_5sec_italian": {
+        "label": "Italian (5-Section Deck Shift)",
+        "n_seeds": 500,
+        "section_decks": 5,
+        "line_end_m_prob": 0.0,
+        "stats": {
+          "v1_passed": {
+            "mean": 5.0,
+            "std": 0.0,
+            "ci95_low": 5.0,
+            "ci95_high": 5.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "v2_passed": {
+            "mean": 6.0,
+            "std": 0.0,
+            "ci95_low": 6.0,
+            "ci95_high": 6.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "v2_z_distance": {
+            "mean": 1.46107,
+            "std": 0.0121,
+            "ci95_low": 1.43801,
+            "ci95_high": 1.48525,
+            "min": 1.41166,
+            "max": 1.49991
+          },
+          "excess_page_mi": {
+            "mean": 0.09359,
+            "std": 0.00511,
+            "ci95_low": 0.08426,
+            "ci95_high": 0.10404,
+            "min": 0.07563,
+            "max": 0.10867
+          },
+          "excess_boundary_mi": {
+            "mean": 0.00312,
+            "std": 0.00061,
+            "ci95_low": 0.00202,
+            "ci95_high": 0.00447,
+            "min": 0.00123,
+            "max": 0.0052
+          },
+          "h2_cond": {
+            "mean": 2.1934,
+            "std": 0.00286,
+            "ci95_low": 2.18755,
+            "ci95_high": 2.19875,
+            "min": 2.184,
+            "max": 2.20207
+          },
+          "pos_rigidity": {
+            "mean": 0.55832,
+            "std": 0.00115,
+            "ci95_low": 0.55611,
+            "ci95_high": 0.56061,
+            "min": 0.55509,
+            "max": 0.56154
+          }
+        },
+        "failure_breakdown": {
+          "heaps_beta": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_exact_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_quasi_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_end_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_page_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "zipf_len_freq_corr": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_boundary_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_start_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          }
+        }
+      },
+      "naibbe_2sec_lineend_italian": {
+        "label": "Italian (2-Section + Line-End 'm')",
+        "n_seeds": 500,
+        "section_decks": 2,
+        "line_end_m_prob": 0.14,
+        "stats": {
+          "v1_passed": {
+            "mean": 6.0,
+            "std": 0.0,
+            "ci95_low": 6.0,
+            "ci95_high": 6.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "v2_passed": {
+            "mean": 7.84,
+            "std": 0.36697,
+            "ci95_low": 7.0,
+            "ci95_high": 8.0,
+            "min": 7.0,
+            "max": 8.0
+          },
+          "v2_z_distance": {
+            "mean": 1.38179,
+            "std": 0.01047,
+            "ci95_low": 1.36117,
+            "ci95_high": 1.40143,
+            "min": 1.34909,
+            "max": 1.4136
+          },
+          "excess_page_mi": {
+            "mean": 0.04904,
+            "std": 0.00426,
+            "ci95_low": 0.04086,
+            "ci95_high": 0.05777,
+            "min": 0.03863,
+            "max": 0.06419
+          },
+          "excess_boundary_mi": {
+            "mean": 0.00331,
+            "std": 0.0006,
+            "ci95_low": 0.00219,
+            "ci95_high": 0.00453,
+            "min": 0.00134,
+            "max": 0.00527
+          },
+          "h2_cond": {
+            "mean": 2.16644,
+            "std": 0.00298,
+            "ci95_low": 2.16077,
+            "ci95_high": 2.17235,
+            "min": 2.15711,
+            "max": 2.17731
+          },
+          "pos_rigidity": {
+            "mean": 0.56347,
+            "std": 0.00119,
+            "ci95_low": 0.56117,
+            "ci95_high": 0.56565,
+            "min": 0.55992,
+            "max": 0.56695
+          }
+        },
+        "failure_breakdown": {
+          "heaps_beta": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_exact_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "adj_quasi_rep_pct": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_page_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "excess_boundary_mi": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "line_start_enrichment": {
+            "fail_count": 500,
+            "fail_rate": 1.0
+          },
+          "zipf_len_freq_corr": {
+            "fail_count": 80,
+            "fail_rate": 0.16
+          }
+        }
+      }
+    }
+  },
+  "execution_meta": {
+    "elapsed_seconds": 90.79,
+    "workers": 8,
+    "mode": "full_v05"
   }
 }

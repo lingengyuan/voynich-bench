@@ -21,8 +21,8 @@ keywords:
   - information-theory
   - benchmark
 license: MIT
-version: "0.4.0"
-date-released: "2026-12-18"
+version: "0.5.0"
+date-released: "2026-12-23"
 references:
   - type: article
     authors:

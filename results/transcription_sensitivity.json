@@ -1,7 +1,7 @@
 {
   "voynich_eva": {
     "h1_char": 3.869699375503208,
-    "h2_cond": 2.150561377422065,
+    "h2_cond": 2.1505613774220653,
     "h3_cond": 1.891879627386535,
     "zipf_alpha": -1.0754657072158273,
     "zipf_len_freq_corr": -0.265768682299306,
@@ -14,8 +14,8 @@
     "adj_quasi_rep_pct": 3.6658885097868197,
     "line_end_enrichment": 19.856486344537817,
     "line_start_enrichment": 14.817460317460316,
-    "excess_page_mi": 0.32352111093370217,
-    "excess_boundary_mi": 0.15741632325225588
+    "excess_page_mi": 0.32352111093370617,
+    "excess_boundary_mi": 0.1574163232522559
   },
   "voynich_single_glyph": {
     "h1_char": 3.9579038431127747,
@@ -32,17 +32,17 @@
     "adj_quasi_rep_pct": 4.322618711680049,
     "line_end_enrichment": 19.856486344537817,
     "line_start_enrichment": 14.817460317460316,
-    "excess_page_mi": 0.32352111093370217,
-    "excess_boundary_mi": 0.166513301507588
+    "excess_page_mi": 0.32352111093370617,
+    "excess_boundary_mi": 0.16651330150758814
   },
-  "delta_h2_bits": 0.19572839543107934,
+  "delta_h2_bits": 0.1957283954310789,
   "delta_rigidity": -0.06363986088306084,
   "eva_contenders": {
     "naibbe_cipher_italian": {
       "eva_metrics": {
-        "h1_char": 3.8875748250298474,
+        "h1_char": 3.887574825029847,
         "h2_cond": 2.1219340313500967,
-        "h3_cond": 1.830884794174513,
+        "h3_cond": 1.830884794174512,
         "zipf_alpha": -0.9088998608870175,
         "zipf_len_freq_corr": -0.16695299025391294,
         "heaps_beta": 0.5702726362914627,
@@ -54,13 +54,13 @@
         "adj_quasi_rep_pct": 1.1723660244734615,
         "line_end_enrichment": 1.0704020040051798,
         "line_start_enrichment": 1.1650929744543668,
-        "excess_page_mi": 0.005025812470729196,
-        "excess_boundary_mi": 0.002591458296578833
+        "excess_page_mi": 0.005025812470732305,
+        "excess_boundary_mi": 0.002591458296578859
       },
       "collapsed_metrics": {
         "h1_char": 3.9960796504648233,
-        "h2_cond": 2.3049594925558257,
-        "h3_cond": 2.059073870281992,
+        "h2_cond": 2.3049594925558248,
+        "h3_cond": 2.0590738702819937,
         "zipf_alpha": -0.9088998608870175,
         "zipf_len_freq_corr": -0.15043954979308954,
         "heaps_beta": 0.5702726362914627,
@@ -72,26 +72,26 @@
         "adj_quasi_rep_pct": 1.3134604037864601,
         "line_end_enrichment": 1.0704020040051798,
         "line_start_enrichment": 1.1650929744543668,
-        "excess_page_mi": 0.005025812470729196,
-        "excess_boundary_mi": 0.0042453277503508285
+        "excess_page_mi": 0.005025812470732305,
+        "excess_boundary_mi": 0.004245327750350834
       },
       "eva_v2_score": {
         "tests": {
           "h2_cond": {
             "candidate": 2.1219340313500967,
-            "voynich": 2.150561377422065,
-            "diff": -0.02862734607196815,
+            "voynich": 2.1505613774220653,
+            "diff": -0.028627346071968596,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.1145093842878726
+            "norm_distance": 0.11450938428787438
           },
           "h3_cond": {
-            "candidate": 1.830884794174513,
+            "candidate": 1.830884794174512,
             "voynich": 1.891879627386535,
-            "diff": -0.06099483321202204,
+            "diff": -0.060994833212022925,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.24397933284808815
+            "norm_distance": 0.2439793328480917
           },
           "zipf_alpha": {
             "candidate": -0.9088998608870175,
@@ -150,12 +150,12 @@
             "norm_distance": 1.9295979959948202
           },
           "excess_page_mi": {
-            "candidate": 0.005025812470729196,
-            "voynich": 0.32352111093370217,
-            "diff": -0.318495298462973,
+            "candidate": 0.005025812470732305,
+            "voynich": 0.32352111093370617,
+            "diff": -0.31849529846297386,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.6541274871914418
+            "norm_distance": 2.654127487191449
           },
           "zipf_len_freq_corr": {
             "candidate": -0.16695299025391294,
@@ -174,8 +174,8 @@
             "norm_distance": 0.06999481820468523
           },
           "excess_boundary_mi": {
-            "candidate": 0.002591458296578833,
-            "voynich": 0.15741632325225588,
+            "candidate": 0.002591458296578859,
+            "voynich": 0.1574163232522559,
             "diff": -0.15482486495567704,
             "rule": "\u00b10.05",
             "passed": false,
@@ -193,25 +193,25 @@
         "passed_count": 7,
         "total_tests": 14,
         "survival_score": 50.0,
-        "z_distance": 1.5126977767618697
+        "z_distance": 1.5126977767618708
       },
       "collapsed_v2_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.3049594925558257,
+            "candidate": 2.3049594925558248,
             "voynich": 2.346289772853144,
-            "diff": -0.041330280297318556,
+            "diff": -0.041330280297319444,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.16532112118927422
+            "norm_distance": 0.16532112118927778
           },
           "h3_cond": {
-            "candidate": 2.059073870281992,
+            "candidate": 2.0590738702819937,
             "voynich": 2.132172121899732,
-            "diff": -0.07309825161773986,
+            "diff": -0.07309825161773809,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.29239300647095945
+            "norm_distance": 0.29239300647095234
           },
           "zipf_alpha": {
             "candidate": -0.9088998608870175,
@@ -270,12 +270,12 @@
             "norm_distance": 1.9295979959948202
           },
           "excess_page_mi": {
-            "candidate": 0.005025812470729196,
-            "voynich": 0.32352111093370217,
-            "diff": -0.318495298462973,
+            "candidate": 0.005025812470732305,
+            "voynich": 0.32352111093370617,
+            "diff": -0.31849529846297386,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.6541274871914418
+            "norm_distance": 2.654127487191449
           },
           "zipf_len_freq_corr": {
             "candidate": -0.15043954979308954,
@@ -294,12 +294,12 @@
             "norm_distance": 0.5546393799161328
           },
           "excess_boundary_mi": {
-            "candidate": 0.0042453277503508285,
-            "voynich": 0.166513301507588,
-            "diff": -0.16226797375723717,
+            "candidate": 0.004245327750350834,
+            "voynich": 0.16651330150758814,
+            "diff": -0.1622679737572373,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.245359475144743
+            "norm_distance": 3.245359475144746
           },
           "line_start_enrichment": {
             "candidate": 1.1650929744543668,
@@ -313,13 +313,13 @@
         "passed_count": 7,
         "total_tests": 14,
         "survival_score": 50.0,
-        "z_distance": 1.5802767965902584
+        "z_distance": 1.5802767965902598
       }
     },
     "naibbe_cipher_latin": {
       "eva_metrics": {
-        "h1_char": 3.884209373310778,
-        "h2_cond": 2.105206062159878,
+        "h1_char": 3.8842093733107776,
+        "h2_cond": 2.105206062159877,
         "h3_cond": 1.8143726433861378,
         "zipf_alpha": -0.906974116819746,
         "zipf_len_freq_corr": -0.2147986912377447,
@@ -332,11 +332,11 @@
         "adj_quasi_rep_pct": 1.0774479874810805,
         "line_end_enrichment": 1.150412801048445,
         "line_start_enrichment": 1.0949453942027696,
-        "excess_page_mi": -0.0008653771940689836,
-        "excess_boundary_mi": 0.002310836640858198
+        "excess_page_mi": -0.0008653771940778654,
+        "excess_boundary_mi": 0.00231083664085816
       },
       "collapsed_metrics": {
-        "h1_char": 3.993253671638018,
+        "h1_char": 3.9932536716380183,
         "h2_cond": 2.2798260552500746,
         "h3_cond": 2.0314836260326974,
         "zipf_alpha": -0.906974116819746,
@@ -350,18 +350,18 @@
         "adj_quasi_rep_pct": 1.2159770144429336,
         "line_end_enrichment": 1.150412801048445,
         "line_start_enrichment": 1.0949453942027696,
-        "excess_page_mi": -0.0008653771940689836,
-        "excess_boundary_mi": 0.0036728516635350103
+        "excess_page_mi": -0.0008653771940778654,
+        "excess_boundary_mi": 0.0036728516635349583
       },
       "eva_v2_score": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.105206062159878,
-            "voynich": 2.150561377422065,
-            "diff": -0.045355315262186835,
+            "candidate": 2.105206062159877,
+            "voynich": 2.1505613774220653,
+            "diff": -0.04535531526218817,
             "rule": "\u00b10.25",
             "passed": true,
-            "norm_distance": 0.18142126104874734
+            "norm_distance": 0.18142126104875267
           },
           "h3_cond": {
             "candidate": 1.8143726433861378,
@@ -428,12 +428,12 @@
             "norm_distance": 1.849587198951555
           },
           "excess_page_mi": {
-            "candidate": -0.0008653771940689836,
-            "voynich": 0.32352111093370217,
-            "diff": -0.32438648812777116,
+            "candidate": -0.0008653771940778654,
+            "voynich": 0.32352111093370617,
+            "diff": -0.32438648812778403,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.703220734398093
+            "norm_distance": 2.7032207343982004
           },
           "zipf_len_freq_corr": {
             "candidate": -0.2147986912377447,
@@ -452,12 +452,12 @@
             "norm_distance": 0.1485248200611337
           },
           "excess_boundary_mi": {
-            "candidate": 0.002310836640858198,
-            "voynich": 0.15741632325225588,
-            "diff": -0.15510548661139767,
+            "candidate": 0.00231083664085816,
+            "voynich": 0.1574163232522559,
+            "diff": -0.15510548661139775,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.1021097322279534
+            "norm_distance": 3.1021097322279547
           },
           "line_start_enrichment": {
             "candidate": 1.0949453942027696,
@@ -471,7 +471,7 @@
         "passed_count": 7,
         "total_tests": 14,
         "survival_score": 50.0,
-        "z_distance": 1.5249337601436983
+        "z_distance": 1.524933760143712
       },
       "collapsed_v2_score": {
         "tests": {
@@ -548,12 +548,12 @@
             "norm_distance": 1.849587198951555
           },
           "excess_page_mi": {
-            "candidate": -0.0008653771940689836,
-            "voynich": 0.32352111093370217,
-            "diff": -0.32438648812777116,
+            "candidate": -0.0008653771940778654,
+            "voynich": 0.32352111093370617,
+            "diff": -0.32438648812778403,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.703220734398093
+            "norm_distance": 2.7032207343982004
           },
           "zipf_len_freq_corr": {
             "candidate": -0.20032213244966626,
@@ -572,12 +572,12 @@
             "norm_distance": 0.5724033931320002
           },
           "excess_boundary_mi": {
-            "candidate": 0.0036728516635350103,
-            "voynich": 0.166513301507588,
-            "diff": -0.162840449844053,
+            "candidate": 0.0036728516635349583,
+            "voynich": 0.16651330150758814,
+            "diff": -0.1628404498440532,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.25680899688106
+            "norm_distance": 3.2568089968810634
           },
           "line_start_enrichment": {
             "candidate": 1.0949453942027696,
@@ -591,13 +591,13 @@
         "passed_count": 7,
         "total_tests": 14,
         "survival_score": 50.0,
-        "z_distance": 1.5935912050047927
+        "z_distance": 1.5935912050048062
       }
     }
   },
   "natural_vs_collapsed": {
     "english_herbal": {
-      "h2_gap_vs_eva": 1.0788113729321438,
+      "h2_gap_vs_eva": 1.0788113729321434,
       "h2_gap_vs_collapsed": 0.8830829775010645,
       "v2_score_against_collapsed": {
         "tests": {
@@ -610,12 +610,12 @@
             "norm_distance": 3.532331910004258
           },
           "h3_cond": {
-            "candidate": 2.477640510370808,
+            "candidate": 2.477640510370807,
             "voynich": 2.132172121899732,
-            "diff": 0.3454683884710761,
+            "diff": 0.3454683884710752,
             "rule": "\u00b10.25",
             "passed": false,
-            "norm_distance": 1.3818735538843043
+            "norm_distance": 1.3818735538843008
           },
           "zipf_alpha": {
             "candidate": -1.0724031697845018,
@@ -674,12 +674,12 @@
             "norm_distance": 1.7346823794544346
           },
           "excess_page_mi": {
-            "candidate": 0.10392684763675009,
-            "voynich": 0.32352111093370217,
-            "diff": -0.21959426329695209,
+            "candidate": 0.10392684763675386,
+            "voynich": 0.32352111093370617,
+            "diff": -0.2195942632969523,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 1.8299521941412675
+            "norm_distance": 1.8299521941412693
           },
           "zipf_len_freq_corr": {
             "candidate": -0.28598581918375754,
@@ -698,12 +698,12 @@
             "norm_distance": 2.9663590638407973
           },
           "excess_boundary_mi": {
-            "candidate": 0.09648201400262366,
-            "voynich": 0.166513301507588,
-            "diff": -0.07003128750496435,
+            "candidate": 0.09648201400262368,
+            "voynich": 0.16651330150758814,
+            "diff": -0.07003128750496446,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 1.400625750099287
+            "norm_distance": 1.4006257500992891
           },
           "line_start_enrichment": {
             "candidate": 1.1256722736369902,
@@ -721,25 +721,25 @@
       }
     },
     "finnish": {
-      "h2_gap_vs_eva": 1.1636868379604963,
-      "h2_gap_vs_collapsed": 0.967958442529417,
+      "h2_gap_vs_eva": 1.1636868379604977,
+      "h2_gap_vs_collapsed": 0.9679584425294188,
       "v2_score_against_collapsed": {
         "tests": {
           "h2_cond": {
-            "candidate": 3.314248215382561,
+            "candidate": 3.314248215382563,
             "voynich": 2.346289772853144,
-            "diff": 0.967958442529417,
+            "diff": 0.9679584425294188,
             "rule": "\u00b10.25",
             "passed": false,
-            "norm_distance": 3.871833770117668
+            "norm_distance": 3.871833770117675
           },
           "h3_cond": {
-            "candidate": 2.8245078033920628,
+            "candidate": 2.824507803392061,
             "voynich": 2.132172121899732,
-            "diff": 0.6923356814923309,
+            "diff": 0.6923356814923292,
             "rule": "\u00b10.25",
             "passed": false,
-            "norm_distance": 2.7693427259693237
+            "norm_distance": 2.7693427259693166
           },
           "zipf_alpha": {
             "candidate": -0.7063912722434439,
@@ -798,12 +798,12 @@
             "norm_distance": 1.8491459427781038
           },
           "excess_page_mi": {
-            "candidate": 0.3749941713071303,
-            "voynich": 0.32352111093370217,
-            "diff": 0.05147306037342814,
+            "candidate": 0.37499417130721335,
+            "voynich": 0.32352111093370617,
+            "diff": 0.051473060373507185,
             "rule": "\u00b10.12",
             "passed": true,
-            "norm_distance": 0.4289421697785678
+            "norm_distance": 0.42894216977922656
           },
           "zipf_len_freq_corr": {
             "candidate": -0.32560906017164837,
@@ -822,12 +822,12 @@
             "norm_distance": 1.726956524719184
           },
           "excess_boundary_mi": {
-            "candidate": 0.03685252638489592,
-            "voynich": 0.166513301507588,
-            "diff": -0.12966077512269208,
+            "candidate": 0.036852526384895896,
+            "voynich": 0.16651330150758814,
+            "diff": -0.12966077512269225,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 2.5932155024538415
+            "norm_distance": 2.593215502453845
           },
           "line_start_enrichment": {
             "candidate": 1.27145613501353,
@@ -841,11 +841,11 @@
         "passed_count": 4,
         "total_tests": 14,
         "survival_score": 28.571428571428573,
-        "z_distance": 1.9479218018345223
+        "z_distance": 1.9479218018345335
       }
     },
     "italian": {
-      "h2_gap_vs_eva": 0.9417255671676203,
+      "h2_gap_vs_eva": 0.9417255671676199,
       "h2_gap_vs_collapsed": 0.745997171736541,
       "v2_score_against_collapsed": {
         "tests": {
@@ -858,12 +858,12 @@
             "norm_distance": 2.983988686946164
           },
           "h3_cond": {
-            "candidate": 2.6281996174430455,
+            "candidate": 2.6281996174430446,
             "voynich": 2.132172121899732,
-            "diff": 0.4960274955433137,
+            "diff": 0.4960274955433128,
             "rule": "\u00b10.25",
             "passed": false,
-            "norm_distance": 1.9841099821732548
+            "norm_distance": 1.9841099821732513
           },
           "zipf_alpha": {
             "candidate": -1.0257360572387306,
@@ -922,12 +922,12 @@
             "norm_distance": 1.9722558079498338
           },
           "excess_page_mi": {
-            "candidate": 0.05542418338603916,
-            "voynich": 0.32352111093370217,
-            "diff": -0.268096927547663,
+            "candidate": 0.055424183386051595,
+            "voynich": 0.32352111093370617,
+            "diff": -0.2680969275476546,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 2.234141062897192
+            "norm_distance": 2.2341410628971214
           },
           "zipf_len_freq_corr": {
             "candidate": -0.35605101967832214,
@@ -946,12 +946,12 @@
             "norm_distance": 1.9872361710781825
           },
           "excess_boundary_mi": {
-            "candidate": 0.08833470615292693,
-            "voynich": 0.166513301507588,
-            "diff": -0.07817859535466107,
+            "candidate": 0.08833470615292686,
+            "voynich": 0.16651330150758814,
+            "diff": -0.07817859535466128,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 1.5635719070932212
+            "norm_distance": 1.5635719070932255
           },
           "line_start_enrichment": {
             "candidate": 1.1804123396829658,
@@ -965,11 +965,11 @@
         "passed_count": 3,
         "total_tests": 14,
         "survival_score": 21.428571428571427,
-        "z_distance": 1.844630029395466
+        "z_distance": 1.8446300293954598
       }
     },
     "latin": {
-      "h2_gap_vs_eva": 1.2020637525116449,
+      "h2_gap_vs_eva": 1.2020637525116444,
       "h2_gap_vs_collapsed": 1.0063353570805655,
       "v2_score_against_collapsed": {
         "tests": {
@@ -982,12 +982,12 @@
             "norm_distance": 4.025341428322262
           },
           "h3_cond": {
-            "candidate": 2.7970515342929554,
+            "candidate": 2.7970515342929545,
             "voynich": 2.132172121899732,
-            "diff": 0.6648794123932236,
+            "diff": 0.6648794123932227,
             "rule": "\u00b10.25",
             "passed": false,
-            "norm_distance": 2.6595176495728943
+            "norm_distance": 2.6595176495728907
           },
           "zipf_alpha": {
             "candidate": -0.7760085508091303,
@@ -1046,12 +1046,12 @@
             "norm_distance": 1.841494905864125
           },
           "excess_page_mi": {
-            "candidate": 0.12010791464558901,
-            "voynich": 0.32352111093370217,
-            "diff": -0.20341319628811316,
+            "candidate": 0.12010791464561077,
+            "voynich": 0.32352111093370617,
+            "diff": -0.2034131962880954,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 1.6951099690676097
+            "norm_distance": 1.6951099690674618
           },
           "zipf_len_freq_corr": {
             "candidate": -0.32728221972744864,
@@ -1070,12 +1070,12 @@
             "norm_distance": 0.9461335595790482
           },
           "excess_boundary_mi": {
-            "candidate": 0.039194218217817454,
-            "voynich": 0.166513301507588,
-            "diff": -0.12731908328977054,
+            "candidate": 0.03919421821781746,
+            "voynich": 0.16651330150758814,
+            "diff": -0.12731908328977068,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 2.5463816657954106
+            "norm_distance": 2.5463816657954133
           },
           "line_start_enrichment": {
             "candidate": 1.1456623265058004,
@@ -1089,11 +1089,11 @@
         "passed_count": 4,
         "total_tests": 14,
         "survival_score": 28.571428571428573,
-        "z_distance": 2.035987295497177
+        "z_distance": 2.035987295497168
       }
     },
     "mandarin_pinyin": {
-      "h2_gap_vs_eva": 0.12266125074510592,
+      "h2_gap_vs_eva": 0.12266125074510548,
       "h2_gap_vs_collapsed": -0.07306714468597342,
       "v2_score_against_collapsed": {
         "tests": {
@@ -1170,12 +1170,12 @@
             "norm_distance": 1.9257049506356985
           },
           "excess_page_mi": {
-            "candidate": 0.18712070591795182,
-            "voynich": 0.32352111093370217,
-            "diff": -0.13640040501575035,
+            "candidate": 0.1871207059179486,
+            "voynich": 0.32352111093370617,
+            "diff": -0.13640040501575756,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 1.1366700417979196
+            "norm_distance": 1.1366700417979798
           },
           "zipf_len_freq_corr": {
             "candidate": -0.1608641984695403,
@@ -1194,12 +1194,12 @@
             "norm_distance": 1.647885536042807
           },
           "excess_boundary_mi": {
-            "candidate": 0.01517094218015893,
-            "voynich": 0.166513301507588,
-            "diff": -0.15134235932742907,
+            "candidate": 0.015170942180158992,
+            "voynich": 0.16651330150758814,
+            "diff": -0.15134235932742915,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.026847186548581
+            "norm_distance": 3.026847186548583
           },
           "line_start_enrichment": {
             "candidate": 1.181432149551313,
@@ -1213,21 +1213,21 @@
         "passed_count": 6,
         "total_tests": 14,
         "survival_score": 42.857142857142854,
-        "z_distance": 2.0739372872968533
+        "z_distance": 2.0739372872968556
       }
     },
     "mandarin_pinyin_words": {
-      "h2_gap_vs_eva": 0.5953526511672571,
-      "h2_gap_vs_collapsed": 0.39962425573617777,
+      "h2_gap_vs_eva": 0.5953526511672558,
+      "h2_gap_vs_collapsed": 0.3996242557361769,
       "v2_score_against_collapsed": {
         "tests": {
           "h2_cond": {
-            "candidate": 2.745914028589322,
+            "candidate": 2.745914028589321,
             "voynich": 2.346289772853144,
-            "diff": 0.39962425573617777,
+            "diff": 0.3996242557361769,
             "rule": "\u00b10.25",
             "passed": false,
-            "norm_distance": 1.598497022944711
+            "norm_distance": 1.5984970229447075
           },
           "h3_cond": {
             "candidate": 2.334076848831951,
@@ -1294,12 +1294,12 @@
             "norm_distance": 1.9202618139490455
           },
           "excess_page_mi": {
-            "candidate": 0.18646169076078545,
-            "voynich": 0.32352111093370217,
-            "diff": -0.13705942017291672,
+            "candidate": 0.18646169076082675,
+            "voynich": 0.32352111093370617,
+            "diff": -0.13705942017287942,
             "rule": "\u00b10.12",
             "passed": false,
-            "norm_distance": 1.142161834774306
+            "norm_distance": 1.1421618347739952
           },
           "zipf_len_freq_corr": {
             "candidate": -0.30459276605707,
@@ -1318,12 +1318,12 @@
             "norm_distance": 2.7668693889819402
           },
           "excess_boundary_mi": {
-            "candidate": 0.01027448338914522,
-            "voynich": 0.166513301507588,
-            "diff": -0.15623881811844278,
+            "candidate": 0.010274483389145208,
+            "voynich": 0.16651330150758814,
+            "diff": -0.15623881811844292,
             "rule": "\u00b10.05",
             "passed": false,
-            "norm_distance": 3.1247763623688556
+            "norm_distance": 3.1247763623688583
           },
           "line_start_enrichment": {
             "candidate": 1.1786372167991235,
@@ -1337,7 +1337,7 @@
         "passed_count": 5,
         "total_tests": 14,
         "survival_score": 35.714285714285715,
-        "z_distance": 1.6346449870223323
+        "z_distance": 1.634644987022317
       }
     }
   }

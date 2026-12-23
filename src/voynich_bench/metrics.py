@@ -37,33 +37,62 @@ def _entropy_from_counts(counts: Counter[Any], total: int) -> float:
     return -sum((c * inv) * math.log2(c * inv) for c in counts.values() if c > 0)
 
 
+def _entropy_from_array(counts: np.ndarray, total: int) -> float:
+    if total <= 0:
+        return 0.0
+    nz = counts[counts > 0].astype(np.float64)
+    if nz.size == 0:
+        return 0.0
+    p = nz / float(total)
+    return float(-np.sum(p * np.log2(p)))
+
+
 def _char_entropies(words: Sequence[str]) -> tuple[float, float, float]:
     seq = " ".join(words)
     n = len(seq)
     if n == 0:
         return 0.0, 0.0, 0.0
 
-    c1 = Counter(seq)
-    h1 = _entropy_from_counts(c1, n)
+    if seq.isascii():
+        arr = np.frombuffer(seq.encode("ascii"), dtype=np.uint8)
+        present = np.zeros(128, dtype=np.int32)
+        present[arr] = 1
+        lut = np.cumsum(present) - 1
+        k = int(present.sum())
+        inv = lut[arr].astype(np.int64)
+    else:
+        raw = np.frombuffer(seq.encode("utf-32-le"), dtype=np.uint32)
+        uniq, inv = np.unique(raw, return_inverse=True)
+        k = int(len(uniq))
+        inv = inv.astype(np.int64)
 
+    h1 = _entropy_from_array(np.bincount(inv, minlength=k), n)
     if n < 2:
         return h1, 0.0, 0.0
 
-    bigrams = Counter(zip(seq[:-1], seq[1:]))
     n2 = n - 1
-    h_bi_joint = _entropy_from_counts(bigrams, n2)
-    c1_prev = Counter(seq[:-1])
-    h1_prev = _entropy_from_counts(c1_prev, n2)
+    bi = inv[:-1] * k + inv[1:]
+    if k * k <= 200_000:
+        h_bi_joint = _entropy_from_array(np.bincount(bi, minlength=k * k), n2)
+    else:
+        _, c_bi = np.unique(bi, return_counts=True)
+        h_bi_joint = _entropy_from_array(c_bi, n2)
+    h1_prev = _entropy_from_array(np.bincount(inv[:-1], minlength=k), n2)
     h2 = max(0.0, h_bi_joint - h1_prev)
 
     if n < 3:
         return h1, h2, 0.0
 
-    trigrams = Counter(zip(seq[:-2], seq[1:-1], seq[2:]))
     n3 = n - 2
-    h_tri_joint = _entropy_from_counts(trigrams, n3)
-    bi_prev = Counter(zip(seq[:-2], seq[1:-1]))
-    h_bi_prev = _entropy_from_counts(bi_prev, n3)
+    tri = bi[:-1] * k + inv[2:]
+    if k * k * k <= 500_000:
+        h_tri_joint = _entropy_from_array(np.bincount(tri, minlength=k * k * k), n3)
+        h_bi_prev = _entropy_from_array(np.bincount(bi[:-1], minlength=k * k), n3)
+    else:
+        _, c_tri = np.unique(tri, return_counts=True)
+        h_tri_joint = _entropy_from_array(c_tri, n3)
+        _, c_bip = np.unique(bi[:-1], return_counts=True)
+        h_bi_prev = _entropy_from_array(c_bip, n3)
     h3 = max(0.0, h_tri_joint - h_bi_prev)
 
     return h1, h2, h3
@@ -257,23 +286,111 @@ def _line_start_enrichment(
     return _line_boundary_enrichment(words, lines, position="start", min_count=min_start_count)
 
 
+def _mi_from_int_pairs(a: np.ndarray, b: np.ndarray, na: int, nb: int) -> float:
+    """Compute plug-in mutual information (bits) for integer-encoded pair arrays."""
+    n = int(a.size)
+    if n == 0 or na <= 0 or nb <= 0:
+        return 0.0
+    if na * nb <= 250_000:
+        counts = np.bincount(a.astype(np.int64) * nb + b.astype(np.int64), minlength=na * nb).reshape(na, nb)
+        ca = counts.sum(axis=1)
+        cb = counts.sum(axis=0)
+        ii, jj = np.nonzero(counts)
+        cij = counts[ii, jj].astype(np.float64)
+        denom = ca[ii].astype(np.float64) * cb[jj].astype(np.float64)
+        return float(np.sum(cij * np.log2((cij * float(n)) / denom)) / float(n))
+    ca = np.bincount(a, minlength=na).astype(np.float64)
+    cb = np.bincount(b, minlength=nb).astype(np.float64)
+    keys = a.astype(np.int64) * nb + b.astype(np.int64)
+    uk, cnts = np.unique(keys, return_counts=True)
+    ua = uk // nb
+    ub = uk % nb
+    cij = cnts.astype(np.float64)
+    return float(np.sum(cij * np.log2((cij * float(n)) / (ca[ua] * cb[ub]))) / float(n))
+
+
+def _encode_word_ids(words: Sequence[str]) -> tuple[np.ndarray, int]:
+    vocab: dict[str, int] = {}
+    ids = np.empty(len(words), dtype=np.int32)
+    for idx, w in enumerate(words):
+        wid = vocab.get(w)
+        if wid is None:
+            wid = len(vocab)
+            vocab[w] = wid
+        ids[idx] = wid
+    return ids, len(vocab)
+
+
+def _encode_boundary_chars(words: Sequence[str]) -> tuple[np.ndarray, np.ndarray, int]:
+    chars = sorted({c for w in words if w for c in (w[0], w[-1])})
+    c2i = {c: i for i, c in enumerate(chars)}
+    n = len(words)
+    ends = np.full(n, -1, dtype=np.int32)
+    starts = np.full(n, -1, dtype=np.int32)
+    for i, w in enumerate(words):
+        if w:
+            ends[i] = c2i[w[-1]]
+            starts[i] = c2i[w[0]]
+    return ends, starts, len(chars)
+
+
+def _page_mi_from_ids(
+    ids: np.ndarray,
+    word_tot: np.ndarray,
+    vocab_size: int,
+    sz: int,
+    k_pages: int,
+    page_ids: np.ndarray | None = None,
+) -> float:
+    total = float(sz * k_pages)
+    if total <= 0 or vocab_size <= 0:
+        return 0.0
+    if page_ids is None:
+        page_ids = np.repeat(np.arange(k_pages, dtype=np.int32), sz)
+    if k_pages * vocab_size <= 2_000_000:
+        joint = np.bincount(page_ids * vocab_size + ids, minlength=k_pages * vocab_size)
+        nz = np.nonzero(joint)[0]
+        c = joint[nz].astype(np.float64)
+        w_idx = nz % vocab_size
+    else:
+        keys = page_ids.astype(np.int64) * vocab_size + ids.astype(np.int64)
+        uk, cnts = np.unique(keys, return_counts=True)
+        c = cnts.astype(np.float64)
+        w_idx = uk % vocab_size
+    return float(np.sum(c * np.log2((c * float(k_pages)) / word_tot[w_idx])) / total)
+
+
+def _folio_mi_from_ids(
+    word_ids: np.ndarray,
+    folio_ids: np.ndarray,
+    vocab_size: int,
+    n_folios: int,
+    word_tot: np.ndarray | None = None,
+    folio_tot: np.ndarray | None = None,
+) -> float:
+    total = float(len(word_ids))
+    if total <= 0 or vocab_size <= 0 or n_folios <= 0:
+        return 0.0
+    if word_tot is None:
+        word_tot = np.bincount(word_ids, minlength=vocab_size).astype(np.float64)
+    if folio_tot is None:
+        folio_tot = np.bincount(folio_ids, minlength=n_folios).astype(np.float64)
+    keys = folio_ids.astype(np.int64) * vocab_size + word_ids.astype(np.int64)
+    uk, cnts = np.unique(keys, return_counts=True)
+    uf = uk // vocab_size
+    uw = uk % vocab_size
+    c = cnts.astype(np.float64)
+    return float(np.sum(c * np.log2((c * total) / (word_tot[uw] * folio_tot[uf]))) / total)
+
+
 def _page_mi(words: Sequence[str], k_pages: int) -> float:
     sz = len(words) // k_pages
     if sz == 0:
         return 0.0
     trimmed = words[: sz * k_pages]
-    total = len(trimmed)
-    word_tot = Counter(trimmed)
-    p_page = 1.0 / k_pages
-    mi = 0.0
-    for p in range(k_pages):
-        chunk = trimmed[p * sz : (p + 1) * sz]
-        pc = Counter(chunk)
-        for w, cnt in pc.items():
-            p_wp = cnt / total
-            p_w = word_tot[w] / total
-            mi += p_wp * math.log2(p_wp / (p_w * p_page))
-    return float(mi)
+    ids, vocab_size = _encode_word_ids(trimmed)
+    word_tot = np.bincount(ids, minlength=vocab_size).astype(np.float64)
+    return _page_mi_from_ids(ids, word_tot, vocab_size, sz, k_pages)
 
 
 def _excess_page_mi(
@@ -283,36 +400,43 @@ def _excess_page_mi(
     n_shuffles: int = 5,
     seed: int = 42,
 ) -> float:
-    sub = list(words[:max_words])
-    if len(sub) < k_pages:
+    sub = words[:max_words]
+    sz = len(sub) // k_pages
+    if sz == 0:
         return 0.0
-    mi_real = _page_mi(sub, k_pages)
+    ids, vocab_size = _encode_word_ids(sub)
+    trimmed_len = sz * k_pages
+    word_tot = np.bincount(ids[:trimmed_len], minlength=vocab_size).astype(np.float64)
+    page_ids = np.repeat(np.arange(k_pages, dtype=np.int32), sz)
+    mi_real = _page_mi_from_ids(ids[:trimmed_len], word_tot, vocab_size, sz, k_pages, page_ids=page_ids)
     rng = np.random.default_rng(seed)
+    shuf = ids.copy()
     null_vals: list[float] = []
-    shuf = list(sub)
+    full_eq = trimmed_len == len(ids)
     for _ in range(n_shuffles):
         rng.shuffle(shuf)
-        null_vals.append(_page_mi(shuf, k_pages))
+        if full_eq:
+            null_vals.append(_page_mi_from_ids(shuf, word_tot, vocab_size, sz, k_pages, page_ids=page_ids))
+        else:
+            t_shuf = shuf[:trimmed_len]
+            wt = np.bincount(t_shuf, minlength=vocab_size).astype(np.float64)
+            null_vals.append(_page_mi_from_ids(t_shuf, wt, vocab_size, sz, k_pages, page_ids=page_ids))
     return float(mi_real - float(np.mean(null_vals)))
 
 
 def _boundary_char_mi(words: Sequence[str]) -> float:
     if len(words) < 2:
         return 0.0
-    pairs = Counter((a[-1], b[0]) for a, b in zip(words[:-1], words[1:]) if a and b)
-    total = sum(pairs.values())
-    if total == 0:
+    ends, starts, k = _encode_boundary_chars(words)
+    if k == 0:
         return 0.0
-    end_c: Counter[str] = Counter()
-    start_c: Counter[str] = Counter()
-    for (e, s), cnt in pairs.items():
-        end_c[e] += cnt
-        start_c[s] += cnt
-    mi = 0.0
-    for (e, s), cnt in pairs.items():
-        p_es = cnt / total
-        mi += p_es * math.log2(p_es / ((end_c[e] / total) * (start_c[s] / total)))
-    return float(mi)
+    a = ends[:-1]
+    b = starts[1:]
+    valid = (a >= 0) & (b >= 0)
+    if not np.all(valid):
+        a = a[valid]
+        b = b[valid]
+    return _mi_from_int_pairs(a, b, k, k)
 
 
 def _excess_boundary_mi(
@@ -322,13 +446,28 @@ def _excess_boundary_mi(
 ) -> float:
     if len(words) < 4:
         return 0.0
-    real = _boundary_char_mi(words)
+    ends, starts, k = _encode_boundary_chars(words)
+    if k == 0:
+        return 0.0
+    valid_all = (ends >= 0) & (starts >= 0)
+    has_empty = not bool(np.all(valid_all))
+
+    def _calc(e_arr: np.ndarray, s_arr: np.ndarray) -> float:
+        a = e_arr[:-1]
+        b = s_arr[1:]
+        if has_empty:
+            mask = (a >= 0) & (b >= 0)
+            a = a[mask]
+            b = b[mask]
+        return _mi_from_int_pairs(a, b, k, k)
+
+    real = _calc(ends, starts)
     rng = np.random.default_rng(seed)
-    shuf = list(words)
+    perm = np.arange(len(words), dtype=np.int32)
     null_vals: list[float] = []
     for _ in range(n_shuffles):
-        rng.shuffle(shuf)
-        null_vals.append(_boundary_char_mi(shuf))
+        rng.shuffle(perm)
+        null_vals.append(_calc(ends[perm], starts[perm]))
     return float(real - float(np.mean(null_vals)))
 
 
@@ -336,6 +475,7 @@ def compute_all_metrics(
     words: Sequence[str],
     lines: Sequence[Sequence[str]] | None = None,
     seed: int = 42,
+    skip_page_mi: bool = False,
 ) -> dict[str, float]:
     """Compute all 16 alphabet-agnostic forensic metrics on a tokenized corpus."""
     word_list = [w for w in words if w]
@@ -343,9 +483,9 @@ def compute_all_metrics(
         raise ValueError("Cannot compute metrics on an empty corpus.")
 
     h1, h2, h3 = _char_entropies(word_list)
-    zipf = _zipf_alpha(word_list)
+    zipf = 0.0 if skip_page_mi else _zipf_alpha(word_list)
     zipf_len_corr = _zipf_len_freq_corr(word_list)
-    heaps = _heaps_beta(word_list, n_checkpoints=20)
+    heaps = 0.0 if skip_page_mi else _heaps_beta(word_list, n_checkpoints=20)
 
     lens = np.array([len(w) for w in word_list], dtype=float)
     len_mean = float(np.mean(lens))
@@ -363,7 +503,7 @@ def compute_all_metrics(
 
     line_enr = _line_end_enrichment(word_list, lines=lines, min_end_count=50)
     line_start_enr = _line_start_enrichment(word_list, lines=lines, min_start_count=50)
-    ex_mi = _excess_page_mi(word_list, max_words=20000, k_pages=50, n_shuffles=5, seed=seed)
+    ex_mi = 0.0 if skip_page_mi else _excess_page_mi(word_list, max_words=20000, k_pages=50, n_shuffles=5, seed=seed)
     ex_bound_mi = _excess_boundary_mi(word_list, n_shuffles=5, seed=seed)
 
     return {

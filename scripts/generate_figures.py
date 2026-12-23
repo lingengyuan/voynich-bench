@@ -1,4 +1,4 @@
-"""Generate publication-grade forensic figures for voynich-bench v0.4."""
+"""Generate publication-grade forensic figures for voynich-bench v0.5."""
 import json
 from pathlib import Path
 import numpy as np
@@ -111,12 +111,12 @@ ch_ms = heldout["chained_grille_multiseed"]
 cipher_max = max(r["passed"] for r in contenders if r["cat"] == "cipher")
 
 fig.suptitle(
-    f"voynich-bench v0.4: The Voynich Manuscript Falsification Benchmark ({len(records)} Systems x {total_tests} Forensic Tests)",
+    f"voynich-bench v0.5: The Voynich Manuscript Falsification Benchmark ({len(records)} Systems x {total_tests} Forensic Tests)",
     fontsize=15.5, fontweight="bold", color="#1C1C1C", y=0.975,
 )
 fig.text(
     0.5, 0.946,
-    f"15th-century Chained Markov Grille hits 14/14 ({ch_ms['passed_mean']:.1f}±{ch_ms['passed_std']:.1f} across 10 seeds); syntactic cipher reaches {cipher_max}/14 — yet blind held-out tests still unmask both",
+    f"15th-century Chained Markov Grille hits 14/14 ({ch_ms['passed_mean']:.2f}±{ch_ms['passed_std']:.2f} across {ch_ms['n_seeds']:,} seeds); syntactic cipher reaches {cipher_max}/14 — yet blind held-out tests still unmask both",
     ha="center", fontsize=10.3, color="#555555",
 )
 
@@ -268,14 +268,25 @@ def _fail_note(failed_keys: list[str]) -> str:
 
 
 ev_failed = [k for k, v in ev_full["score"]["tests"].items() if not v["passed"]]
+ev_ms = evo["multi_seed"]
+ab_ms = evo.get("ablation_multiseed", {})
+
+
+def _ab_note(key: str, fallback: str) -> str:
+    if key in ab_ms:
+        m = ab_ms[key]
+        return f"{m['passed_mean']:.1f}±{m['passed_std']:.1f}/{total_tests} ({m['n_seeds']} seeds)"
+    return fallback
+
+
 ab_items = [
-    ("Chained Markov Grille\n(+Chain, Bell, LnStr)", bench["results"]["chained_markov_grille"]["score"]["passed_count"], "#8E44AD", f"{ch_ms['passed_mean']:.1f}±{ch_ms['passed_std']:.1f} over 10 seeds"),
-    ("Evolved Hybrid\n(5 Mechanisms)", ev_full["score"]["passed_count"], "#16A085", _fail_note(ev_failed)),
-    ("− Repeat Suppression\n(suppress_p = 0)", ab["no_repeat_suppression"]["score"]["passed_count"], "#1F618D", f"z→{ab['no_repeat_suppression']['z_distance']:.2f}, ExRep fails"),
-    ("− Line-End Rule\n(line_end_m = 0)", ab["no_line_end_rule"]["score"]["passed_count"], "#2E86C1", "Loses LnEnd"),
-    ("− Self-Citation\n(copy_prob = 0)", ab["no_self_citation"]["score"]["passed_count"], "#D68910", "Loses QRep, PgMI"),
-    ("− Section Switching\n(n_sections = 1)", ab["no_multisection"]["score"]["passed_count"], "#CA6F1E", "Loses H3, LenCV, PgMI"),
-    ("− Slot Rigidity\n(random chars)", ab["no_slot_rigidity"]["score"]["passed_count"], "#C0392B", _fail_note(ab["no_slot_rigidity"]["failed_tests"])),
+    ("Chained Markov Grille\n(+Chain, Bell, LnStr)", bench["results"]["chained_markov_grille"]["score"]["passed_count"], "#8E44AD", f"{ch_ms['passed_mean']:.2f}±{ch_ms['passed_std']:.2f} over {ch_ms['n_seeds']:,} seeds"),
+    ("Evolved Hybrid\n(5 Mechanisms)", ev_full["score"]["passed_count"], "#16A085", f"{ev_ms['passed_mean']:.1f}±{ev_ms['passed_std']:.1f}, max {ev_ms['passed_max']}/{total_tests} ({ev_ms['n_seeds']:,} seeds)"),
+    ("− Repeat Suppression\n(suppress_p = 0)", ab["no_repeat_suppression"]["score"]["passed_count"], "#1F618D", _ab_note("no_repeat_suppression", f"z→{ab['no_repeat_suppression']['z_distance']:.2f}")),
+    ("− Line-End Rule\n(line_end_m = 0)", ab["no_line_end_rule"]["score"]["passed_count"], "#2E86C1", _ab_note("no_line_end_rule", "Loses LnEnd")),
+    ("− Self-Citation\n(copy_prob = 0)", ab["no_self_citation"]["score"]["passed_count"], "#D68910", _ab_note("no_self_citation", "Loses QRep, PgMI")),
+    ("− Section Switching\n(n_sections = 1)", ab["no_multisection"]["score"]["passed_count"], "#CA6F1E", _ab_note("no_multisection", "Loses H3, LenCV, PgMI")),
+    ("− Slot Rigidity\n(random chars)", ab["no_slot_rigidity"]["score"]["passed_count"], "#C0392B", _ab_note("no_slot_rigidity", _fail_note(ab["no_slot_rigidity"]["failed_tests"]))),
 ]
 y_ab = np.arange(len(ab_items))
 ax.barh(y_ab, [x[1] for x in ab_items], color=[x[2] for x in ab_items], alpha=0.90, height=0.60)
@@ -285,7 +296,7 @@ for i, (_, sc, _, note) in enumerate(ab_items):
 ax.set_yticks(y_ab)
 ax.set_yticklabels([x[0] for x in ab_items], fontsize=8.0)
 ax.invert_yaxis()
-ax.set_xlim(0, total_tests + 7.2)
+ax.set_xlim(0, total_tests + 9.2)
 ax.set_xlabel(f"v2 Forensic Tests Passed (out of {total_tests})", fontsize=9.8)
 ax.set_title("D. Mechanism Ladder: From 5/14 Collapse to 14/14 Breakthrough", fontsize=11.5, fontweight="bold", pad=8)
 ax.grid(axis="x", ls=":", alpha=0.45)
@@ -311,7 +322,7 @@ fig2.suptitle(
 )
 fig2.text(
     0.5, 0.925,
-    "Left: 14-test benchmark champions by hypothesis class. Right: two unseen physical/scribal signatures never used during design.",
+    "Left: 14-test benchmark champions by hypothesis class. Right: unseen word-length autocorrelation & line-initial lengthening with 95% CIs.",
     ha="center", fontsize=10.0, color="#555555",
 )
 
@@ -341,7 +352,7 @@ h_styles = {
     "chained_markov_grille": ("#8E44AD", "D", 145, (0.008, -0.016, "left"), "Chained Grille (14/14 Hoax)"),
     "morph_shorthand_finnish": ("#D35400", "^", 125, (0.009, 0.008, "left"), "Morph Cipher (Fin 8/14)"),
     "morph_shorthand_latin": ("#E67E22", "^", 100, (-0.008, 0.024, "right"), "Morph Cipher (Lat 7/14)"),
-    "naibbe_cipher_italian": ("#BA4A00", "^", 110, (-0.008, -0.022, "right"), "Naibbe Cipher (7/14)"),
+    "naibbe_cipher_italian": ("#BA4A00", "^", 110, (-0.010, -0.032, "center"), "Naibbe Cipher (7/14)"),
     "finnish": ("#2471A3", "o", 85, (0.008, -0.018, "left"), "Finnish"),
     "latin": ("#2471A3", "o", 85, (-0.008, -0.016, "right"), "Latin"),
     "italian": ("#2471A3", "o", 85, (-0.008, -0.018, "left"), "Italian"),
@@ -351,8 +362,14 @@ h_styles = {
 
 ax2.axhline(1.0, color="#AAAAAA", ls="--", lw=1.0, alpha=0.7)
 ax2.axvline(0.0, color="#AAAAAA", ls="--", lw=1.0, alpha=0.7)
-ax2.axhspan(1.08, 1.18, color="#FDEDEC", alpha=0.35, zorder=0)
-ax2.axvspan(0.11, 0.21, color="#FDEDEC", alpha=0.35, zorder=0)
+voy_qci = heldout.get("voynich_confounders", {}).get("quire_half_ci", {})
+gen_mho = heldout.get("generator_multiseed_heldout", {})
+if "word_len_lag1_autocorr" in voy_qci and "line_init_final_len_ratio" in voy_qci:
+    ax2.axvspan(voy_qci["word_len_lag1_autocorr"]["ci95_low"], voy_qci["word_len_lag1_autocorr"]["ci95_high"], color="#FDEDEC", alpha=0.45, zorder=0)
+    ax2.axhspan(voy_qci["line_init_final_len_ratio"]["ci95_low"], voy_qci["line_init_final_len_ratio"]["ci95_high"], color="#FDEDEC", alpha=0.45, zorder=0)
+else:
+    ax2.axhspan(1.08, 1.18, color="#FDEDEC", alpha=0.35, zorder=0)
+    ax2.axvspan(0.11, 0.21, color="#FDEDEC", alpha=0.35, zorder=0)
 
 for k, (col, mk, sz, (dx, dy, ha), lbl) in h_styles.items():
     if k not in h_sys:
@@ -360,13 +377,24 @@ for k, (col, mk, sz, (dx, dy, ha), lbl) in h_styles.items():
     hd = h_sys[k]["heldout"]
     x_val = hd["word_len_lag1_autocorr"]
     y_val = hd["line_init_final_len_ratio"]
+    if k == "voynich_ZL3b-n" and "word_len_lag1_autocorr" in voy_qci:
+        xerr = [[max(0.0, x_val - voy_qci["word_len_lag1_autocorr"]["ci95_low"])], [max(0.0, voy_qci["word_len_lag1_autocorr"]["ci95_high"] - x_val)]]
+        yerr = [[max(0.0, y_val - voy_qci["line_init_final_len_ratio"]["ci95_low"])], [max(0.0, voy_qci["line_init_final_len_ratio"]["ci95_high"] - y_val)]]
+        ax2.errorbar(x_val, y_val, xerr=xerr, yerr=yerr, fmt="none", ecolor=col, elinewidth=1.4, capsize=3, alpha=0.85, zorder=5)
+    elif k in gen_mho:
+        gm = gen_mho[k]["metrics"]
+        x_val = gm["word_len_lag1_autocorr"]["mean"]
+        y_val = gm["line_init_final_len_ratio"]["mean"]
+        xerr = [[max(0.0, x_val - gm["word_len_lag1_autocorr"]["ci95_low"])], [max(0.0, gm["word_len_lag1_autocorr"]["ci95_high"] - x_val)]]
+        yerr = [[max(0.0, y_val - gm["line_init_final_len_ratio"]["ci95_low"])], [max(0.0, gm["line_init_final_len_ratio"]["ci95_high"] - y_val)]]
+        ax2.errorbar(x_val, y_val, xerr=xerr, yerr=yerr, fmt="none", ecolor=col, elinewidth=1.3, capsize=3, alpha=0.8, zorder=5)
     ax2.scatter(x_val, y_val, c=col, marker=mk, s=sz, edgecolors="white", lw=0.9, zorder=6 if k in ("voynich_ZL3b-n", "chained_markov_grille") else 4)
     ax2.annotate(lbl, (x_val, y_val), xytext=(x_val + dx, y_val + dy),
                  fontsize=8.3, fontweight="bold" if k in ("voynich_ZL3b-n", "chained_markov_grille") else "normal",
                  color=col, ha=ha)
 
 ax2.set_xlim(-0.18, 0.20)
-ax2.set_ylim(0.92, 1.175)
+ax2.set_ylim(0.92, 1.185)
 ax2.set_xlabel("Held-Out #1: Adjacent Word-Length Lag-1 Autocorrelation", fontsize=9.8)
 ax2.set_ylabel("Held-Out #2: Line-Initial / Line-Final Mean Length Ratio", fontsize=9.8)
 ax2.set_title("B. Blind Held-Out Forensic Audit (Unseen Physical Signatures)", fontsize=11.5, fontweight="bold", pad=10)

@@ -8,45 +8,47 @@ Interactive leaderboard: https://lingengyuan.github.io/voynich-bench/
 
 ## Why `voynich-bench`
 
-Published Voynich hypotheses routinely cherry-pick two or three favorable statistics while omitting constraints that falsify them. `voynich-bench` v0.4 pushes that falsification loop to its logical limit on the Zandbergen-Landini IVTFF EVA transliteration (`data/corpora/voynich_ZL3b-n.txt`, 38,982 tokens across 227 folios after splitting IVTFF drawing gaps `<->` and `<~>`):
+Published Voynich hypotheses routinely cherry-pick two or three favorable statistics while omitting constraints that falsify them. `voynich-bench` v0.5 pushes that falsification loop to publication-grade Monte Carlo resolution on the Zandbergen-Landini IVTFF EVA transliteration (`data/corpora/voynich_ZL3b-n.txt`, 38,982 tokens across 227 folios after splitting IVTFF drawing gaps `<->` and `<~>`):
 
-1. **Standardized 14-constraint suite**: empirically audited via 20-quire leave-one-out jackknife, 50-replicate folio block bootstrap, 50-shuffle permutation tests, and EVA compound-glyph collapse.
-2. **The Grand Showdown (19 systems)**: pits a 15th-century hand-executable **Chained Markov-Slot Grille** (Hoax Champion) against a real-language **Syntactic Morphological Shorthand Cipher** (Cipher Champion), Greshko's official 6-table **Naibbe Cipher** (plus a 6-variant section-deck stress test), Rugg's Cardan grilles, Timm's self-citation model, a 9-knob evolutionary optimizer, and 6 natural-language controls.
-3. **Blind Held-Out Forensic Audit**: tests even a perfect **14/14** generator against 5 unseen physical and scribal signatures that were never used during design or optimization.
+1. **Standardized 14-constraint suite (v0.5 large-scale audit)**: empirically audited via 18-quire leave-one-out jackknife, **10,000-replicate unbiased without-replacement half-sampling** (folio $m=113$ & quire $m=9$, fixing v0.4 with-replacement duplication bias), **100,000 global + 10,000 hierarchical stratified permutations** (within-Currier, within-folio, within-line, and within-section 227-folio MI), and EVA compound-glyph collapse.
+2. **The Grand Showdown (19 systems)**: pits a 15th-century hand-executable **Chained Markov-Slot Grille** (Hoax Champion, audited over **2,000 seeds**) against a real-language **Syntactic Morphological Shorthand Cipher** (Cipher Champion), Greshko's official 6-table **Naibbe Cipher** (plus a **6-variant × 500-seed** deck-shift stress test), Rugg's Cardan grilles, Timm's self-citation model, a **12-restart CRN evolutionary optimizer** (evaluated across **1,000 unseen seeds** + **5×200-seed ablations**), and 6 natural-language controls.
+3. **Bias-Corrected Blind Held-Out Forensic Audit**: tests even a perfect **14/14** generator against 5 unseen physical and scribal signatures using finite-sample bias-corrected **Excess MI** (`n_shuffles = 1,000`), **4×500-seed** generator intervals, and Voynich confounder stratification (`@P0`/`*P0` vs `+P0`, Currier A/B, Scribes 1–5, and single-glyph EVA collapse).
 
-## Key findings (v0.4, 19 systems x 14 constraints + 5 blind held-out tests)
+## Key findings (v0.5, 19 systems x 14 constraints + bias-corrected blind held-out audit)
 
-1. **A 15th-century hand-executable Chained Markov-Slot Grille cracks all 14/14 constraints (`z = 0.47`; `13.70 ± 0.48 / 14` across 10 independent seeds, `7/10` seeds scoring `14/14`).**
-   - Combining 2-dialect slot tables (mirroring Currier A/B), 4-column previous-ending prefix chaining that resets at line starts, a symmetric Voynich-like bell-curve length profile with mild Zipf-2nd-law ordering, local self-citation, immediate repeat suppression, and scribal line-start `'p'` / line-end `'m'` rules satisfies all 14 calibrated constraints without neural networks or Voynich vocabulary copying.
-2. **Real-language Syntactic Morphological Shorthand beats Greshko's Naibbe cipher (`8/14, z = 1.06` on Finnish; `7/14, z = 1.29` on Latin vs. Naibbe `7/14, z = 1.51`), exposing the real-language cipher ceiling.**
-   - Preserving real word boundaries, agglutinative stem+ending morphology, and scribal ligature rules rescues cross-page topicality (`PgMI = 0.282`) and cross-word boundary MI (`BdMI = 0.183`), whereas official 6-table Naibbe destroys both (`PgMI = 0.005`, `BdMI = 0.0026`) even under 2-section and 5-section deck-shift stress tests.
-   - Yet real natural languages carry thousands of distinct stems; encoding them unambiguously hits an information-theoretic entropy floor ($H_2 \ge 2.62$ bits) and cannot reproduce Voynich's `3.67%` adjacent edit-distance-1 quasi-repeats (`0.35–0.99%`).
-3. **Blind Held-Out Forensic Audit unmasks even the `14/14` Hoax Champion.**
-   - Although the `14/14` Chained Markov-Slot Grille also closely matches three unseen metrics (`Within-Line BMI = 0.1950 vs 0.1945`, `Word Bigram MI = 0.191 vs 0.181`, `Hapax = 62.6% vs 69.3%`), **two unseen physical/scribal signatures immediately expose it**:
-     - **Adjacent word-length lag-1 autocorrelation (`LenAC1`)**: real Voynich is **`+0.1600`** vs. **`+0.0133`** for the 14/14 hoax (12× weaker), **`-0.0370`** for Naibbe, and **`-0.1470` / `-0.1264`** for Italian and English.
-     - **Line-initial to line-final mean word length ratio (`LnI/F`)**: real Voynich lines shorten by **`14.0%`** toward the right parchment margin (`1.140×`), whereas the 14/14 hoax (`0.961×`), all ciphers (`0.992–0.998×`), and all natural languages (`0.988–1.016×`) show zero right-margin compression.
-   - Takeaway: passing a fixed statistical benchmark proves sufficiency for that suite, never equivalence to MS 408.
-4. **Robustness and manuscript stratification**:
-   - Permutation significance (`N=50`): `excess_page_mi = 0.3246` (`z = 86.9, p = 0.0196`); `excess_boundary_mi = 0.1574` (`z = 364.7, p = 0.0196`). Within-line boundary MI (`0.1945`) drops 3.51× across line breaks (`0.0554`).
-   - EVA compound-glyph collapse (`cth, cph, ckh, cfh, iii, ii, ee, ch, sh`) shifts Voynich $H_2$ by only `+0.196` bits (`2.151 → 2.346`), leaving European controls `0.75–1.01` bits higher.
+1. **A 15th-century hand-executable Chained Markov-Slot Grille cracks all 14/14 constraints (`z = 0.47`; `13.68 ± 0.52 / 14` across 2,000 independent seeds, `1,410/2,000 = 70.50%` perfect 14/14, 95% Wilson CI `[68.46%, 72.46%]`).**
+   - Exact per-constraint failure rates across 2,000 seeds: `h2_cond` (`18.6%`), `pos_rigidity` (`5.2%`), `word_len_skew` (`4.1%`), `line_end_enrichment` (`3.35%`), `zipf_len_freq_corr` (`0.70%`), `excess_boundary_mi` (`0.15%`).
+2. **Real-language Syntactic Morphological Shorthand beats Greshko's Naibbe cipher (`8/14, z = 1.06` on Finnish; `7/14, z = 1.29` on Latin vs. Naibbe `7.00 ± 0.00 / 14` across 500 seeds, `z = 1.52`).**
+   - Across **6 Naibbe variants × 500 seeds** (3,000 runs), vanilla Latin and Italian Naibbe score strictly `7/14` on 100% of seeds (`PgMI = 0.0004–0.0022`, `BdMI = 0.0026–0.0031`). Even 2-section decks + explicit line-end `'m'` cap out at `7.84 ± 0.37 / 14` (`max 8/14`, `BdMI = 0.0033`).
+3. **CRN multi-restart evolution (`12 restarts`, bounded saturated loss) maps the exact structural ceiling of the 9-knob / 5-mechanism family.**
+   - On **1,000 unseen held-out seeds**, the evolved genome achieves **`9.98 ± 1.08 / 14`** (`z = 1.050 ± 0.112`, 95% CI `[8, 12]`, `32.0%` of seeds reaching `11–13/14`), yet fails **`100.0%` on `line_start_enrichment`** and **`97.4%` on `excess_boundary_mi`** — confirming that missing scribal mechanisms, not small search budgets, bound the family.
+   - 5×200-seed ablations confirm every mechanism's contribution: removing slot rigidity collapses performance to `4.22 ± 0.42 / 14` (`z = 3.78`), section switching to `8.12 ± 1.18`, self-citation to `8.37 ± 1.23`, and repeat suppression spikes `z` to `2.34`.
+4. **Bias-Corrected Blind Held-Out Audit unmasks even the `14/14` Hoax Champion with zero 95% CI overlap across 500 seeds.**
+   - **Adjacent word-length lag-1 autocorrelation (`LenAC1`)**: real Voynich is **`+0.1600`** (Quire-half 95% CI **`[+0.1214, +0.1869]`**; rises to **`+0.1758`** under single-glyph EVA collapse) vs. **`[+0.0084, +0.0437]`** for the 14/14 hoax (500 seeds), **`[-0.0489, -0.0286]`** for Naibbe, and **`-0.1470` / `-0.1264`** for Italian and English.
+   - **Line-initial word lengthening (`LnI/F` & `LnI/M`)**: real Voynich shows **`1.140×`** Init/Final (Quire-half 95% CI **`[1.110×, 1.171×]`**) and **`1.095×`** Init/Mid (`[1.081×, 1.134×]`) vs. **`[0.939×, 0.992×]`** for the 14/14 hoax and `0.988–1.016×` for all ciphers and natural languages.
+   - *v0.5 methodological correction*: single-glyph EVA collapse shows `Mid/Fin = 0.999×` (`init = 4.61`, `mid = 4.15`, `fin = 4.17`), proving the universal manuscript-wide signature across Currier A/B, Scribes 1–5, and continuation lines (`+P0`) is **line-initial lengthening** rather than uniform right-margin shortening.
+5. **Large-scale permutation & resampling calibration (`N = 100,000` global / `10,000` stratified / `10,000` half-samples)**:
+   - Global permutations (`N = 100,000`): `excess_page_mi = 0.3251` (`z = 81.8, p = 1.0e-5`); `excess_boundary_mi = 0.1575` (`z = 342.3, p = 1.0e-5`).
+   - Hierarchical nulls (`N = 10,000`): **`94.3%`** of boundary MI survives strictly **within-line** shuffling (`excess = 0.1485`, `z = 178.1, p = 1.0e-4`); across all 227 true folios, **`65.6%`** of folio MI survives within-Currier shuffling and **`53.3%`** (`0.1707 bits`, `z = 61.5, p = 1.0e-4`) survives strictly **within-section** shuffling.
+   - Unbiased without-replacement half-sampling ($m=n/2$, `10,000` replicates) achieves **`0/13`** full-manuscript metrics outside their 95% CI (fixing v0.4 with-replacement duplication bias where `zipf_len_freq_corr = -0.2658` fell outside `[-0.3409, -0.2763]`).
    - Unsupervised TF-IDF + SVD separates Currier A/B folios at `97.3%` (`181/186`, JSD `0.468` bits, Jaccard `15.6%`).
 
 ## Blind held-out forensic audit (`voynich-bench audit`)
 
-None of the 5 metrics below were used when designing or tuning any model.
+None of the 5 metrics below were used when designing or tuning any model. *v0.5 correction*: Within-Line and Cross-Line BMI report finite-sample bias-corrected **Excess MI** (`n_shuffles = 1,000`), removing v0.4 plug-in sample-size artifacts where natural languages showed `<1×` reset ratios (legacy plug-in keys remain in `results/heldout_audit.json` for backward compatibility).
 
-| System | v2 Score | Within-Line BMI | Cross-Line BMI | Reset Ratio | Word Bigram MI | Len Lag-1 AC | Line Init/Final | Hapax % |
+| System | v2 Score | Excess In-Line BMI | Excess Cross-Line BMI | Reset Drop (Δ bits) | Word Bigram MI (`1k shuf`) | Len Lag-1 AC | Line Init/Fin (Init/Mid) | Hapax % |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Voynich MS (Real)** | **REF** | **0.1945** | **0.0554** | **3.51×** | **0.181** | **+0.1600** | **1.140×** | **69.3%** |
-| **Chained Markov-Slot Grille** | **14/14** | 0.1950 | 0.0330 | 5.91× | 0.191 | **+0.0133** | **0.961×** | 62.6% |
-| Morph Shorthand (Finnish) | 8/14 | 0.2233 | 0.0199 | 11.23× | 0.378 | +0.0783 | 0.997× | 56.6% |
-| Morph Shorthand (Latin) | 7/14 | 0.2245 | 0.0157 | 14.26× | 0.099 | +0.0002 | 0.998× | 62.0% |
-| Naibbe Cipher (Italian) | 7/14 | 0.0063 | 0.0255 | 0.25× | 0.098 | -0.0370 | 0.992× | 32.6% |
-| Latin (Caesar + Virgil) | 3/14 | 0.0466 | 0.0902 | 0.52× | 0.198 | +0.0074 | 0.988× | 61.9% |
-| Italian (*Divina Commedia*) | 3/14 | 0.0935 | 0.1379 | 0.68× | 0.377 | -0.1470 | 0.991× | 61.9% |
-| Finnish (*Kalevala*) | 4/14 | 0.0434 | 0.0653 | 0.66× | 0.619 | +0.0598 | 1.000× | 63.8% |
-| English (*Culpeper Herbal*) | 2/14 | 0.1090 | 0.1536 | 0.71× | 0.934 | -0.1264 | 1.016× | 43.7% |
-| Mandarin Pinyin (Words) | 4/14 | 0.0139 | 0.0368 | 0.38× | 0.342 | +0.0373 | 1.005× | 67.8% |
+| **Voynich MS (Real)** | **REF** | **+0.1874** | **+0.0209** | **+0.1666** | **0.181** | **+0.1600** | **1.140× (1.095×)** | **69.3%** |
+| **Chained Markov-Slot Grille** | **14/14** | +0.1913 | +0.0102 | +0.1812 | 0.187 | **+0.0133** | **0.961× (0.965×)** | 62.6% |
+| Morph Shorthand (Finnish) | 8/14 | +0.2207 | +0.0018 | +0.2189 | 0.377 | +0.0783 | 0.997× (0.997×) | 56.6% |
+| Morph Shorthand (Latin) | 7/14 | +0.2219 | -0.0016 | +0.2235 | 0.098 | +0.0002 | 0.998× (1.000×) | 62.0% |
+| Naibbe Cipher (Italian) | 7/14 | +0.0032 | +0.0050 | -0.0018 | 0.099 | -0.0370 | 0.992× (0.997×) | 32.6% |
+| Latin (Caesar + Virgil) | 3/14 | +0.0386 | +0.0384 | +0.0003 | 0.198 | +0.0074 | 0.988× (0.990×) | 61.9% |
+| Italian (*Divina Commedia*) | 3/14 | +0.0863 | +0.0948 | -0.0085 | 0.376 | -0.1470 | 0.991× (0.994×) | 61.9% |
+| Finnish (*Kalevala*) | 4/14 | +0.0376 | +0.0270 | +0.0105 | 0.618 | +0.0598 | 1.000× (1.001×) | 63.8% |
+| English (*Culpeper Herbal*) | 2/14 | +0.0982 | +0.0733 | +0.0249 | 0.935 | -0.1264 | 1.016× (1.001×) | 43.7% |
+| Mandarin Pinyin (Words) | 4/14 | +0.0102 | +0.0073 | +0.0028 | 0.342 | +0.0373 | 1.005× (1.002×) | 67.8% |
 
 ![voynich-bench Master Results](docs/figures/voynich_impossibility_frontier.png)
 
@@ -56,7 +58,7 @@ None of the 5 metrics below were used when designing or tuning any model.
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Voynich MS (`ZL3b-n`)** | **Reference** | **REF** | **REF** | **0.00** | **2.15** | **1.89** | **-1.08** | **0.76** | **0.03** | **0.58** | **0.81** | **3.67** | **14.82×** | **19.86×** | **0.324** | **0.1574** |
 | **Chained Markov Grille** | Hoax | **14/14** | **10/10** | **0.47** | 2.39 | 2.08 | -1.08 | 0.70 | 0.07 | 0.62 | 0.59 | 2.63 | 32.59× | 9.44× | 0.295 | 0.1594 |
-| **Evolved 5-Mech Hybrid** | Adversarial | **10/14** | 9/10 | 1.09 | 2.50 | 1.81 | -1.20 | 0.84 | 0.18 | 0.58 | 1.18 | 3.58 | 1.22× | 8.95× | 0.426 | 0.0522 |
+| **Evolved 5-Mech Hybrid** | Adversarial | **9/14** (`9.98±1.08` / 1k seeds) | 9/10 | 1.07 (`1.05` mean) | 2.21 | 1.61 | -1.11 | 0.76 | 0.42 | 0.66 | 0.99 | 4.49 | 1.17× | 73.92× | 0.421 | 0.0533 |
 | **Morph Shorthand (Finnish)** | Cipher | **8/14** | 5/10 | 1.06 | 2.62 | 2.30 | -0.75 | 0.69 | 0.03 | 0.65 | 0.50 | 0.99 | 2.48× | 4.16× | 0.282 | 0.1831 |
 | **Morph Shorthand (Latin)** | Cipher | **7/14** | 4/10 | 1.29 | 2.69 | 2.35 | -0.79 | 0.80 | 0.18 | 0.64 | 0.08 | 0.35 | 2.44× | 4.57× | 0.087 | 0.1810 |
 | **Naibbe Cipher (Italian)** | Cipher | **7/14** | 5/10 | 1.51 | 2.12 | 1.83 | -0.91 | 0.57 | 0.05 | 0.58 | 0.15 | 1.17 | 1.17× | 1.07× | 0.005 | 0.0026 |
@@ -83,26 +85,29 @@ pip install -e .
 # Run the full 14-constraint v2 benchmark across all 19 systems
 voynich-bench run --corpora-dir data/corpora --output results/benchmark_results.json
 
-# Run the blind held-out forensic audit and 10-seed Chained Grille check
-voynich-bench audit --output results/heldout_audit.json --seeds 10
+# Run the full v0.5.0 large-scale audit locally with deterministic multi-core checkpoints
+python3 scripts/run_v05_audit.py --workers 8 --resume
+
+# Run the blind held-out forensic audit with multi-seed checks and 1,000 word-bigram shuffles
+voynich-bench audit --output results/heldout_audit.json --seeds 2000 --shuffles 1000 --gen-seeds 500 --workers 8
 
 # Run Currier A/B and Davis (2020) Scribes 1-5 stratification
 voynich-bench stratify --output results/stratification_results.json
 
-# Run empirical quire jackknife, block bootstrap, permutation tests, and EVA sensitivity
-voynich-bench calibrate --output-dir results --bootstrap 50 --permutations 50
+# Run empirical calibration (quire jackknife, unbiased half-sampling, 100k global + 10k stratified permutations)
+voynich-bench calibrate --output-dir results --bootstrap 10000 --subsamples 10000 --permutations 100000 --stratified-perms 10000 --workers 8
 
 # Evaluate your own candidate text (--suite v2 or --suite v1)
 voynich-bench eval path/to/your_candidate.txt
 
-# Run red-team evolution and 6-variant Naibbe stress test
-python3 -m voynich_bench.optimizer
+# Run multi-restart CRN red-team evolution and 6-variant x 500-seed Naibbe stress test
+python3 -m voynich_bench.optimizer --workers 8 --restarts 12 --generations 25 --pop-size 20 --eval-seeds 1000 --ablation-seeds 200 --naibbe-seeds 500
 
 # Regenerate both figures and interactive GitHub Pages leaderboard (docs/index.html)
 python3 scripts/generate_figures.py
 python3 scripts/build_leaderboard_html.py
 
-# Run all 20 unit tests
+# Run all 23 unit tests (incl. 1e-12 vectorization equivalence, null calibration, and parallel determinism)
 python3 -m unittest discover -s tests -v
 ```
 

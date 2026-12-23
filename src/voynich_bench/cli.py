@@ -24,7 +24,9 @@ from voynich_bench.generators import (
 )
 from voynich_bench.heldout import (
     compute_heldout_audit,
+    compute_voynich_heldout_confounders,
     evaluate_chained_grille_multiseed,
+    evaluate_generator_heldout_multiseed,
 )
 from voynich_bench.metrics import (
     CORE_TOLERANCES,
@@ -294,6 +296,9 @@ def cmd_calibrate(args: argparse.Namespace) -> int:
         n_bootstrap=args.bootstrap,
         n_permutations=args.permutations,
         seed=args.seed,
+        workers=args.workers,
+        n_subsamples=args.subsamples,
+        n_stratified_permutations=args.stratified_perms,
     )
 
     corpora_dir = voy_path.parent
@@ -389,7 +394,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
     for key, label, ws, ls in cases:
         m = compute_all_metrics(ws, lines=ls, seed=args.seed)
         sc = score_against_voynich(m, vm, tolerances=V2_TOLERANCES)
-        h = compute_heldout_audit(ws, ls, seed=args.seed)
+        h = compute_heldout_audit(ws, ls, seed=args.seed, n_shuffles=args.shuffles, workers=args.workers)
         v2_str = "  REF" if key == "voynich_ZL3b-n" else f"{sc['passed_count']:>2}/14"
         systems[key] = {
             "label": label,
@@ -399,24 +404,43 @@ def cmd_audit(args: argparse.Namespace) -> int:
             "heldout": h,
         }
         print(
-            f"{label:<28} | {v2_str:>5} | {h['within_line_bmi']:6.4f} | {h['cross_line_bmi']:6.4f} | "
-            f"{h['bmi_line_reset_ratio']:5.2f}x | {h['excess_word_bigram_mi']:6.3f} | "
+            f"{label:<28} | {v2_str:>5} | {h['excess_within_line_bmi']:6.4f} | {h['excess_cross_line_bmi']:6.4f} | "
+            f"{h['bmi_line_reset_drop']:+6.3f} | {h['excess_word_bigram_mi']:6.3f} | "
             f"{h['word_len_lag1_autocorr']:+7.4f} | {h['line_init_final_len_ratio']:6.3f} | "
             f"{h['hapax_legomena_pct']:5.1f}%"
         )
 
-    chained_ms = evaluate_chained_grille_multiseed(vm, seeds=tuple(range(args.seeds)), n_words=TARGET_WORDS)
+    chained_ms = evaluate_chained_grille_multiseed(
+        vm, seeds=tuple(range(args.seeds)), n_words=TARGET_WORDS, workers=args.workers
+    )
     print(
         f"\nChained Markov-Slot Grille ({chained_ms['n_seeds']}-seed check): "
         f"{chained_ms['passed_mean']:.2f}±{chained_ms['passed_std']:.2f}/14 "
-        f"(perfect 14/14 on {chained_ms['perfect_14_count']}/{chained_ms['n_seeds']} seeds, mean z={chained_ms['z_mean']:.3f})"
+        f"(perfect 14/14 on {chained_ms['perfect_14_count']}/{chained_ms['n_seeds']} seeds "
+        f"[{chained_ms['perfect_14_ci95_low']*100:.1f}%, {chained_ms['perfect_14_ci95_high']*100:.1f}%], "
+        f"mean z={chained_ms['z_mean']:.3f})"
     )
 
-    payload = {
+    voynich_confounders = compute_voynich_heldout_confounders(
+        voy, n_subsamples=args.voynich_subsamples, seed=args.seed, workers=args.workers
+    )
+    payload: dict[str, Any] = {
         "seed": args.seed,
+        "n_shuffles": int(args.shuffles),
         "chained_grille_multiseed": chained_ms,
+        "voynich_confounders": voynich_confounders,
         "systems": systems,
     }
+    if args.gen_seeds > 0:
+        payload["generator_multiseed_heldout"] = evaluate_generator_heldout_multiseed(
+            lat["words"],
+            ita["words"],
+            fin["words"],
+            n_seeds=args.gen_seeds,
+            n_shuffles=min(args.shuffles, 50),
+            n_words=TARGET_WORDS,
+            workers=args.workers,
+        )
     if args.output:
         out_path = Path(args.output)
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -466,15 +490,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_cal.add_argument("--voynich", default=None, help="Path to Voynich IVTFF file.")
     p_cal.add_argument("--output-dir", default="results", help="Directory for calibration JSON outputs.")
     p_cal.add_argument("--bootstrap", type=int, default=50, help="Number of folio block bootstrap replicates.")
-    p_cal.add_argument("--permutations", type=int, default=50, help="Number of permutation null shuffles.")
+    p_cal.add_argument("--subsamples", type=int, default=None, help="Number of unbiased half-sampling replicates (defaults to --bootstrap).")
+    p_cal.add_argument("--permutations", type=int, default=50, help="Number of global permutation null shuffles.")
+    p_cal.add_argument("--stratified-perms", type=int, default=None, help="Number of hierarchical stratified permutation shuffles.")
+    p_cal.add_argument("--workers", type=int, default=1, help="Parallel worker processes.")
     p_cal.add_argument("--seed", type=int, default=42)
     p_cal.set_defaults(func=cmd_calibrate)
 
-    p_aud = sub.add_parser("audit", help="Run blind held-out out-of-benchmark forensic audit and 10-seed check.")
+    p_aud = sub.add_parser("audit", help="Run blind held-out out-of-benchmark forensic audit and multi-seed check.")
     p_aud.add_argument("--voynich", default=None, help="Path to Voynich IVTFF file.")
     p_aud.add_argument("--corpora-dir", default=None, help="Directory containing control corpora (defaults to Voynich parent or data/corpora).")
     p_aud.add_argument("--output", default="results/heldout_audit.json", help="JSON output path.")
     p_aud.add_argument("--seeds", type=int, default=10, help="Number of seeds for Chained Grille stability check.")
+    p_aud.add_argument("--shuffles", type=int, default=5, help="Number of word-bigram null shuffles per system.")
+    p_aud.add_argument("--gen-seeds", type=int, default=0, help="Number of seeds per stochastic generator for held-out CI (0 skips).")
+    p_aud.add_argument("--voynich-subsamples", type=int, default=200, help="Half-sampling replicates for Voynich held-out CI.")
+    p_aud.add_argument("--workers", type=int, default=1, help="Parallel worker processes.")
     p_aud.add_argument("--seed", type=int, default=42)
     p_aud.set_defaults(func=cmd_audit)
 
